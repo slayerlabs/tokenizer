@@ -1,0 +1,74 @@
+{
+  "domain": "Polish encyclopedic prose, news and Ethereum/Web3 documentation",
+  "seed": 42,
+  "units": "decimal MB; text UTF-8 bytes only, excluding metadata and JSON",
+  "deduplication": "exact cleaned-text SHA256 across all sources and both splits; not near-duplicate removal",
+  "split_method": "content-hash split, full documents; no document crosses train/test",
+  "minimum_train_bytes": 50000000,
+  "dropped_cross_source_duplicates": 0,
+  "sources": {
+    "wikinews": {
+      "stats_file": "wikinews_stats.json",
+      "sha256": "ea96ed5237dda0dc4c08a68e1b01205637b080733c678e2ea7201356db370c91",
+      "dataset": "SlayerLab/polish-dynaword",
+      "revision": "v0.2.6",
+      "source_url": "https://huggingface.co/datasets/SlayerLab/polish-dynaword/resolve/v0.2.6/data/wikinews/wikinews.parquet"
+    },
+    "wikipedia": {
+      "stats_file": "wikipedia_stats.json",
+      "sha256": "57a4c4293bd893e6d1e959d280bf9416841f21d1c46d8b2164a66b2e45b32634",
+      "dataset": "SlayerLab/polish-dynaword",
+      "revision": "v0.2.6",
+      "source_url": "https://huggingface.co/datasets/SlayerLab/polish-dynaword/resolve/v0.2.6/data/wikipedia/wikipedia.parquet"
+    },
+    "ethereum": {
+      "stats_file": "ethereum_stats.json",
+      "sha256": "284d175d974f785d680a4658a59db194b143608a48ba0c30e5ad9773f391736f",
+      "dataset": "ethereum/ethereum-org-website",
+      "revision": "003088abda046e0efd476b4f137c5903bd06d5d1",
+      "source_url": "https://github.com/ethereum/ethereum-org-website/tree/003088abda046e0efd476b4f137c5903bd06d5d1/public/content/translations/pl"
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "corpus_train.jsonl",
+      "documents": 30383,
+      "text_bytes": 57275737,
+      "by_source": {
+        "wikipedia": {
+          "documents": 13846,
+          "text_bytes": 35001566
+        },
+        "wikinews": {
+          "documents": 16345,
+          "text_bytes": 20000121
+        },
+        "ethereum": {
+          "documents": 192,
+          "text_bytes": 2274050
+        }
+      },
+      "sha256": "956e09d1de23fb11c1368c2dc47255236ff68be438c25392c15c0bfa4f638761"
+    },
+    "test": {
+      "file": "corpus_test.jsonl",
+      "documents": 1285,
+      "text_bytes": 2250489,
+      "by_source": {
+        "wikipedia": {
+          "documents": 380,
+          "text_bytes": 1001088
+        },
+        "wikinews": {
+          "documents": 882,
+          "text_bytes": 1000122
+        },
+        "ethereum": {
+          "documents": 23,
+          "text_bytes": 249279
+        }
+      },
+      "sha256": "8f6382bc6f790cba7e1b66fa104ba971376480292782ed8afd39cefbe04e722c"
+    }
+  }
+}

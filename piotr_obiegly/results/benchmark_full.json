@@ -1,0 +1,29 @@
+{
+  "purpose": "Runtime pilot on full A/B inputs; no quality evaluation and no test-set access",
+  "implementation": "working.py:train_bpe",
+  "implementation_sha256": "f14023d0ecf4716a8be58b1ee4e1c79e2f13a8dfdfb614fa380f870633812bdc",
+  "ab_manifest_sha256": "6ab03699e2fd9740d5b40f2081be7eda1f11b580cfac189e61b85de3159f7392",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "complete": true,
+  "cases": [
+    {
+      "variant": "A",
+      "input_bytes": 54998923,
+      "input_sha256": "edb57e8e432acaa06ec053bd325b4c3c790dd8db47b107797fc579f9489eec22",
+      "requested_merges": 5,
+      "actual_merges": 5,
+      "elapsed_seconds": 47.171455458999844,
+      "initial_seconds_per_merge": 9.434291091799968
+    },
+    {
+      "variant": "B",
+      "input_bytes": 54998923,
+      "input_sha256": "1aecae942440e473aa70985d640bfdcfea69f54ef24d4052a9291227d1b061c6",
+      "requested_merges": 5,
+      "actual_merges": 5,
+      "elapsed_seconds": 47.08786987500207,
+      "initial_seconds_per_merge": 9.417573975000414
+    }
+  ]
+}

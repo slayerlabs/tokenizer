@@ -1,0 +1,4 @@
+# Evaluation dependencies; separate from corpus preparation dependencies.
+numpy==2.4.1
+tiktoken==0.13.0
+matplotlib==3.10.8

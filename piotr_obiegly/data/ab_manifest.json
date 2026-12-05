@@ -1,0 +1,92 @@
+{
+  "target_input_bytes": 55000000,
+  "minimum_document_text_bytes": 50000000,
+  "selection_order": "Preserve the frozen, seed-42 corpus_train.jsonl document order within each source group.",
+  "separator": "\\n\\n",
+  "shared_core": {
+    "documents": 28811,
+    "input_bytes": 52724489,
+    "sha256": "8ba0a693e2776da9e9ed104ce94bf47f12e70e477be59bce0a9adc4ad52db4bc",
+    "complete_documents_only": true
+  },
+  "replacement": {
+    "A": "additional Wikipedia/Wikinews documents",
+    "B": "all available training Ethereum documents, without repetitions",
+    "A_supplement_bytes": 2274432,
+    "B_supplement_bytes": 2274432,
+    "B_ethereum_documents": 192,
+    "input_byte_difference": 0
+  },
+  "variants": {
+    "A": {
+      "file": "train_A.txt",
+      "input_bytes": 54998923,
+      "document_text_bytes": 54938615,
+      "separator_bytes": 60308,
+      "documents": 30155,
+      "by_source": {
+        "wikipedia": {
+          "documents": 13830,
+          "text_bytes": 34964307
+        },
+        "wikinews": {
+          "documents": 16325,
+          "text_bytes": 19974308
+        }
+      },
+      "truncated_documents": [
+        "wikipedia_3848916"
+      ],
+      "sha256": "edb57e8e432acaa06ec053bd325b4c3c790dd8db47b107797fc579f9489eec22"
+    },
+    "B": {
+      "file": "train_B.txt",
+      "input_bytes": 54998923,
+      "document_text_bytes": 54940919,
+      "separator_bytes": 58004,
+      "documents": 29003,
+      "by_source": {
+        "wikipedia": {
+          "documents": 13214,
+          "text_bytes": 33622655
+        },
+        "wikinews": {
+          "documents": 15597,
+          "text_bytes": 19044214
+        },
+        "ethereum": {
+          "documents": 192,
+          "text_bytes": 2274050
+        }
+      },
+      "truncated_documents": [],
+      "sha256": "1aecae942440e473aa70985d640bfdcfea69f54ef24d4052a9291227d1b061c6"
+    }
+  },
+  "provenance_roles": {
+    "shared_core": "in both A and B, in listed order",
+    "A_supplement": "after shared_core and separator in A only",
+    "B_supplement": "after shared_core and separator in B only"
+  },
+  "test_documents_checked": 1285,
+  "test_id_overlap": 0,
+  "test_full_text_overlap": 0,
+  "limitations": [
+    "No guarantee against shared short fragments or near duplicates.",
+    "General sources can themselves contain articles about blockchain.",
+    "Equal UTF-8 byte budget does not imply equal document or word counts."
+  ],
+  "input_corpus_manifest_sha256": "a2b704cc13750fec66688fbbd68ce4429c869e455c301dbed321878264564a2d",
+  "input_files": {
+    "train": {
+      "file": "corpus_train.jsonl",
+      "sha256": "956e09d1de23fb11c1368c2dc47255236ff68be438c25392c15c0bfa4f638761"
+    },
+    "test": {
+      "file": "corpus_test.jsonl",
+      "sha256": "8f6382bc6f790cba7e1b66fa104ba971376480292782ed8afd39cefbe04e722c"
+    }
+  },
+  "provenance_file": "ab_documents.jsonl",
+  "provenance_sha256": "0621b94348009878fd11328cc8b23b67fa930426298509ae68cc73b016d89899"
+}
