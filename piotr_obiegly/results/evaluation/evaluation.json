@@ -1,0 +1,967 @@
+{
+  "evaluated_at_utc": "2026-12-05T09:43:56.643088+00:00",
+  "configuration": {
+    "version": 1,
+    "seed": 42,
+    "training_implementation": "working.py:train_bpe",
+    "base_vocab_size": 256,
+    "vocab_sizes": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "primary_vocab_size": 4096,
+    "variants": {
+      "A": "data/train_A.txt",
+      "B": "data/train_B.txt"
+    },
+    "ab_manifest": "data/ab_manifest.json",
+    "test_documents": "data/corpus_test.jsonl",
+    "case_probes": "data/case_probes.json",
+    "word_definition": "Python str.split() whitespace-separated units",
+    "bootstrap_replicates": 2000,
+    "confidence_level": 0.95,
+    "artifacts_folder": "artifacts",
+    "results_folder": "results",
+    "vocab_size_decision": {
+      "date": "2026-12-04",
+      "basis": "Runtime-only benchmark and preference for the simple reference implementation; no test quality measurements",
+      "benchmark": "results/benchmark_full.json"
+    }
+  },
+  "input_sha256": {
+    "data/train_A.txt": "edb57e8e432acaa06ec053bd325b4c3c790dd8db47b107797fc579f9489eec22",
+    "data/train_B.txt": "1aecae942440e473aa70985d640bfdcfea69f54ef24d4052a9291227d1b061c6",
+    "data/corpus_test.jsonl": "8f6382bc6f790cba7e1b66fa104ba971376480292782ed8afd39cefbe04e722c",
+    "data/corpus_train.jsonl": "956e09d1de23fb11c1368c2dc47255236ff68be438c25392c15c0bfa4f638761",
+    "data/case_probes.json": "6c58c2f1bbe960c7fe7d46fa44c66f13c9d65174001032183fe846b3b6de8582",
+    "data/ab_manifest.json": "6ab03699e2fd9740d5b40f2081be7eda1f11b580cfac189e61b85de3159f7392",
+    "experiment_config.json": "0c5785b9a1fc46f931d6db4294959a4e57bd2a9222c4e12b40ce262e0b90f5cb",
+    "working.py": "f14023d0ecf4716a8be58b1ee4e1c79e2f13a8dfdfb614fa380f870633812bdc",
+    "evaluate_bpe.py": "d5c90f6f92f9aa967af1f368da12ee5fd068081b82624c66aaf9ea34cc4ff2d5"
+  },
+  "artifact_sha256": {
+    "A_512": {
+      "merges.json": "93495029e62e07815bd2413130da6bff9ff28acbdf59b37cdfe70c0394a8465e",
+      "vocab.json": "fab4a07b26da88b63a0ea9b8153a104b187201c1ae07167c81ef7f023a2cc204"
+    },
+    "A_1024": {
+      "merges.json": "0668e717aefe13c5c2ab33b6c7f2b38c8035e09853acb61c613f8847fc90df5a",
+      "vocab.json": "84c9848149d0e7e427589a67edd581632a2c53829a9c37d6d9a7a61a43a9fc65"
+    },
+    "A_2048": {
+      "merges.json": "511dccc7b99a8c95962854dda66e02ab7c64b26476ab01b93e579400dfcf4b4e",
+      "vocab.json": "575c88bdd8a0020eb726d8e92b94cfedf3d09404439c6b84409f2a7b716cd2bb"
+    },
+    "A_4096": {
+      "merges.json": "ac1621be5094479c59f6cebdfde69ccda40378506dcb06cdb255c7d398ce6e78",
+      "vocab.json": "b35fec638226f1adbededab39f14af5205cae4a4f3864f268f827044a49fdfd9"
+    },
+    "B_512": {
+      "merges.json": "5575b506a31bd328715561d46b934e1713b8a33d5088e7f751dd6bc181eb3ef7",
+      "vocab.json": "7c96e43c1191713ab473dd2b68b14a158cc5d7109e51aa8a997217976f997c2e"
+    },
+    "B_1024": {
+      "merges.json": "cb97aeacd00c469dfb6161c5f16d99a0f6025c29fbe6be7eec11380721f8c4d6",
+      "vocab.json": "ba78c9edcd0f2a3011813664937b9c73528f9e9d79c32ae8f75a05e415592b26"
+    },
+    "B_2048": {
+      "merges.json": "0fafb3e74dce04d935e2a7ed86423d727dbf214cc1ff246f3ea0c7b82d31a83c",
+      "vocab.json": "3b0f1a1a1848ea89120b41021a39f001516a8e23f0d87bdda35861350bf3af76"
+    },
+    "B_4096": {
+      "merges.json": "a019858bda5a3e756f9d4fbfb396e7af47b002c1ead5027c822374a8dc25a746",
+      "vocab.json": "bbb34140b581132a726ff38c4ec411be29cafe0212bdcef0550a504c9f2b3d96"
+    }
+  },
+  "python": "3.13.9",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "numpy_version": "2.4.1",
+  "encoder": "evaluate_bpe.py:encode_heap",
+  "validation": {
+    "exact_reference_comparisons": 3008,
+    "random_training_cases": 80,
+    "all_test_documents_roundtrip": true,
+    "note": "Exact IDs compared on samples, every case probe and random models; all held-out documents round-trip checked for every A/B tokenizer."
+  },
+  "metrics": [
+    {
+      "tokenizer": "A_512",
+      "vocab_size": 512,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 134067,
+      "fertility": 4.337614856994953,
+      "bytes_per_token": 1.8593613640940723,
+      "encoding_seconds_all_documents": 0.9570252499979688
+    },
+    {
+      "tokenizer": "A_512",
+      "vocab_size": 512,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 561710,
+      "fertility": 4.3911038148843025,
+      "bytes_per_token": 1.7822150219864343,
+      "encoding_seconds_all_documents": 0.9570252499979688
+    },
+    {
+      "tokenizer": "A_512",
+      "vocab_size": 512,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 536835,
+      "fertility": 4.143428293571467,
+      "bytes_per_token": 1.8629970102545474,
+      "encoding_seconds_all_documents": 0.9570252499979688
+    },
+    {
+      "tokenizer": "A_512",
+      "vocab_size": 512,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 1098545,
+      "fertility": 4.2664758450072435,
+      "bytes_per_token": 1.8216914191043607,
+      "encoding_seconds_all_documents": 0.9570252499979688
+    },
+    {
+      "tokenizer": "A_512",
+      "vocab_size": 512,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 1232612,
+      "fertility": 4.274100093276142,
+      "bytes_per_token": 1.825788650443124,
+      "encoding_seconds_all_documents": 0.9570252499979688
+    },
+    {
+      "tokenizer": "A_1024",
+      "vocab_size": 1024,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 109970,
+      "fertility": 3.557978516888831,
+      "bytes_per_token": 2.2667909429844504,
+      "encoding_seconds_all_documents": 1.3583722920011496
+    },
+    {
+      "tokenizer": "A_1024",
+      "vocab_size": 1024,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 459540,
+      "fertility": 3.5924015009380863,
+      "bytes_per_token": 2.1784567175871525,
+      "encoding_seconds_all_documents": 1.3583722920011496
+    },
+    {
+      "tokenizer": "A_1024",
+      "vocab_size": 1024,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 434671,
+      "fertility": 3.3549007046764894,
+      "bytes_per_token": 2.300871233645677,
+      "encoding_seconds_all_documents": 1.3583722920011496
+    },
+    {
+      "tokenizer": "A_1024",
+      "vocab_size": 1024,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 894211,
+      "fertility": 3.472893356066226,
+      "bytes_per_token": 2.237961733863708,
+      "encoding_seconds_all_documents": 1.3583722920011496
+    },
+    {
+      "tokenizer": "A_1024",
+      "vocab_size": 1024,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 1004181,
+      "fertility": 3.482012268066618,
+      "bytes_per_token": 2.2411188819545482,
+      "encoding_seconds_all_documents": 1.3583722920011496
+    },
+    {
+      "tokenizer": "A_2048",
+      "vocab_size": 2048,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 94777,
+      "fertility": 3.066422932574091,
+      "bytes_per_token": 2.630163436276734,
+      "encoding_seconds_all_documents": 1.381700792000629
+    },
+    {
+      "tokenizer": "A_2048",
+      "vocab_size": 2048,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 389434,
+      "fertility": 3.0443558474046277,
+      "bytes_per_token": 2.570623006722577,
+      "encoding_seconds_all_documents": 1.381700792000629
+    },
+    {
+      "tokenizer": "A_2048",
+      "vocab_size": 2048,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 365818,
+      "fertility": 2.8234758380093083,
+      "bytes_per_token": 2.733933267362459,
+      "encoding_seconds_all_documents": 1.381700792000629
+    },
+    {
+      "tokenizer": "A_2048",
+      "vocab_size": 2048,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 755252,
+      "fertility": 2.933211124617936,
+      "bytes_per_token": 2.649724860046713,
+      "encoding_seconds_all_documents": 1.381700792000629
+    },
+    {
+      "tokenizer": "A_2048",
+      "vocab_size": 2048,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 850029,
+      "fertility": 2.9474879590555876,
+      "bytes_per_token": 2.64754378968247,
+      "encoding_seconds_all_documents": 1.381700792000629
+    },
+    {
+      "tokenizer": "A_4096",
+      "vocab_size": 4096,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 83037,
+      "fertility": 2.6865859971528407,
+      "bytes_per_token": 3.0020231944795692,
+      "encoding_seconds_all_documents": 1.4455093750002561
+    },
+    {
+      "tokenizer": "A_4096",
+      "vocab_size": 4096,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 334544,
+      "fertility": 2.6152595372107568,
+      "bytes_per_token": 2.9923956191113876,
+      "encoding_seconds_all_documents": 1.4455093750002561
+    },
+    {
+      "tokenizer": "A_4096",
+      "vocab_size": 4096,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 310115,
+      "fertility": 2.393545996928135,
+      "bytes_per_token": 3.2250036276865033,
+      "encoding_seconds_all_documents": 1.4455093750002561
+    },
+    {
+      "tokenizer": "A_4096",
+      "vocab_size": 4096,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 644659,
+      "fertility": 2.5036953895985365,
+      "bytes_per_token": 3.104292346806606,
+      "encoding_seconds_all_documents": 1.4455093750002561
+    },
+    {
+      "tokenizer": "A_4096",
+      "vocab_size": 4096,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 727696,
+      "fertility": 2.5232964967700102,
+      "bytes_per_token": 3.092622468723203,
+      "encoding_seconds_all_documents": 1.4455093750002561
+    },
+    {
+      "tokenizer": "B_512",
+      "vocab_size": 512,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 132728,
+      "fertility": 4.294292739743756,
+      "bytes_per_token": 1.8781191609908987,
+      "encoding_seconds_all_documents": 0.9278124590055086
+    },
+    {
+      "tokenizer": "B_512",
+      "vocab_size": 512,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 563609,
+      "fertility": 4.405949030644153,
+      "bytes_per_token": 1.7762101031033926,
+      "encoding_seconds_all_documents": 0.9278124590055086
+    },
+    {
+      "tokenizer": "B_512",
+      "vocab_size": 512,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 538762,
+      "fertility": 4.158301366902588,
+      "bytes_per_token": 1.856333594425739,
+      "encoding_seconds_all_documents": 0.9278124590055086
+    },
+    {
+      "tokenizer": "B_512",
+      "vocab_size": 512,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 1102371,
+      "fertility": 4.281335078432362,
+      "bytes_per_token": 1.815368873092634,
+      "encoding_seconds_all_documents": 0.9278124590055086
+    },
+    {
+      "tokenizer": "B_512",
+      "vocab_size": 512,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 1235099,
+      "fertility": 4.2827238020603975,
+      "bytes_per_token": 1.8221122355373942,
+      "encoding_seconds_all_documents": 0.9278124590055086
+    },
+    {
+      "tokenizer": "B_1024",
+      "vocab_size": 1024,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 109532,
+      "fertility": 3.5438074284974763,
+      "bytes_per_token": 2.275855457765767,
+      "encoding_seconds_all_documents": 1.1826656249904772
+    },
+    {
+      "tokenizer": "B_1024",
+      "vocab_size": 1024,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 462665,
+      "fertility": 3.6168308317698563,
+      "bytes_per_token": 2.163742664779052,
+      "encoding_seconds_all_documents": 1.1826656249904772
+    },
+    {
+      "tokenizer": "B_1024",
+      "vocab_size": 1024,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 436833,
+      "fertility": 3.3715875674382345,
+      "bytes_per_token": 2.2894836241767447,
+      "encoding_seconds_all_documents": 1.1826656249904772
+    },
+    {
+      "tokenizer": "B_1024",
+      "vocab_size": 1024,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 899498,
+      "fertility": 3.4934267505039167,
+      "bytes_per_token": 2.2248076149140967,
+      "encoding_seconds_all_documents": 1.1826656249904772
+    },
+    {
+      "tokenizer": "B_1024",
+      "vocab_size": 1024,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 1009030,
+      "fertility": 3.4988262463114315,
+      "bytes_per_token": 2.2303489489906148,
+      "encoding_seconds_all_documents": 1.1826656249904772
+    },
+    {
+      "tokenizer": "B_2048",
+      "vocab_size": 2048,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 92385,
+      "fertility": 2.9890319658340885,
+      "bytes_per_token": 2.6982627049845753,
+      "encoding_seconds_all_documents": 1.36350241699256
+    },
+    {
+      "tokenizer": "B_2048",
+      "vocab_size": 2048,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 391910,
+      "fertility": 3.063711694809256,
+      "bytes_per_token": 2.554382383710546,
+      "encoding_seconds_all_documents": 1.36350241699256
+    },
+    {
+      "tokenizer": "B_2048",
+      "vocab_size": 2048,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 368465,
+      "fertility": 2.8439060534257465,
+      "bytes_per_token": 2.7142930807539387,
+      "encoding_seconds_all_documents": 1.36350241699256
+    },
+    {
+      "tokenizer": "B_2048",
+      "vocab_size": 2048,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 760375,
+      "fertility": 2.953107583801649,
+      "bytes_per_token": 2.6318724313661024,
+      "encoding_seconds_all_documents": 1.36350241699256
+    },
+    {
+      "tokenizer": "B_2048",
+      "vocab_size": 2048,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 852760,
+      "fertility": 2.956957741399697,
+      "bytes_per_token": 2.639064918617196,
+      "encoding_seconds_all_documents": 1.36350241699256
+    },
+    {
+      "tokenizer": "B_4096",
+      "vocab_size": 4096,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 78550,
+      "fertility": 2.541413226349165,
+      "bytes_per_token": 3.1735073201782305,
+      "encoding_seconds_all_documents": 1.672688582999399
+    },
+    {
+      "tokenizer": "B_4096",
+      "vocab_size": 4096,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 338113,
+      "fertility": 2.643159787367104,
+      "bytes_per_token": 2.9608089603180003,
+      "encoding_seconds_all_documents": 1.672688582999399
+    },
+    {
+      "tokenizer": "B_4096",
+      "vocab_size": 4096,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 313581,
+      "fertility": 2.4202974614666224,
+      "bytes_per_token": 3.189357773589599,
+      "encoding_seconds_all_documents": 1.672688582999399
+    },
+    {
+      "tokenizer": "B_4096",
+      "vocab_size": 4096,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 651694,
+      "fertility": 2.5310175817432605,
+      "bytes_per_token": 3.070781685883252,
+      "encoding_seconds_all_documents": 1.672688582999399
+    },
+    {
+      "tokenizer": "B_4096",
+      "vocab_size": 4096,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 730244,
+      "fertility": 2.5321317239442287,
+      "bytes_per_token": 3.0818315521935133,
+      "encoding_seconds_all_documents": 1.672688582999399
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "vocab_size": 100277,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 82494,
+      "fertility": 2.6690177300375306,
+      "bytes_per_token": 3.021783402429268,
+      "encoding_seconds_all_documents": 0.21600512499571778
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "vocab_size": 100277,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 374353,
+      "fertility": 2.926461851156973,
+      "bytes_per_token": 2.674181855093989,
+      "encoding_seconds_all_documents": 0.21600512499571778
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "vocab_size": 100277,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 353969,
+      "fertility": 2.732022259441353,
+      "bytes_per_token": 2.825450816314423,
+      "encoding_seconds_all_documents": 0.21600512499571778
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "vocab_size": 100277,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 728322,
+      "fertility": 2.828621695412901,
+      "bytes_per_token": 2.747699506536944,
+      "encoding_seconds_all_documents": 0.21600512499571778
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "vocab_size": 100277,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 810816,
+      "fertility": 2.811516309454872,
+      "bytes_per_token": 2.775585336253848,
+      "encoding_seconds_all_documents": 0.21600512499571778
+    },
+    {
+      "tokenizer": "o200k_base",
+      "vocab_size": 200019,
+      "source": "ethereum",
+      "documents": 23,
+      "words": 30908,
+      "bytes": 249279,
+      "tokens": 70517,
+      "fertility": 2.281512876925068,
+      "bytes_per_token": 3.5350199242735796,
+      "encoding_seconds_all_documents": 0.17160254198824987
+    },
+    {
+      "tokenizer": "o200k_base",
+      "vocab_size": 200019,
+      "source": "wikipedia",
+      "documents": 380,
+      "words": 127920,
+      "bytes": 1001088,
+      "tokens": 331683,
+      "fertility": 2.5928939962476547,
+      "bytes_per_token": 3.018207143567804,
+      "encoding_seconds_all_documents": 0.17160254198824987
+    },
+    {
+      "tokenizer": "o200k_base",
+      "vocab_size": 200019,
+      "source": "wikinews",
+      "documents": 882,
+      "words": 129563,
+      "bytes": 1000122,
+      "tokens": 307078,
+      "fertility": 2.37010566288215,
+      "bytes_per_token": 3.256898898651157,
+      "encoding_seconds_all_documents": 0.17160254198824987
+    },
+    {
+      "tokenizer": "o200k_base",
+      "vocab_size": 200019,
+      "source": "general",
+      "documents": 1262,
+      "words": 257483,
+      "bytes": 2001210,
+      "tokens": 638761,
+      "fertility": 2.480789022964623,
+      "bytes_per_token": 3.132955831680394,
+      "encoding_seconds_all_documents": 0.17160254198824987
+    },
+    {
+      "tokenizer": "o200k_base",
+      "vocab_size": 200019,
+      "source": "all",
+      "documents": 1285,
+      "words": 288391,
+      "bytes": 2250489,
+      "tokens": 709278,
+      "fertility": 2.4594318130593535,
+      "bytes_per_token": 3.172929373249981,
+      "encoding_seconds_all_documents": 0.17160254198824987
+    }
+  ],
+  "h1": [
+    {
+      "vocab_size": 512,
+      "source": "ethereum",
+      "documents": 23,
+      "relative_fertility_improvement_percent": 0.9987543541662005,
+      "ci95_low": 0.7222939541117969,
+      "ci95_high": 1.2113990471670755,
+      "verdict": "supports",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 512,
+      "source": "wikipedia",
+      "documents": 380,
+      "relative_fertility_improvement_percent": -0.3380748072848979,
+      "ci95_low": -0.4586531953079025,
+      "ci95_high": -0.2112693251773717,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 512,
+      "source": "wikinews",
+      "documents": 882,
+      "relative_fertility_improvement_percent": -0.3589557312768355,
+      "ci95_low": -0.4423431866041885,
+      "ci95_high": -0.2824959534949771,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 512,
+      "source": "general",
+      "documents": 1262,
+      "relative_fertility_improvement_percent": -0.3482788597645067,
+      "ci95_low": -0.42186694114978524,
+      "ci95_high": -0.2735934553873536,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 512,
+      "source": "all",
+      "documents": 1285,
+      "relative_fertility_improvement_percent": -0.20176665487598694,
+      "ci95_low": -0.30216402065616854,
+      "ci95_high": -0.098410574152632,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 1024,
+      "source": "ethereum",
+      "documents": 23,
+      "relative_fertility_improvement_percent": 0.3982904428480495,
+      "ci95_low": 0.009637502343061117,
+      "ci95_high": 0.7680900386262827,
+      "verdict": "supports",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 1024,
+      "source": "wikipedia",
+      "documents": 380,
+      "relative_fertility_improvement_percent": -0.6800278539408974,
+      "ci95_low": -0.8040635938874618,
+      "ci95_high": -0.5390804272702937,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 1024,
+      "source": "wikinews",
+      "documents": 882,
+      "relative_fertility_improvement_percent": -0.49738767941730644,
+      "ci95_low": -0.609606395142186,
+      "ci95_high": -0.38781766681693547,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 1024,
+      "source": "general",
+      "documents": 1262,
+      "relative_fertility_improvement_percent": -0.5912474796217,
+      "ci95_low": -0.6790318856119542,
+      "ci95_high": -0.5017480054109367,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 1024,
+      "source": "all",
+      "documents": 1285,
+      "relative_fertility_improvement_percent": -0.48288107422865,
+      "ci95_low": -0.5858985901665683,
+      "ci95_high": -0.37823532272209764,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 2048,
+      "source": "ethereum",
+      "documents": 23,
+      "relative_fertility_improvement_percent": 2.5238190700275385,
+      "ci95_low": 2.0291181739972495,
+      "ci95_high": 3.0314688861064476,
+      "verdict": "supports",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 2048,
+      "source": "wikipedia",
+      "documents": 380,
+      "relative_fertility_improvement_percent": -0.6357945120354155,
+      "ci95_low": -0.8412343743889381,
+      "ci95_high": -0.4611496620368971,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 2048,
+      "source": "wikinews",
+      "documents": 882,
+      "relative_fertility_improvement_percent": -0.7235838586400888,
+      "ci95_low": -0.8397352668354544,
+      "ci95_high": -0.609089304397257,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 2048,
+      "source": "general",
+      "documents": 1262,
+      "relative_fertility_improvement_percent": -0.6783166413329591,
+      "ci95_low": -0.7941344889560775,
+      "ci95_high": -0.5681721634559239,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 2048,
+      "source": "all",
+      "documents": 1285,
+      "relative_fertility_improvement_percent": -0.3212831562217289,
+      "ci95_low": -0.5052076762261366,
+      "ci95_high": -0.1304294788499214,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 4096,
+      "source": "ethereum",
+      "documents": 23,
+      "relative_fertility_improvement_percent": 5.403615255849802,
+      "ci95_low": 4.502802676935383,
+      "ci95_high": 6.297224826079624,
+      "verdict": "supports",
+      "primary_h1": true
+    },
+    {
+      "vocab_size": 4096,
+      "source": "wikipedia",
+      "documents": 380,
+      "relative_fertility_improvement_percent": -1.0668252905447415,
+      "ci95_low": -1.3699408290913389,
+      "ci95_high": -0.6967696260166564,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 4096,
+      "source": "wikinews",
+      "documents": 882,
+      "relative_fertility_improvement_percent": -1.1176499040678458,
+      "ci95_low": -1.2568334640778478,
+      "ci95_high": -0.973797836953684,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 4096,
+      "source": "general",
+      "documents": 1262,
+      "relative_fertility_improvement_percent": -1.091274611849055,
+      "ci95_low": -1.2834637345351823,
+      "ci95_high": -0.8716782709502476,
+      "verdict": "opposite",
+      "primary_h1": false
+    },
+    {
+      "vocab_size": 4096,
+      "source": "all",
+      "documents": 1285,
+      "relative_fertility_improvement_percent": -0.3501462149029265,
+      "ci95_low": -0.7339496135647459,
+      "ci95_high": 0.05811502020132311,
+      "verdict": "inconclusive",
+      "primary_h1": false
+    }
+  ],
+  "h2": [
+    {
+      "vocab_size": 512,
+      "terms": 31,
+      "mean_penalty_A": -0.0878136200716846,
+      "mean_penalty_B": -0.039426523297491044,
+      "effect_B_minus_A": 0.04838709677419355,
+      "ci95_low": 0.0,
+      "ci95_high": 0.11290322580645161,
+      "verdict": "inconclusive",
+      "primary_h2": false
+    },
+    {
+      "vocab_size": 1024,
+      "terms": 31,
+      "mean_penalty_A": 0.026881720430107503,
+      "mean_penalty_B": 0.05913978494623656,
+      "effect_B_minus_A": 0.03225806451612903,
+      "ci95_low": -0.04838709677419353,
+      "ci95_high": 0.11290322580645161,
+      "verdict": "inconclusive",
+      "primary_h2": false
+    },
+    {
+      "vocab_size": 2048,
+      "terms": 31,
+      "mean_penalty_A": 0.3189964157706092,
+      "mean_penalty_B": 0.24014336917562726,
+      "effect_B_minus_A": -0.07885304659498206,
+      "ci95_low": -0.32795698924731187,
+      "ci95_high": 0.2222222222222222,
+      "verdict": "inconclusive",
+      "primary_h2": false
+    },
+    {
+      "vocab_size": 4096,
+      "terms": 31,
+      "mean_penalty_A": 0.19354838709677416,
+      "mean_penalty_B": 0.5268817204301074,
+      "effect_B_minus_A": 0.33333333333333337,
+      "ci95_low": 0.06451612903225808,
+      "ci95_high": 0.6236559139784946,
+      "verdict": "supports",
+      "primary_h2": true
+    }
+  ],
+  "baselines": [
+    {
+      "name": "cl100k_base",
+      "status": "complete",
+      "tiktoken_version": "0.13.0",
+      "vocab_size_including_special_tokens": 100277,
+      "method": "encode_ordinary; no BOS/EOS or chat wrapper"
+    },
+    {
+      "name": "o200k_base",
+      "status": "complete",
+      "tiktoken_version": "0.13.0",
+      "vocab_size_including_special_tokens": 200019,
+      "method": "encode_ordinary; no BOS/EOS or chat wrapper"
+    }
+  ],
+  "ab_evaluation_complete": true,
+  "external_baselines_complete": true,
+  "last_run_seconds": 14.123352416005218,
+  "last_run_at_utc": "2026-12-05T09:44:07.767447+00:00",
+  "figures": {
+    "status": "complete",
+    "files": [
+      "fertility.svg",
+      "token_lengths.svg",
+      "fertility.png",
+      "token_lengths.png"
+    ]
+  }
+}

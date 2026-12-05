@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "frozen_before_training": true,
+  "date": "2026-12-04",
+  "description": "Predefined reference spellings; unique lower/upper/title variants with equal UTF-8 byte lengths. Not a sample of natural held-out documents.",
+  "reference_terms": [
+    "Ethereum", "Bitcoin", "DeFi", "Web3", "NFT", "DAO",
+    "ERC-20", "ERC-721", "ERC-1155", "EVM", "EIP-1559", "EIP-4844",
+    "EIP-4337", "Solidity", "Vyper", "MetaMask", "Uniswap", "Aave",
+    "Chainlink", "Arbitrum", "Optimism", "IPFS", "ENS", "USDC",
+    "USDT", "DAI", "WETH", "WBTC", "MEV", "PoS", "PoW"
+  ],
+  "contexts": [
+    "W artykule opisano {term}.",
+    "Przykład dotyczy {term} w ekosystemie blockchain.",
+    "Dokumentacja wyjaśnia działanie {term}."
+  ],
+  "variant_operations": ["reference", "lower", "upper", "title"],
+  "aggregation": "Mean variant penalty per term across contexts and unique non-reference variants, then equally weighted mean across terms."
+}

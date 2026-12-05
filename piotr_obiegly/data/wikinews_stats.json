@@ -1,0 +1,66 @@
+{
+  "dataset": "SlayerLab/polish-dynaword",
+  "revision": "v0.2.6",
+  "source": "wikinews",
+  "source_url": "https://huggingface.co/datasets/SlayerLab/polish-dynaword/resolve/v0.2.6/data/wikinews/wikinews.parquet",
+  "seed": 42,
+  "shuffle_buffer_size": 1000,
+  "sampling": "streaming buffer shuffle; not a full-corpus random permutation",
+  "split_method": "SHA256(seed:text_sha256), first 8 hex digits modulo 10; 0 = test",
+  "deduplication": "exact cleaned-text SHA256, across both splits",
+  "cleaning": [
+    "Unicode NFC",
+    "LF line endings",
+    "collapse spaces and tabs",
+    "at most two consecutive newlines",
+    "strip"
+  ],
+  "wiki_cleaning": "remove residual templates, refs, media/category links, tables and code; drop unresolved wiki markup",
+  "exhaust_source": false,
+  "read": 18032,
+  "dropped_empty": 0,
+  "dropped_duplicate": 0,
+  "dropped_markup": 19,
+  "skipped_full_split": 786,
+  "splits": {
+    "train": {
+      "file": "wikinews_train.jsonl",
+      "documents": 16345,
+      "text_bytes": 20000121,
+      "target_text_bytes": 20000000,
+      "licenses": {
+        "CC-BY-2.5": 9785,
+        "CC-BY-4.0": 3150,
+        "CC-BY-2.5 AND CC-BY-4.0": 218,
+        "CC-BY-2.5 AND CC-BY-3.0": 21,
+        "CC-BY-2.5 AND CC-BY-2.5-PL": 475,
+        "CC-BY-2.5 AND CC-BY-3.0-PL": 24,
+        "CC-BY-2.5 AND CC-BY-SA-4.0": 1,
+        "CC-BY-2.5 AND CC0-1.0": 1,
+        "CC-BY-2.5 AND CC-BY-2.0": 1,
+        "CC-BY-2.5 AND CC-BY-2.0-PL": 2627,
+        "CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-2.0-PL": 5,
+        "CC-BY-4.0 AND CC-BY-2.5": 3,
+        "CC-BY-4.0 AND CC-BY-2.5-PL": 34
+      },
+      "sha256": "3c2e73be36ee7d18bc81a3991b04bda12afa5cb6bc14b8c0175a51f39ff130ad"
+    },
+    "test": {
+      "file": "wikinews_test.jsonl",
+      "documents": 882,
+      "text_bytes": 1000122,
+      "target_text_bytes": 1000000,
+      "licenses": {
+        "CC-BY-2.5": 614,
+        "CC-BY-4.0": 38,
+        "CC-BY-2.5 AND CC-BY-2.5-PL": 32,
+        "CC-BY-2.5 AND CC-BY-4.0": 12,
+        "CC-BY-2.5 AND CC-BY-3.0": 7,
+        "CC-BY-2.5 AND CC-BY-3.0-PL": 1,
+        "CC-BY-2.5 AND CC-BY-2.0-PL": 177,
+        "CC-BY-2.5 AND CC-BY-4.0 AND CC-BY-2.0-PL": 1
+      },
+      "sha256": "9cfc03bb5ccb2d7d0f181f2f6844d68abeed9e747aa2a0df36959d9eb9928c5c"
+    }
+  }
+}

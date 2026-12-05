@@ -1,0 +1,50 @@
+{
+  "dataset": "SlayerLab/polish-dynaword",
+  "revision": "v0.2.6",
+  "source": "wikipedia",
+  "source_url": "https://huggingface.co/datasets/SlayerLab/polish-dynaword/resolve/v0.2.6/data/wikipedia/wikipedia.parquet",
+  "seed": 42,
+  "shuffle_buffer_size": 1000,
+  "sampling": "seeded row-group permutation plus Python random streaming-buffer shuffle",
+  "split_method": "SHA256(seed:text_sha256), first 8 hex digits modulo 10; 0 = test",
+  "deduplication": "exact cleaned-text SHA256, across both splits",
+  "cleaning": [
+    "Unicode NFC",
+    "LF line endings",
+    "collapse spaces and tabs",
+    "at most two consecutive newlines",
+    "strip"
+  ],
+  "wiki_cleaning": "remove residual templates, refs, media/category links, tables and code; drop unresolved wiki markup",
+  "exhaust_source": false,
+  "read": 15432,
+  "dropped_empty": 0,
+  "dropped_duplicate": 0,
+  "dropped_markup": 6,
+  "skipped_full_split": 1200,
+  "splits": {
+    "train": {
+      "file": "wikipedia_train.jsonl",
+      "documents": 13846,
+      "text_bytes": 35001566,
+      "target_text_bytes": 35000000,
+      "licenses": {
+        "CC-BY-SA-3.0 AND CC-BY-SA-4.0": 6714,
+        "CC-BY-SA-3.0": 7073,
+        "CC-BY-SA-4.0": 59
+      },
+      "sha256": "8d21131b67ff7d7728b679f18a9e12bb7ea54f15dc33fa8e991fa1bad35abd99"
+    },
+    "test": {
+      "file": "wikipedia_test.jsonl",
+      "documents": 380,
+      "text_bytes": 1001088,
+      "target_text_bytes": 1000000,
+      "licenses": {
+        "CC-BY-SA-3.0 AND CC-BY-SA-4.0": 184,
+        "CC-BY-SA-3.0": 196
+      },
+      "sha256": "bbbde0848e60a2120afe2b2cc580e26629aa1f50a989b5bb1489783055c75786"
+    }
+  }
+}
