@@ -3,6 +3,8 @@
 Byte-level BPE trenowany **od zera w czystym Pythonie** (bez bibliotek). Wszystkie: alfabet bazowy 256 bajtów,
 **zero `<UNK>`, round-trip lossless**.
 
+> **Nowe: [Slayer v8](Slayer/slayer-v8-64k/)** — tokenizer 64k dla polskiego, angielskiego, kodu i pracy agentowej, następca SlayerTok v7 (numeracja SlayerTok, osobna od `slayer-v1`/`slayer-v2` niżej). Polski: 4,99 B/tok na FLORES, najlepiej w zestawieniu; szczegóły w jego README.
+
 **Organizacja repo = katalog per rozmiar słownika (`vocab`)** — bo *vocab to główna dźwignia fertility*
 (zmierzone, patrz „Krzywa vocab"). W katalogu warianty: **`slayer-v1`/`slayer-v2`** (SpeakLeash) lub **`lektury-*`** (Wolne Lektury) — patrz „Nazewnictwo".
 
