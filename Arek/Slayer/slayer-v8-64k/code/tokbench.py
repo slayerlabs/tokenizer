@@ -10,8 +10,9 @@ from tokenizers import Tokenizer
 HERE = Path(__file__).parent
 TOK = {
     "v7_64k": HERE / "v7.json",
-    "v6_32k": Path("C:/Projekty/Kolektyw/_tmp/Hart/agents-sft-runner/Mimik/1.07/evale/pakiet/tokenizer.json"),
-    "lfm3_128k": Path("C:/Projekty/Kolektyw/_tmp/Mimik/lfm3/tokenizer.json"),
+    # reference tokenizers: set the paths for your machine
+    "v6_32k": Path(os.environ.get("TOK_V6", "tokenizers/slayer_v6_32k.json")),
+    "lfm3_128k": Path(os.environ.get("TOK_LFM3", "tokenizers/lfm3_tokenizer.json")),
 }
 for _p in sorted(HERE.glob("v[89]?*.json")):
     if not _p.stem.endswith(("_run1", "_manifest", "_exclude")) and not _p.stem.startswith("v9base"):

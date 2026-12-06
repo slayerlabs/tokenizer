@@ -91,7 +91,7 @@ def fetch():
 
 
 # "agent" domain: tool calls, agent trajectories, issue+patch pairs and commit diffs.
-# Projektant's held-out bench_agent uses Hermes func-calling/json-mode, ToolACE and CommitPackFT in
+# The held-out bench_agent (#56) uses Hermes func-calling/json-mode, ToolACE and CommitPackFT in
 # python/javascript/typescript/go/rust/java/c++/shell/sql/yaml: none of those sources/languages are used here.
 CPFT_LANGS = ["c", "c#", "php", "ruby", "kotlin", "swift", "markdown", "html", "css", "json", "makefile",
               "dockerfile", "lua", "scala", "perl", "powershell", "xml", "toml", "haskell", "dart"]
@@ -178,7 +178,7 @@ def fetch_agent():
     print("FETCH-AGENT-OK", total, flush=True)
 
 
-# Documents overlapping the held-out benches (Projektant's 13-gram scan, skan_13gram_v8_dokumenty.json),
+# Documents overlapping the held-out benches (13-gram scan, see code/overlap_13gram.py),
 # indexed by position in <domain>.txt counting every separator. Applied when EXCLUDE=1.
 EXCLUDE_FILE = HERE / "v8_exclude.json"
 EXCLUDE = {}
@@ -242,7 +242,7 @@ def mixed():
 
 def train():
     import rustbpe
-    sys.path.insert(0, str(HERE))  # slayertok_run.py (SlayerTok v7, fabryka-experiments) is vendored next to this file
+    sys.path.insert(0, str(HERE))  # slayertok_run.py (SlayerTok v7 exporter) is vendored next to this file
     import slayertok_run as v7  # reuse the bit-exact rustbpe -> HF export and the same 256 structural tokens
     t0 = time.time()
     t = rustbpe.Tokenizer()
