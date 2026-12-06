@@ -102,12 +102,31 @@ Przed tokenizacją normalizuj tekst do NFC (`unicodedata.normalize("NFC", text)`
 - **Tokeny strukturalne (256):** m.in. `<|im_start|>`, `<|im_end|>`, `<|eot|>`, `<|think_start|>`,
   `<|tool_call_start|>`, `<|tool_result_start|>`, `<|untrusted_start|>`, `<|fim_prefix|>` i 240 zarezerwowanych.
 
+## Jak odtworzyć
+
+Wszystko potrzebne jest w tym katalogu: [`code/`](code/) (budowa i testy, z eksporterem rustbpe → HF z v7) i
+[`manifests/`](manifests/) (przypięty korpus: rewizje, pliki, sumy; lista wykluczeń po skanie 13-gramów).
+
+```sh
+cd code
+python v8_build.py fetch && python v8_build.py fetch_agent          # korpus z przypiętych rewizji
+AGENT=1 EXCLUDE=1 CLEAN=1 CAP=8 WS_CAP=32 NFD_FRAC=0.2 VOCAB=57344 NAME=v9base56c python v8_build.py train
+AGENT=1 EXCLUDE=1 CLEAN=1 CAP=8 WS_CAP=32 NFD_FRAC=0.2 PRETOK=wordrun python v9_build.py v9base56c.json v9d
+```
+
+Wynik powinien mieć sha256 `42fd6800…` (dwie niezależne budowy dały ten sam plik). Budowa trwa ok. 2 min (baza) i
+5 min (superwordy) na CPU stacji roboczej.
+
+- **Pomiar kompresji:** `code/tokbench.py` (ścieżki do plików testowych i porównywanych tokenizerów ustaw na górze
+  pliku).
+- **Tokeny sterujące:** `python code/v8_special_test.py tokenizer.json` musi zakończyć się `SPECIAL-TEST-OK`.
+- **Drugi, niezależny pomiar:** `bench_metrics.py` i `build_agent_bench.py` w `fabryka-experiments`
+  (`projects/tokenizer/tokenizer-v7-bpe-rustbpe/code/`).
+
 ## Co dalej (do ulepszenia)
 
 - **Kod:** dogonić Llamę-3 i Qwen2.5 (3,70 wobec 3,95 i 3,90) bez straty polskiego.
 - **Test modelu:** dwa małe modele, v7 vs v8, porównane w bitach na bajt. Tylko to pokaże, czy lepszy tokenizer daje
   lepszy model.
-- **Pomiary do powtórzenia:** `bench_metrics.py` i `build_agent_bench.py` w `fabryka-experiments`
-  (`projects/tokenizer/tokenizer-v7-bpe-rustbpe/code/`).
 
 Autor: Arkadiusz Słota — Fabryka AI SlayerLab.
