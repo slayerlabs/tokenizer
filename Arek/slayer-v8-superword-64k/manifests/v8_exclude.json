@@ -1,0 +1,33 @@
+{
+ "contaminated_grams": 1192,
+ "boilerplate_grams": 463,
+ "min_hits": 20,
+ "max_df": 10,
+ "docs": [
+  {
+   "file": "code.txt",
+   "doc_index": 24227,
+   "hits": 59
+  },
+  {
+   "file": "code.txt",
+   "doc_index": 29915,
+   "hits": 30
+  },
+  {
+   "file": "code.txt",
+   "doc_index": 43580,
+   "hits": 30
+  },
+  {
+   "file": "code.txt",
+   "doc_index": 48332,
+   "hits": 30
+  },
+  {
+   "file": "math.txt",
+   "doc_index": 17488,
+   "hits": 649
+  }
+ ]
+}
