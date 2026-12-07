@@ -24,6 +24,22 @@ python trenuj_tokenizer.py --alg bpe --vocab-size 256000 --byte-fallback \
   --out tokenizer-256k.json
 ```
 
+## Jak mierzyłem
+
+- **Held-out:** co 500. dokument z korpusu treningowego (PL + EN), razem **1341 PL + 635 EN** doków. Tokenizer ich nie widział w treningu.
+- **Definicja słowa:** ciąg znaków nie-białych (`\S+`).
+- **Metryki:** fertility (tokeny/słowo ↓), znaki/token (↑), round-trip (decode∘encode == input, %), BPB (sonda tiny-LM, 800 kroków), NFD %, SI/ISS (replika MorphBPE).
+
+## Wyniki vs generyczny tokenizer (ten sam held-out)
+
+| tokenizer | \|V\| | PL fert↓ | PL znak/tok↑ | EN fert↓ | EN znak/tok↑ | round-trip |
+|---|---|---|---|---|---|---|
+| **Hipek-256k** | 256000 | **1.285** | **5.50** | **1.234** | **4.97** | 84.0% / 90.4% |
+| o200k_base | 200000 | 2.216 | 3.19 | 1.273 | 4.82 | 100% |
+| cl100k_base | 100256 | 2.603 | 2.71 | 1.286 | 4.77 | 100% |
+
+**2× mniej tokenów na słowo po polsku niż cl100k_base** (fertility 1.285 vs 2.603), przy lepszym EN niż oba generyczne tokenizery.
+
 ## Leaderboard (jeden run, sonda 800 kroków)
 
 | # | tokenizer | \|V\| | PL t/sł | EN t/sł | NFD % | SI | adv t/zn | PL BPB | EN BPB |
@@ -39,6 +55,13 @@ python trenuj_tokenizer.py --alg bpe --vocab-size 256000 --byte-fallback \
 | 9 | lfm2 | 64400 | 2.49 | 1.31 | 22.22 | 0.11 | 0.418 | 3.309 | 2.307 |
 
 BPB ma bias |V| (arXiv:2611.04215); fertility i NFD są czyste. Sonda niedotrenowana (800 kroków) → ±0.05–0.07 szum w środku stawki; czoło (Hipek) i dół stabilne.
+
+## Co mnie zaskoczyło
+
+1. **NFKC to darmowe NFD 0% — ale kosztuje round-trip.** Bez normalizacji diakrytyki NFD rozbijają słowo na 2–3× więcej tokenów (Arek: NFD 47%). NFKC to składa (NFD 0%, fertility ↓). Cena: round-trip spada do **84% (PL) / 90% (EN)** — bo normalizacja zmienia *formę* Unicode (decomposed → composed, ligatury → osobne znaki), nie treść. To świadomy wybór (standard SentencePiece); jeśli wymagany jest round-trip 100%, wystarczy `--normalization none`.
+2. **Regex cl100k vs gpt2 to szum** (<0.004 BPB). Grupowanie cyfr w kawałki 1-3 nie rusza BPB na tekście ogólnym — liczy się dopiero na długich liczbach/ID, których w korpusie jest mało.
+3. **Rozmiar słownika nie wypłaszcza się przy 128k.** Krzywa dalej opada: PL BPB 2.24 (128k) → 2.22 (200k) → 2.17 (256k), a SI rośnie samo z siebie 0.33 → 0.40 → 0.45 (większy słownik łapie całe morfemy).
+4. **MorphBPE (α) nie pomaga — wynik negatywny.** Sweep α (vocab 2k, 4M znaków): SI płaskie, BPB *gorsze* z α. Korzyść z α w extrinsic eval to artefakt małego korpusu; trening nie skaluje się (kwadratowo).
 
 ## Koszt embeddingu (model 4.2B, hidden 3584)
 
