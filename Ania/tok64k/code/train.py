@@ -46,6 +46,22 @@ REGEX["custom-exaone-r2l"] = REGEX["exaone-moe"].replace(r"|\p{N}|", r"|\p{N}{1,
 WORD_STAGE["custom-exaone-r2l"] = WORD_STAGE["exaone-moe"].replace(r"|\p{N}|", r"|\p{N}{1,3}(?=(?:\p{N}{3})*(?!\p{N}))|")
 assert REGEX["custom-exaone-r2l"] != REGEX["exaone-moe"] and WORD_STAGE["custom-exaone-r2l"] != WORD_STAGE["exaone-moe"]
 
+# "lines" (custom, needs a llama.cpp pre-type): newline + indentation is one piece, letters take only a leading space,
+# numbers in groups of 3 from the right. Stage 2 lets superwords span letters, punctuation and single spaces inside
+# a line (`self.assertEqual(`, `"type": "string"`), never newlines, digits or runs of 2+ spaces. Every base
+# boundary inside such a chunk is letter|punct, punct|letter or x|space-x, and no base merge crosses those, so the
+# base split inside a chunk equals the stage-1 split (no unreachable base tokens).
+_NL, _DIG = r"[\r\n]+[^\S\r\n]*", r"\p{N}{1,3}(?=(?:\p{N}{3})*(?!\p{N}))"
+_WS = r"[^\S\r\n]+(?!\S)|[^\S\r\n]+"
+WORD_STAGE["lines"] = rf"{_NL}|{_DIG}| ?(?:\p{{L}}\p{{M}}*)+| ?[^\s\p{{L}}\p{{N}}]+|{_WS}"
+REGEX["lines"] = rf"{_NL}|{_DIG}|(?:[^\s\p{{N}}]+| (?=[^\s\p{{N}}]))+|{_WS}"
+REGEX["lines-word"] = WORD_STAGE["lines"]  # the same family without superwords
+# lines2: same line-level stage 2, but the base keeps one punctuation char glued to a word (`.append`, `_weather`),
+# which "lines" loses on code. Base splits inside a chunk may then differ from stage 1 (`{"` + `name` vs `{` +
+# `"name`); stage 2 is learned from the chunk-level encoding, i.e. exactly what inference produces.
+WORD_STAGE["lines2"] = rf"(?i:'s|'t|'re|'ve|'m|'ll|'d)|{_NL}|{_DIG}|[^\r\n\p{{L}}\p{{N}}]?(?:\p{{L}}\p{{M}}*)+| ?[^\s\p{{L}}\p{{N}}]+|{_WS}"
+REGEX["lines2"] = REGEX["lines"]
+
 # Arek's v8 ids 65280..65295 kept as they are, then reserved. Only "<|...|>" names: llama.cpp's converter marks
 # other added tokens (e.g. Hermes "<tool_call>", "<think>") USER_DEFINED, and llama.cpp then turns those strings into
 # the token even in untrusted text (measured: code/llamacpp_parity.py). Hermes tags stay ordinary text for BPE.
@@ -297,7 +313,9 @@ def main():
     mix, nfc = parse_mix(a.mix), not a.no_nfc
     t0 = time.time()
     stats, skipped = {}, None
-    assert a.total == TOTAL or (a.model == "bpe" and not a.superwords), "nesting: plain BPE only"
+    # >64K: ids 65280..65535 stay structural; plain BPE is then a matryoshka, a superword build is not (its first
+    # 64K ids differ from a 64K superword build).
+    assert a.total == TOTAL or a.model == "bpe", "Unigram has no ordered merges to lay out above 64K"
     n_merge_vocab = a.total - N_STRUCT
     if a.superwords:
         assert a.regex in WORD_STAGE, f"superwords need a multi-word regex: {list(WORD_STAGE)}"

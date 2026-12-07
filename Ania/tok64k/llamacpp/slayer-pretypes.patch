@@ -1,8 +1,8 @@
 diff --git a/src/llama-vocab.cpp b/src/llama-vocab.cpp
-index 8b93566..bb638b3 100644
+index 8b93566..7d1d9d9 100644
 --- a/src/llama-vocab.cpp
 +++ b/src/llama-vocab.cpp
-@@ -551,6 +551,12 @@ struct llm_tokenizer_bpe : llm_tokenizer {
+@@ -551,6 +551,18 @@ struct llm_tokenizer_bpe : llm_tokenizer {
                      "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])|[^\\r\\n\\p{L}\\p{N}]?(?:\\p{L}\\p{M}*(?: \\p{L}\\p{M}*)*)+|\\p{N}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n/]?|\\s*[\\r\\n]|\\s+(?!\\S)|\\s+",
                  };
                  break;
@@ -12,28 +12,38 @@ index 8b93566..bb638b3 100644
 +                    "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])|[^\\r\\n\\p{L}\\p{N}]?(?:\\p{L}\\p{M}*(?: \\p{L}\\p{M}*)*)+|\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))| ?[^\\s\\p{L}\\p{N}]+[\\r\\n/]?|\\s*[\\r\\n]|\\s+(?!\\S)|\\s+",
 +                };
 +                break;
++            case LLAMA_VOCAB_PRE_TYPE_SLAYER_LINES:
++                // newline + indentation as one piece, line-level superwords, numbers in right-aligned groups of 3
++                regex_exprs = {
++                    "[\\r\\n]+[^\\S\\r\\n]*|\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))|(?:[^\\s\\p{N}]+| (?=[^\\s\\p{N}]))+|[^\\S\\r\\n]+(?!\\S)|[^\\S\\r\\n]+",
++                };
++                break;
              case LLAMA_VOCAB_PRE_TYPE_GEMMA4:
                  // Gemma4 uses SPM-style BPE: spaces are replaced with ▁ by the
                  // normalizer, then BPE merges run on the whole text without
-@@ -2659,6 +2665,9 @@ void llama_vocab::impl::load(llama_model_loader & ml, const LLM_KV & kv) {
+@@ -2659,6 +2671,12 @@ void llama_vocab::impl::load(llama_model_loader & ml, const LLM_KV & kv) {
              } else if (
                  tokenizer_pre == "exaone-moe") {
                  pre_type = LLAMA_VOCAB_PRE_TYPE_EXAONE_MOE;
 +            } else if (
 +                tokenizer_pre == "slayer-tok") {
 +                pre_type = LLAMA_VOCAB_PRE_TYPE_SLAYER_TOK;
++            } else if (
++                tokenizer_pre == "slayer-lines") {
++                pre_type = LLAMA_VOCAB_PRE_TYPE_SLAYER_LINES;
              } else if (
                  tokenizer_pre == "chameleon") {
                  pre_type = LLAMA_VOCAB_PRE_TYPE_CHAMELEON;
 diff --git a/src/llama-vocab.h b/src/llama-vocab.h
-index b3e8cd7..af732b4 100644
+index b3e8cd7..6d3bbb8 100644
 --- a/src/llama-vocab.h
 +++ b/src/llama-vocab.h
-@@ -78,6 +78,7 @@ enum llama_vocab_pre_type {
+@@ -78,6 +78,8 @@ enum llama_vocab_pre_type {
      LLAMA_VOCAB_PRE_TYPE_TEKKEN_NUM3       = 66,
      LLAMA_VOCAB_PRE_TYPE_ZONOS3            = 67,
      LLAMA_VOCAB_PRE_TYPE_RAON              = 68,
 +    LLAMA_VOCAB_PRE_TYPE_SLAYER_TOK        = 69,
++    LLAMA_VOCAB_PRE_TYPE_SLAYER_LINES      = 70,
  };
  
  // HF Metaspace pre-tokenizer prepend_scheme

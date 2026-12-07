@@ -1,0 +1,482 @@
+{
+ "format": "UTF-8, NFC, each document terminated by \\x00\\n (\\x00 inside text removed)",
+ "purpose": "unseen second test set: candidate selection was tuned on bench/; nothing here is in corpus/ or bench/",
+ "disjoint_check": {
+  "against": [
+   "corpus/manifest.json",
+   "bench/manifest.json"
+  ],
+  "clashes": []
+ },
+ "sets": {
+  "pl_flores_dev": {
+   "domain": "pl",
+   "file": "bench2/data/pl_flores_dev.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "israel/flores_plus",
+     "revision": "1d1f263512cd1486de8ff1836c057f90f9f788ac",
+     "files": [
+      "validation.csv"
+     ],
+     "note": "ungated mirror of FLORES+ dev split (997 sentences); column pol_Latn, one doc per source URL"
+    }
+   ],
+   "status": "ok",
+   "docs": 281,
+   "bytes": 143108,
+   "sha256": "63961f4219ffa0bb1e67639e0295ba1c7d790d52fb963cecbda578ce16873154",
+   "split": "dev",
+   "sentences": 997
+  },
+  "en_flores_dev": {
+   "domain": "en",
+   "file": "bench2/data/en_flores_dev.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "israel/flores_plus",
+     "revision": "1d1f263512cd1486de8ff1836c057f90f9f788ac",
+     "files": [
+      "validation.csv"
+     ],
+     "note": "same, column eng_Latn"
+    }
+   ],
+   "status": "ok",
+   "docs": 281,
+   "bytes": 126568,
+   "sha256": "25b7a77b677e7c634dac0eafb3c351547a4560f9f81f29c69998cdfa6ef37148",
+   "split": "dev",
+   "sentences": 997
+  },
+  "pl_web_b": {
+   "domain": "pl",
+   "file": "bench2/data/pl_web_b.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "HuggingFaceFW/fineweb-2",
+     "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+     "files": [
+      "data/pol_Latn/train/001_00007.parquet"
+     ],
+     "filter": "200 < len < 60000, row groups shuffled random.Random(2), first 3000 docs"
+    }
+   ],
+   "status": "ok",
+   "docs": 3000,
+   "bytes": 8299999,
+   "sha256": "ccdc46114d9123eeb4d8514c0a6c2e007413ccef909108f4c33d078bd4455a2f"
+  },
+  "pl_wiki_b": {
+   "domain": "pl",
+   "file": "bench2/data/pl_wiki_b.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "omarkamali/wikipedia-monthly",
+     "revision": "155cc6a7906ee0cfa0e4f80ad5dd77630e29720c",
+     "files": [
+      "20250702.pl/train-00025-of-00026.parquet"
+     ],
+     "filter": "articles whose page id AND title are absent from wikimedia/wikipedia 20231101.pl (all 6 files); len > 500; row groups shuffled random.Random(3)"
+    },
+    {
+     "type": "hf_dataset",
+     "repo": "wikimedia/wikipedia",
+     "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+     "files": [
+      "20231101.pl/train-00000-of-00006.parquet",
+      "20231101.pl/train-00001-of-00006.parquet",
+      "20231101.pl/train-00002-of-00006.parquet",
+      "20231101.pl/train-00003-of-00006.parquet",
+      "20231101.pl/train-00004-of-00006.parquet",
+      "20231101.pl/train-00005-of-00006.parquet"
+     ],
+     "role": "exclusion list only (id, title columns)"
+    }
+   ],
+   "status": "ok",
+   "docs": 779,
+   "bytes": 2239448,
+   "sha256": "2117868d665b1da77bbd921ded944149114f9b82fb42b0d59c3f5f0b78fb2eeb",
+   "excluded_2023_pages": 1587721,
+   "articles_scanned": 1000
+  },
+  "en_edu_b": {
+   "domain": "en",
+   "file": "bench2/data/en_edu_b.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "HuggingFaceFW/fineweb-edu",
+     "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+     "files": [
+      "sample/100BT/013_00005.parquet"
+     ],
+     "filter": "200 < len < 60000, row groups shuffled random.Random(4)"
+    }
+   ],
+   "status": "ok",
+   "docs": 461,
+   "bytes": 2014959,
+   "sha256": "a834cb48aa18f5f60f2bb04da7d47f4db96cbebb4e01554e8264afe886415804"
+  },
+  "code_b": {
+   "domain": "code",
+   "file": "bench2/data/code_b.txt",
+   "sources": [
+    {
+     "type": "github",
+     "repo": "karpathy/nanochat",
+     "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+     "files": [
+      "*.py"
+     ],
+     "language": "python",
+     "licence": "MIT",
+     "created": "2025-10"
+    },
+    {
+     "type": "github",
+     "repo": "usestrix/strix",
+     "revision": "a5156209d2534d7e330177f55a56d8864ff251ab",
+     "files": [
+      "/strix/**/*.py"
+     ],
+     "language": "python",
+     "licence": "Apache-2.0",
+     "created": "2025-08"
+    },
+    {
+     "type": "github",
+     "repo": "google-gemini/gemini-cli",
+     "revision": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+     "files": [
+      "/packages/**/*.ts"
+     ],
+     "language": "typescript",
+     "licence": "Apache-2.0",
+     "created": "2025-04"
+    },
+    {
+     "type": "github",
+     "repo": "BloopAI/vibe-kanban",
+     "revision": "09576b3e6589abe3ee11d090fc1abd506bc39272",
+     "files": [
+      "*.rs"
+     ],
+     "language": "rust",
+     "licence": "Apache-2.0",
+     "created": "2025-06"
+    },
+    {
+     "type": "github",
+     "repo": "TecharoHQ/anubis",
+     "revision": "c7971de2bd79d4b132bb314165a1ba2301b2b257",
+     "files": [
+      "*.go"
+     ],
+     "language": "go",
+     "licence": "MIT",
+     "created": "2025-03"
+    },
+    {
+     "type": "github",
+     "repo": "agentscope-ai/agentscope-java",
+     "revision": "d42bc7799b847d313478daa96e667f0eb7f47b72",
+     "files": [
+      "*.java"
+     ],
+     "language": "java",
+     "licence": "Apache-2.0",
+     "created": "2025-09"
+    },
+    {
+     "type": "github",
+     "repo": "AIDotNet/OpenDeepWiki",
+     "revision": "4703a5e55d96c457f6dd270380df39a373147829",
+     "files": [
+      "*.cs"
+     ],
+     "language": "csharp",
+     "licence": "MIT",
+     "created": "2025-04"
+    }
+   ],
+   "status": "ok",
+   "docs": 238,
+   "bytes": 1844979,
+   "sha256": "67346617b4cca3ae1a7c645cada451d89588f29a756e78815d6e21afce063f8b",
+   "per_repo": [
+    {
+     "language": "python",
+     "repo": "karpathy/nanochat",
+     "revision": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+     "files": 26,
+     "bytes": 250844
+    },
+    {
+     "language": "python",
+     "repo": "usestrix/strix",
+     "revision": "a5156209d2534d7e330177f55a56d8864ff251ab",
+     "files": 19,
+     "bytes": 259385
+    },
+    {
+     "language": "typescript",
+     "repo": "google-gemini/gemini-cli",
+     "revision": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+     "files": 34,
+     "bytes": 251215
+    },
+    {
+     "language": "rust",
+     "repo": "BloopAI/vibe-kanban",
+     "revision": "09576b3e6589abe3ee11d090fc1abd506bc39272",
+     "files": 39,
+     "bytes": 252327
+    },
+    {
+     "language": "go",
+     "repo": "TecharoHQ/anubis",
+     "revision": "c7971de2bd79d4b132bb314165a1ba2301b2b257",
+     "files": 65,
+     "bytes": 277507
+    },
+    {
+     "language": "java",
+     "repo": "agentscope-ai/agentscope-java",
+     "revision": "d42bc7799b847d313478daa96e667f0eb7f47b72",
+     "files": 19,
+     "bytes": 265537
+    },
+    {
+     "language": "csharp",
+     "repo": "AIDotNet/OpenDeepWiki",
+     "revision": "4703a5e55d96c457f6dd270380df39a373147829",
+     "files": 36,
+     "bytes": 287688
+    }
+   ]
+  },
+  "agent_b": {
+   "domain": "agent",
+   "file": "bench2/data/agent_b.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "Salesforce/APIGen-MT-5k",
+     "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+     "files": [
+      "apigen-mt_5k.json"
+     ],
+     "licence": "CC-BY-NC-4.0 (measurement only, never training)",
+     "render": "Hermes/Qwen: system = policy + <tools> block, function_call -> assistant <tool_call>, observation -> user <tool_response>; chat markers omitted"
+    }
+   ],
+   "status": "ok",
+   "docs": 84,
+   "bytes": 2005952,
+   "sha256": "5a12548c586ef94ea4495e3e9b197c618b8fce00dbfdbbf0cb334296df190046",
+   "conversations": 84
+  },
+  "agent_b_calls": {
+   "domain": "agent",
+   "file": "bench2/data/agent_b_calls.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "Salesforce/APIGen-MT-5k",
+     "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+     "files": [
+      "apigen-mt_5k.json"
+     ],
+     "note": "only the <tool_call>...</tool_call> segments, one doc per conversation (segments joined by \\n): the agent_b conversations first, then the following ones in the same seeded order up to 300 KB"
+    }
+   ],
+   "status": "ok",
+   "docs": 437,
+   "bytes": 301089,
+   "sha256": "1dff66332ceedbec6ba90f7dfb66215da19b635406b968dd7918bb863cc5c6bc",
+   "conversations": 437
+  },
+  "mcp_b": {
+   "domain": "agent",
+   "file": "bench2/data/mcp_b.txt",
+   "sources": [
+    {
+     "type": "npm/pypi",
+     "repo": "upstash/context7",
+     "package": "@upstash/context7-mcp@4.9.6"
+    },
+    {
+     "type": "npm/pypi",
+     "repo": "ChromeDevTools/chrome-devtools-mcp",
+     "package": "chrome-devtools-mcp@1.15.0"
+    },
+    {
+     "type": "npm/pypi",
+     "repo": "makenotion/notion-mcp-server",
+     "package": "@notionhq/notion-mcp-server@2.6.1"
+    },
+    {
+     "type": "npm/pypi",
+     "repo": "brave/brave-search-mcp-server",
+     "package": "@brave/brave-search-mcp-server@2.2.0"
+    },
+    {
+     "type": "npm/pypi",
+     "repo": "awslabs/mcp",
+     "package": "awslabs.aws-documentation-mcp-server==1.2.8"
+    }
+   ],
+   "status": "ok",
+   "docs": 14,
+   "bytes": 442485,
+   "sha256": "7c532a41c874ce98bdc9eececb5629eb7fac53fe50e7213c8e3bc980ea0b02d5",
+   "servers": [
+    {
+     "server": "context7",
+     "repo": "upstash/context7",
+     "package": "@upstash/context7-mcp@4.9.6",
+     "serverInfo": {
+      "name": "Context7",
+      "title": "Context7",
+      "version": "4.9.6",
+      "websiteUrl": "https://context7.com",
+      "description": "Context7 provides up-to-date documentation and code examples for libraries and frameworks.",
+      "icons": [
+       {
+        "src": "https://context7.com/context7-icon-green.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+         "any"
+        ]
+       },
+       {
+        "src": "https://context7.com/context7-icon-green.png",
+        "mimeType": "image/png",
+        "sizes": [
+         "512x512"
+        ]
+       }
+      ]
+     },
+     "tools_total": 2,
+     "tools": 2,
+     "tool_names_seen_in_corpus_agent": []
+    },
+    {
+     "server": "chrome-devtools",
+     "repo": "ChromeDevTools/chrome-devtools-mcp",
+     "package": "chrome-devtools-mcp@1.15.0",
+     "serverInfo": {
+      "name": "chrome_devtools",
+      "title": "Chrome DevTools MCP server",
+      "version": "1.15.0"
+     },
+     "tools_total": 33,
+     "tools": 32,
+     "tool_names_seen_in_corpus_agent": [
+      "click",
+      "drag",
+      "fill",
+      "hover",
+      "take_screenshot",
+      "upload_file",
+      "wait_for"
+     ]
+    },
+    {
+     "server": "notion",
+     "repo": "makenotion/notion-mcp-server",
+     "package": "@notionhq/notion-mcp-server@2.6.1",
+     "serverInfo": {
+      "name": "Notion API",
+      "version": "1.0.0"
+     },
+     "tools_total": 24,
+     "tools": 24,
+     "tool_names_seen_in_corpus_agent": []
+    },
+    {
+     "server": "aws-documentation",
+     "repo": "awslabs/mcp",
+     "package": "awslabs.aws-documentation-mcp-server==1.2.8",
+     "serverInfo": {
+      "name": "awslabs.aws-documentation-mcp-server",
+      "version": ""
+     },
+     "tools_total": 5,
+     "tools": 5,
+     "tool_names_seen_in_corpus_agent": [
+      "search_table",
+      "recommend"
+     ]
+    }
+   ],
+   "skipped_servers": [
+    {
+     "server": "brave-search",
+     "command": "npx -y @brave/brave-search-mcp-server@2.2.0",
+     "reason": "no JSON-RPC response within the timeout (server exited or blocked at start, e.g. missing API key)"
+    }
+   ],
+   "note": "tools/list results are real; tools/call arguments synthesized from inputSchema; tool_names_seen_in_corpus_agent = quoted tool names found verbatim in corpus/agent.txt"
+  }
+ },
+ "forbidden_for_training": {
+  "hf_datasets": [
+   {
+    "repo": "israel/flores_plus",
+    "files": [
+     "validation.csv"
+    ]
+   },
+   {
+    "repo": "HuggingFaceFW/fineweb-2",
+    "files": [
+     "data/pol_Latn/train/001_00007.parquet"
+    ]
+   },
+   {
+    "repo": "omarkamali/wikipedia-monthly",
+    "files": [
+     "20250702.pl/train-00025-of-00026.parquet"
+    ]
+   },
+   {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "files": [
+     "sample/100BT/013_00005.parquet"
+    ]
+   },
+   {
+    "repo": "Salesforce/APIGen-MT-5k",
+    "files": [
+     "apigen-mt_5k.json"
+    ]
+   }
+  ],
+  "github_repos": [
+   "AIDotNet/OpenDeepWiki",
+   "BloopAI/vibe-kanban",
+   "TecharoHQ/anubis",
+   "agentscope-ai/agentscope-java",
+   "google-gemini/gemini-cli",
+   "karpathy/nanochat",
+   "usestrix/strix"
+  ],
+  "npm_pypi_packages": [
+   "@brave/brave-search-mcp-server@2.2.0",
+   "@notionhq/notion-mcp-server@2.6.1",
+   "@upstash/context7-mcp@4.9.6",
+   "awslabs.aws-documentation-mcp-server==1.2.8",
+   "chrome-devtools-mcp@1.15.0"
+  ],
+  "note": "pl_wiki_b: pages of omarkamali/wikipedia-monthly 20250702.pl shard 25 (new since 2023-11); any newer pl Wikipedia dump also contains them"
+ }
+}

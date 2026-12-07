@@ -268,7 +268,9 @@ def convert(spec, src, dst):
 
 # ---------------------------------------------------------------- registry
 def ours():
-    return {f"ours:{p.stem}": {"kind": "ours", "path": str(p)} for p in sorted(OURS.glob("*.json"))} if OURS.exists() else {}
+    if not OURS.exists():
+        return {}
+    return {f"ours:{p.stem}": {"kind": "ours", "path": str(p)} for p in sorted(OURS.glob("*.json")) if not p.stem.endswith("_manifest")}
 
 
 def all_specs():
