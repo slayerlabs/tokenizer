@@ -8221,8 +8221,2034 @@
    "runtime_s": 14.4,
    "runtime_compression_s": 10.7,
    "speed_MBps": 2.98
+  },
+  "ours:clean0": {
+   "name": "ours:clean0",
+   "vocab_size": 65536,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/clean0.json",
+   "sha256": "41b622aa184609a2468bb5d535dd6c3f62cf8d69334527ba2dc7aaebe8c65eff",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 587736,
+     "bytes_per_token": 3.4127,
+     "chars_per_token": 3.4127,
+     "tokens_per_word": 2.1287
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 126310,
+     "bytes_per_token": 2.3768,
+     "chars_per_token": 2.3768,
+     "tokens_per_word": 5.1381
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 528174,
+     "bytes_per_token": 3.4922,
+     "chars_per_token": 3.4818,
+     "tokens_per_word": 2.9527
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 450323,
+     "bytes_per_token": 4.4724,
+     "chars_per_token": 4.4473,
+     "tokens_per_word": 1.3568
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 27764,
+     "bytes_per_token": 4.5385,
+     "chars_per_token": 4.535,
+     "tokens_per_word": 1.3016
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 108377,
+     "bytes_per_token": 4.0826,
+     "chars_per_token": 4.0823,
+     "tokens_per_word": 3.3349
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 28728,
+     "bytes_per_token": 4.9619,
+     "chars_per_token": 4.6709,
+     "tokens_per_word": 1.5224
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1765745,
+     "bytes_per_token": 4.6972,
+     "chars_per_token": 4.4468,
+     "tokens_per_word": 1.6016
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 622080,
+     "bytes_per_token": 3.5974,
+     "chars_per_token": 3.4074,
+     "tokens_per_word": 2.1076
+    }
+   },
+   "aggregate": {
+    "PL": 4.4188,
+    "EN": 4.5054,
+    "CODE": 3.4922,
+    "AGENT": 3.2907,
+    "MATH": null,
+    "PL_tokens_per_word": 1.706
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.0636,
+   "nodiacritics_multiplier": 1.2073,
+   "vocab": {
+    "non_added": 65280,
+    "byte_fragments": 494,
+    "unreachable": 1,
+    "unreachable_examples": [
+     "\" I'\""
+    ],
+    "unused_on_bench": 7595,
+    "unused_share": 0.1163,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xcc'",
+     "'\\\\xcd'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd8'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf3'",
+     "'\\\\xf4'",
+     "'\\\\xf5'",
+     "'\\\\xf6'",
+     "'\\\\xf7'"
+    ],
+    "longest_token_bytes": 28,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "' ………………………'",
+     "'……………………'",
+     "' niepełnosprawnościami'",
+     "' niepełnosprawnością'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' cyberbezpieczeństwa'",
+     "' odpowiedzialnością'",
+     "' przedsiębiorczości'",
+     "'…………………'",
+     "' Przedsiębiorczości'"
+    ],
+    "mean_token_bytes": 6.7
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "1",
+     "4",
+     "1",
+     "5",
+     "9"
+    ],
+    "2026-12-07": [
+     "2",
+     "0",
+     "2",
+     "6",
+     "-",
+     "1",
+     "2",
+     "-",
+     "0",
+     "7"
+    ],
+    " 42": [
+     " ",
+     "4",
+     "2"
+    ],
+    "x=1000000": [
+     "x",
+     "=",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "przedsiębiorstwami": [
+     "przed",
+     "siębior",
+     "stwami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return",
+     " x"
+    ],
+    "        return x": [
+     "       ",
+     " return",
+     " x"
+    ],
+    "            return x": [
+     "           ",
+     " return",
+     " x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"",
+     "name",
+     "\":",
+     " \"",
+     "get",
+     "_",
+     "weather",
+     "\",",
+     " \"",
+     "arguments",
+     "\":",
+     " {\"",
+     "city",
+     "\":",
+     " \"",
+     "Kraków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 5,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 7.1,
+   "runtime_compression_s": 4.7,
+   "speed_MBps": 4.62
+  },
+  "ours:cleanl16": {
+   "name": "ours:cleanl16",
+   "vocab_size": 65536,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/cleanl16.json",
+   "sha256": "a50a17c01607c8e2a45a23164b61efdbef271f0c045381762a5a06415899b77c",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 406024,
+     "bytes_per_token": 4.9401,
+     "chars_per_token": 4.94,
+     "tokens_per_word": 1.4705
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 79267,
+     "bytes_per_token": 3.7874,
+     "chars_per_token": 3.7874,
+     "tokens_per_word": 3.2245
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 455475,
+     "bytes_per_token": 4.0496,
+     "chars_per_token": 4.0375,
+     "tokens_per_word": 2.5463
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 380281,
+     "bytes_per_token": 5.2962,
+     "chars_per_token": 5.2664,
+     "tokens_per_word": 1.1458
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 23529,
+     "bytes_per_token": 5.3553,
+     "chars_per_token": 5.3513,
+     "tokens_per_word": 1.103
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 75262,
+     "bytes_per_token": 5.8789,
+     "chars_per_token": 5.8785,
+     "tokens_per_word": 2.3159
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 26157,
+     "bytes_per_token": 5.4496,
+     "chars_per_token": 5.13,
+     "tokens_per_word": 1.3862
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1624509,
+     "bytes_per_token": 5.1055,
+     "chars_per_token": 4.8334,
+     "tokens_per_word": 1.4735
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 597550,
+     "bytes_per_token": 3.7451,
+     "chars_per_token": 3.5473,
+     "tokens_per_word": 2.0245
+    }
+   },
+   "aggregate": {
+    "PL": 4.7667,
+    "EN": 5.3257,
+    "CODE": 4.0496,
+    "AGENT": 4.8688,
+    "MATH": null,
+    "PL_tokens_per_word": 1.5872
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.093,
+   "nodiacritics_multiplier": 1.2527,
+   "vocab": {
+    "non_added": 65280,
+    "byte_fragments": 441,
+    "unreachable": 0,
+    "unreachable_examples": [],
+    "unused_on_bench": 8163,
+    "unused_share": 0.125,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf3'",
+     "'\\\\xf4'",
+     "'\\\\xf5'",
+     "'\\\\xf6'",
+     "'\\\\xf7'",
+     "'\\\\xf8'",
+     "'\\\\xf9'",
+     "'\\\\xfa'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "'--------------------------------'",
+     "'================================'",
+     "'................................'",
+     "'********************************'",
+     "'////////////////////////////////'",
+     "' okrążająca Słońce w ciągu'",
+     "'################################'",
+     "' Nowa Akwitania, w departamencie'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' pod względem liczby ludności'"
+    ],
+    "mean_token_bytes": 6.81
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "1",
+     "4",
+     "1",
+     "5",
+     "9"
+    ],
+    "2026-12-07": [
+     "2",
+     "0",
+     "2",
+     "6",
+     "-",
+     "1",
+     "2",
+     "-",
+     "0",
+     "7"
+    ],
+    " 42": [
+     " ",
+     "4",
+     "2"
+    ],
+    "x=1000000": [
+     "x=",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "przedsiębiorstwami": [
+     "przed",
+     "siębior",
+     "stwami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return",
+     " x"
+    ],
+    "        return x": [
+     "       ",
+     " return",
+     " x"
+    ],
+    "            return x": [
+     "           ",
+     " return",
+     " x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"name\": \"",
+     "get_",
+     "weather",
+     "\", \"arguments\": {\"",
+     "city",
+     "\": \"",
+     "Kra",
+     "ków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 6,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 1,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 5.7,
+   "runtime_compression_s": 3.5,
+   "speed_MBps": 6.72
+  },
+  "ours:cleanw8": {
+   "name": "ours:cleanw8",
+   "vocab_size": 65536,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/cleanw8.json",
+   "sha256": "bfa6fda835ecff4701e04ac8466ab6065c6d6337d1ff539d80c664d216146afa",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 547069,
+     "bytes_per_token": 3.6664,
+     "chars_per_token": 3.6664,
+     "tokens_per_word": 1.9814
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 125760,
+     "bytes_per_token": 2.3872,
+     "chars_per_token": 2.3872,
+     "tokens_per_word": 5.1157
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 522797,
+     "bytes_per_token": 3.5281,
+     "chars_per_token": 3.5176,
+     "tokens_per_word": 2.9226
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 399601,
+     "bytes_per_token": 5.0401,
+     "chars_per_token": 5.0118,
+     "tokens_per_word": 1.204
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 24680,
+     "bytes_per_token": 5.1056,
+     "chars_per_token": 5.1017,
+     "tokens_per_word": 1.157
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 106621,
+     "bytes_per_token": 4.1498,
+     "chars_per_token": 4.1495,
+     "tokens_per_word": 3.2808
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 27435,
+     "bytes_per_token": 5.1958,
+     "chars_per_token": 4.8911,
+     "tokens_per_word": 1.4539
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1691481,
+     "bytes_per_token": 4.9034,
+     "chars_per_token": 4.6421,
+     "tokens_per_word": 1.5343
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 610853,
+     "bytes_per_token": 3.6635,
+     "chars_per_token": 3.4701,
+     "tokens_per_word": 2.0695
+    }
+   },
+   "aggregate": {
+    "PL": 4.5876,
+    "EN": 5.0728,
+    "CODE": 3.5281,
+    "AGENT": 3.4011,
+    "MATH": null,
+    "PL_tokens_per_word": 1.6447
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.083,
+   "nodiacritics_multiplier": 1.2388,
+   "vocab": {
+    "non_added": 65280,
+    "byte_fragments": 473,
+    "unreachable": 4,
+    "unreachable_examples": [
+     "\" I'\"",
+     "' toString'",
+     "'AllTypes'",
+     "'PubMed'"
+    ],
+    "unused_on_bench": 6996,
+    "unused_share": 0.1072,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xcc'",
+     "'\\\\xcd'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf3'",
+     "'\\\\xf4'",
+     "'\\\\xf5'",
+     "'\\\\xf6'",
+     "'\\\\xf7'",
+     "'\\\\xf8'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "' okrążająca Słońce w ciągu'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' zagospodarowania przestrzennego'",
+     "' pod względem liczby ludności'",
+     "'Obiekty astronomiczne odkryte w'",
+     "' w mediach społecznościowych'",
+     "' Here are the available tools'",
+     "' lat w średniej odległości'",
+     "' dni w średniej odległości'",
+     "' Nazwa planetoidy pochodzi od'"
+    ],
+    "mean_token_bytes": 7.02
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "1",
+     "4",
+     "1",
+     "5",
+     "9"
+    ],
+    "2026-12-07": [
+     "2",
+     "0",
+     "2",
+     "6",
+     "-",
+     "1",
+     "2",
+     "-",
+     "0",
+     "7"
+    ],
+    " 42": [
+     " ",
+     "4",
+     "2"
+    ],
+    "x=1000000": [
+     "x",
+     "=",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "przedsiębiorstwami": [
+     "przed",
+     "siębior",
+     "stwami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return",
+     " x"
+    ],
+    "        return x": [
+     "       ",
+     " return",
+     " x"
+    ],
+    "            return x": [
+     "           ",
+     " return",
+     " x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"",
+     "name",
+     "\":",
+     " \"",
+     "get",
+     "_",
+     "weather",
+     "\",",
+     " \"",
+     "arguments",
+     "\":",
+     " {\"",
+     "city",
+     "\":",
+     " \"",
+     "Kraków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 5,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 6.4,
+   "runtime_compression_s": 4.0,
+   "speed_MBps": 5.55
+  },
+  "ours:cleanl128": {
+   "name": "ours:cleanl128",
+   "vocab_size": 131072,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/cleanl128.json",
+   "sha256": "a1fb6e5e4e39e33571ebe1bffa8433b065bc36d7b4123acf4cb5b8807bfecb8f",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 384270,
+     "bytes_per_token": 5.2197,
+     "chars_per_token": 5.2196,
+     "tokens_per_word": 1.3917
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 77050,
+     "bytes_per_token": 3.8964,
+     "chars_per_token": 3.8964,
+     "tokens_per_word": 3.1343
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 425064,
+     "bytes_per_token": 4.3394,
+     "chars_per_token": 4.3263,
+     "tokens_per_word": 2.3763
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 344865,
+     "bytes_per_token": 5.8401,
+     "chars_per_token": 5.8072,
+     "tokens_per_word": 1.0391
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 21219,
+     "bytes_per_token": 5.9384,
+     "chars_per_token": 5.9338,
+     "tokens_per_word": 0.9947
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 72599,
+     "bytes_per_token": 6.0945,
+     "chars_per_token": 6.0941,
+     "tokens_per_word": 2.234
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 23044,
+     "bytes_per_token": 6.1858,
+     "chars_per_token": 5.823,
+     "tokens_per_word": 1.2212
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1441996,
+     "bytes_per_token": 5.7517,
+     "chars_per_token": 5.4452,
+     "tokens_per_word": 1.308
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 537500,
+     "bytes_per_token": 4.1635,
+     "chars_per_token": 3.9436,
+     "tokens_per_word": 1.821
+    }
+   },
+   "aggregate": {
+    "PL": 5.367,
+    "EN": 5.8892,
+    "CODE": 4.3394,
+    "AGENT": 5.0702,
+    "MATH": null,
+    "PL_tokens_per_word": 1.4137
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.0806,
+   "nodiacritics_multiplier": 1.2909,
+   "vocab": {
+    "non_added": 130816,
+    "byte_fragments": 636,
+    "unreachable": 0,
+    "unreachable_examples": [],
+    "unused_on_bench": 26117,
+    "unused_share": 0.1996,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xcc'",
+     "'\\\\xcd'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd8'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf3'",
+     "'\\\\xf4'",
+     "'\\\\xf5'",
+     "'\\\\xf6'",
+     "'\\\\xf7'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "'--------------------------------'",
+     "'================================'",
+     "'................................'",
+     "'********************************'",
+     "'////////////////////////////////'",
+     "' okrążająca Słońce w ciągu'",
+     "'################################'",
+     "' Nowa Akwitania, w departamencie'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' zagospodarowania przestrzennego'"
+    ],
+    "mean_token_bytes": 7.51
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "1",
+     "4",
+     "1",
+     "5",
+     "9"
+    ],
+    "2026-12-07": [
+     "2",
+     "0",
+     "2",
+     "6",
+     "-",
+     "1",
+     "2",
+     "-",
+     "0",
+     "7"
+    ],
+    " 42": [
+     " ",
+     "4",
+     "2"
+    ],
+    "x=1000000": [
+     "x=",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "przedsiębiorstwami": [
+     "przed",
+     "siębior",
+     "stwami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return",
+     " x"
+    ],
+    "        return x": [
+     "       ",
+     " return",
+     " x"
+    ],
+    "            return x": [
+     "           ",
+     " return",
+     " x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"name\": \"",
+     "get_",
+     "weather",
+     "\", \"arguments\": {\"",
+     "city\": \"",
+     "Kraków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 6,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 1,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 19.5,
+   "runtime_compression_s": 10.7,
+   "speed_MBps": 1.89
+  },
+  "ours:cleanl16d3": {
+   "name": "ours:cleanl16d3",
+   "vocab_size": 65536,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/cleanl16d3.json",
+   "sha256": "76541429c0250602887bc6c4aba21b49cb28dda0b6e84c2d528b624c06d62a76",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 363915,
+     "bytes_per_token": 5.5117,
+     "chars_per_token": 5.5116,
+     "tokens_per_word": 1.318
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 65678,
+     "bytes_per_token": 4.571,
+     "chars_per_token": 4.571,
+     "tokens_per_word": 2.6717
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 452226,
+     "bytes_per_token": 4.0787,
+     "chars_per_token": 4.0665,
+     "tokens_per_word": 2.5281
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 374445,
+     "bytes_per_token": 5.3787,
+     "chars_per_token": 5.3485,
+     "tokens_per_word": 1.1282
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 23137,
+     "bytes_per_token": 5.4461,
+     "chars_per_token": 5.4419,
+     "tokens_per_word": 1.0847
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 74513,
+     "bytes_per_token": 5.938,
+     "chars_per_token": 5.9376,
+     "tokens_per_word": 2.2928
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 25802,
+     "bytes_per_token": 5.5246,
+     "chars_per_token": 5.2006,
+     "tokens_per_word": 1.3674
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1594547,
+     "bytes_per_token": 5.2015,
+     "chars_per_token": 4.9243,
+     "tokens_per_word": 1.4463
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 549157,
+     "bytes_per_token": 4.0751,
+     "chars_per_token": 3.8599,
+     "tokens_per_word": 1.8605
+    }
+   },
+   "aggregate": {
+    "PL": 4.9337,
+    "EN": 5.4124,
+    "CODE": 4.0787,
+    "AGENT": 5.3402,
+    "MATH": null,
+    "PL_tokens_per_word": 1.5316
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.0943,
+   "nodiacritics_multiplier": 1.2563,
+   "vocab": {
+    "non_added": 65280,
+    "byte_fragments": 439,
+    "unreachable": 0,
+    "unreachable_examples": [],
+    "unused_on_bench": 7967,
+    "unused_share": 0.122,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf3'",
+     "'\\\\xf4'",
+     "'\\\\xf5'",
+     "'\\\\xf6'",
+     "'\\\\xf7'",
+     "'\\\\xf8'",
+     "'\\\\xf9'",
+     "'\\\\xfa'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "'--------------------------------'",
+     "'================================'",
+     "'................................'",
+     "'********************************'",
+     "'////////////////////////////////'",
+     "' okrążająca Słońce w ciągu'",
+     "'################################'",
+     "' Nowa Akwitania, w departamencie'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' pod względem liczby ludności'"
+    ],
+    "mean_token_bytes": 6.73
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "234",
+     "567"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "14",
+     "159"
+    ],
+    "2026-12-07": [
+     "2",
+     "026",
+     "-",
+     "12",
+     "-",
+     "07"
+    ],
+    " 42": [
+     " ",
+     "42"
+    ],
+    "x=1000000": [
+     "x=",
+     "1",
+     "000",
+     "000"
+    ],
+    "przedsiębiorstwami": [
+     "przed",
+     "siębior",
+     "stw",
+     "ami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return",
+     " x"
+    ],
+    "        return x": [
+     "       ",
+     " return",
+     " x"
+    ],
+    "            return x": [
+     "           ",
+     " return",
+     " x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"name\": \"",
+     "get_",
+     "weather",
+     "\", \"arguments\": {\"",
+     "city",
+     "\": \"",
+     "Kra",
+     "ków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 6,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 1,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 18.6,
+   "runtime_compression_s": 11.3,
+   "speed_MBps": 1.67
+  },
+  "ours:cleanl160": {
+   "name": "ours:cleanl160",
+   "vocab_size": 163840,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/cleanl160.json",
+   "sha256": "7328c6e6ce68026a79dd20c28a1efc4f0fbb1382223827748a254ed68de336a1",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 379013,
+     "bytes_per_token": 5.2921,
+     "chars_per_token": 5.292,
+     "tokens_per_word": 1.3727
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 75945,
+     "bytes_per_token": 3.9531,
+     "chars_per_token": 3.9531,
+     "tokens_per_word": 3.0893
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 417578,
+     "bytes_per_token": 4.4171,
+     "chars_per_token": 4.4039,
+     "tokens_per_word": 2.3344
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 335557,
+     "bytes_per_token": 6.0021,
+     "chars_per_token": 5.9683,
+     "tokens_per_word": 1.011
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 20658,
+     "bytes_per_token": 6.0996,
+     "chars_per_token": 6.095,
+     "tokens_per_word": 0.9684
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 71436,
+     "bytes_per_token": 6.1938,
+     "chars_per_token": 6.1934,
+     "tokens_per_word": 2.1982
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 22199,
+     "bytes_per_token": 6.4213,
+     "chars_per_token": 6.0447,
+     "tokens_per_word": 1.1764
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1393195,
+     "bytes_per_token": 5.9532,
+     "chars_per_token": 5.636,
+     "tokens_per_word": 1.2637
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 523150,
+     "bytes_per_token": 4.2777,
+     "chars_per_token": 4.0518,
+     "tokens_per_word": 1.7724
+    }
+   },
+   "aggregate": {
+    "PL": 5.5507,
+    "EN": 6.0509,
+    "CODE": 4.4171,
+    "AGENT": 5.1463,
+    "MATH": null,
+    "PL_tokens_per_word": 1.3685
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.0785,
+   "nodiacritics_multiplier": 1.2961,
+   "vocab": {
+    "non_added": 163584,
+    "byte_fragments": 716,
+    "unreachable": 0,
+    "unreachable_examples": [],
+    "unused_on_bench": 38416,
+    "unused_share": 0.2348,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xcb'",
+     "'\\\\xcc'",
+     "'\\\\xcd'",
+     "'\\\\xcf'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd8'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xe5'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf3'",
+     "'\\\\xf4'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "'--------------------------------'",
+     "'================================'",
+     "'................................'",
+     "'********************************'",
+     "'////////////////////////////////'",
+     "' okrążająca Słońce w ciągu'",
+     "'################################'",
+     "' Nowa Akwitania, w departamencie'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' zagospodarowania przestrzennego'"
+    ],
+    "mean_token_bytes": 7.71
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "1",
+     "4",
+     "1",
+     "5",
+     "9"
+    ],
+    "2026-12-07": [
+     "2",
+     "0",
+     "2",
+     "6",
+     "-",
+     "1",
+     "2",
+     "-",
+     "0",
+     "7"
+    ],
+    " 42": [
+     " ",
+     "4",
+     "2"
+    ],
+    "x=1000000": [
+     "x=",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "przedsiębiorstwami": [
+     "przedsiębior",
+     "stwami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return x"
+    ],
+    "        return x": [
+     "       ",
+     " return x"
+    ],
+    "            return x": [
+     "           ",
+     " return x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"name\": \"",
+     "get_",
+     "weather",
+     "\", \"arguments\": {\"",
+     "city\": \"",
+     "Kraków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 5,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 6,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 1,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 10.2,
+   "runtime_compression_s": 5.0,
+   "speed_MBps": 4.54
+  },
+  "ours:cleanl200": {
+   "name": "ours:cleanl200",
+   "vocab_size": 200704,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/cleanl200.json",
+   "sha256": "73a47ee1e44b99a999fc14aa58b1608ad7e238fdd1af367b1017b15f7feecc77",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_b": {
+     "docs": 84,
+     "bytes": 2005784,
+     "chars": 2005752,
+     "words": 276106,
+     "tokens": 374081,
+     "bytes_per_token": 5.3619,
+     "chars_per_token": 5.3618,
+     "tokens_per_word": 1.3548
+    },
+    "agent_b_calls": {
+     "docs": 437,
+     "bytes": 300215,
+     "chars": 300215,
+     "words": 24583,
+     "tokens": 75280,
+     "bytes_per_token": 3.988,
+     "chars_per_token": 3.988,
+     "tokens_per_word": 3.0623
+    },
+    "code_b": {
+     "docs": 238,
+     "bytes": 1844503,
+     "chars": 1838972,
+     "words": 178879,
+     "tokens": 411530,
+     "bytes_per_token": 4.4821,
+     "chars_per_token": 4.4686,
+     "tokens_per_word": 2.3006
+    },
+    "en_edu_b": {
+     "docs": 461,
+     "bytes": 2014037,
+     "chars": 2002710,
+     "words": 331894,
+     "tokens": 327977,
+     "bytes_per_token": 6.1408,
+     "chars_per_token": 6.1063,
+     "tokens_per_word": 0.9882
+    },
+    "en_flores_dev": {
+     "docs": 281,
+     "bytes": 126006,
+     "chars": 125910,
+     "words": 21331,
+     "tokens": 20187,
+     "bytes_per_token": 6.2419,
+     "chars_per_token": 6.2372,
+     "tokens_per_word": 0.9464
+    },
+    "mcp_b": {
+     "docs": 14,
+     "bytes": 442457,
+     "chars": 442429,
+     "words": 32498,
+     "tokens": 70990,
+     "bytes_per_token": 6.2327,
+     "chars_per_token": 6.2323,
+     "tokens_per_word": 2.1844
+    },
+    "pl_flores_dev": {
+     "docs": 281,
+     "bytes": 142546,
+     "chars": 134186,
+     "words": 18870,
+     "tokens": 21481,
+     "bytes_per_token": 6.6359,
+     "chars_per_token": 6.2467,
+     "tokens_per_word": 1.1384
+    },
+    "pl_web_b": {
+     "docs": 3000,
+     "bytes": 8293999,
+     "chars": 7851980,
+     "words": 1102471,
+     "tokens": 1353126,
+     "bytes_per_token": 6.1295,
+     "chars_per_token": 5.8028,
+     "tokens_per_word": 1.2274
+    },
+    "pl_wiki_b": {
+     "docs": 779,
+     "bytes": 2237890,
+     "chars": 2119700,
+     "words": 295164,
+     "tokens": 510688,
+     "bytes_per_token": 4.3821,
+     "chars_per_token": 4.1507,
+     "tokens_per_word": 1.7302
+    }
+   },
+   "aggregate": {
+    "PL": 5.7158,
+    "EN": 6.1913,
+    "CODE": 4.4821,
+    "AGENT": 5.1942,
+    "MATH": null,
+    "PL_tokens_per_word": 1.3309
+   },
+   "round_trip": {
+    "docs": 5575,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 25888
+   },
+   "nfd_multiplier": 1.0756,
+   "nodiacritics_multiplier": 1.296,
+   "vocab": {
+    "non_added": 200448,
+    "byte_fragments": 793,
+    "unreachable": 0,
+    "unreachable_examples": [],
+    "unused_on_bench": 54737,
+    "unused_share": 0.2731,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xc2'",
+     "'\\\\xc3'",
+     "'\\\\xcb'",
+     "'\\\\xcc'",
+     "'\\\\xcd'",
+     "'\\\\xcf'",
+     "'\\\\xd0'",
+     "'\\\\xd4'",
+     "'\\\\xd5'",
+     "'\\\\xd6'",
+     "'\\\\xd7'",
+     "'\\\\xd8'",
+     "'\\\\xd9'",
+     "'\\\\xda'",
+     "'\\\\xdb'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe1'",
+     "'\\\\xe3'",
+     "'\\\\xe4'",
+     "'\\\\xe5'",
+     "'\\\\xea'",
+     "'\\\\xee'",
+     "'\\\\xef'",
+     "'\\\\xf1'",
+     "'\\\\xf2'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "'--------------------------------'",
+     "'================================'",
+     "'................................'",
+     "'********************************'",
+     "'////////////////////////////////'",
+     "' okrążająca Słońce w ciągu'",
+     "'################################'",
+     "' Nowa Akwitania, w departamencie'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "' zagospodarowania przestrzennego'"
+    ],
+    "mean_token_bytes": 7.88
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "1",
+     "4",
+     "1",
+     "5",
+     "9"
+    ],
+    "2026-12-07": [
+     "2",
+     "0",
+     "2",
+     "6",
+     "-",
+     "1",
+     "2",
+     "-",
+     "0",
+     "7"
+    ],
+    " 42": [
+     " ",
+     "4",
+     "2"
+    ],
+    "x=1000000": [
+     "x=",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "przedsiębiorstwami": [
+     "przedsiębior",
+     "stwami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return x"
+    ],
+    "        return x": [
+     "       ",
+     " return x"
+    ],
+    "            return x": [
+     "           ",
+     " return x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\t",
+     "pass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"name\": \"",
+     "get_",
+     "weather",
+     "\", \"arguments\": {\"",
+     "city\": \"",
+     "Kraków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 5,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 6,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 1,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 11.4,
+   "runtime_compression_s": 5.2,
+   "speed_MBps": 4.59
   }
  },
  "fuzz_seed": 20261207,
- "wall_s": 69.4
+ "wall_s": 15.8
 }

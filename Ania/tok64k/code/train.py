@@ -62,6 +62,27 @@ REGEX["lines-word"] = WORD_STAGE["lines"]  # the same family without superwords
 WORD_STAGE["lines2"] = rf"(?i:'s|'t|'re|'ve|'m|'ll|'d)|{_NL}|{_DIG}|[^\r\n\p{{L}}\p{{N}}]?(?:\p{{L}}\p{{M}}*)+| ?[^\s\p{{L}}\p{{N}}]+|{_WS}"
 REGEX["lines2"] = REGEX["lines"]
 
+# "clean" (memo llm/zrodla/tokenizer-ruchy-projektowe-2026-12, ruch 1, wzór clean-multi z Apertus v2): a newline
+# takes only whitespace BEFORE it, indentation is its own piece, punctuation never glues to \n, words take only a
+# leading space, camelCase boundaries kept, runs capped at 16, single digits. Lowercase->uppercase never occurs
+# inside one piece, so no merge crosses a camelCase boundary either: the line-level stage 2 stays consistent.
+_L = r"[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]"
+_l = r"[\p{Ll}\p{Lm}\p{Lo}\p{M}]"
+_C = r"(?i:'s|'t|'re|'ve|'m|'ll|'d)?"
+_NL16, _WS16 = r"[^\S\r\n]{0,16}[\r\n]{1,16}", r"[^\S\r\n]{1,16}(?!\S)|[^\S\r\n]{1,16}"
+REGEX["clean"] = rf"{_NL16}| ?{_L}*{_l}+{_C}| ?{_L}+{_l}*{_C}|\p{{N}}| ?[^\s\p{{L}}\p{{N}}]{{1,16}}|{_WS16}"
+# superwords only across letters + single spaces (Apertus "clean stage 2")
+REGEX["clean-words"] = rf"{_NL16}| ?[\p{{L}}\p{{M}}]+(?: [\p{{L}}\p{{M}}]+)+|" + REGEX["clean"].split("|", 1)[1]
+WORD_STAGE["clean-words"] = REGEX["clean"]
+# superwords across letters, punctuation and single spaces inside a line; never \n, indentation, digits, 2+ spaces
+REGEX["clean-lines"] = rf"{_NL16}|\p{{N}}|(?:[^\s\p{{N}}]+| (?=[^\s\p{{N}}]))+|{_WS16}"
+WORD_STAGE["clean-lines"] = REGEX["clean"]
+# same, numbers in groups of 3 from the right instead of single digits (memo ruch 3: the one allowed variant)
+_D3 = r"\p{N}{1,3}(?=(?:\p{N}{3})*(?!\p{N}))"
+REGEX["clean-lines-d3"] = REGEX["clean-lines"].replace(r"|\p{N}|", f"|{_D3}|")
+WORD_STAGE["clean-lines-d3"] = REGEX["clean"].replace(r"|\p{N}|", f"|{_D3}|")
+assert _D3 in REGEX["clean-lines-d3"] and _D3 in WORD_STAGE["clean-lines-d3"]
+
 # Arek's v8 ids 65280..65295 kept as they are, then reserved. Only "<|...|>" names: llama.cpp's converter marks
 # other added tokens (e.g. Hermes "<tool_call>", "<think>") USER_DEFINED, and llama.cpp then turns those strings into
 # the token even in untrusted text (measured: code/llamacpp_parity.py). Hermes tags stay ordinary text for BPE.

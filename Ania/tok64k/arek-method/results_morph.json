@@ -1,0 +1,609 @@
+{
+ "arek_v8": {
+  "dom": {
+   "tokens_per_word": 1.4,
+   "segmentations": {
+    "dom": [
+     " dom"
+    ],
+    "domu": [
+     " domu"
+    ],
+    "domowi": [
+     " dom",
+     "owi"
+    ],
+    "domem": [
+     " domem"
+    ],
+    "domie": [
+     " dom",
+     "ie"
+    ],
+    "domy": [
+     " domy"
+    ],
+    "domów": [
+     " domów"
+    ],
+    "domom": [
+     " dom",
+     "om"
+    ],
+    "domami": [
+     " dom",
+     "ami"
+    ],
+    "domach": [
+     " domach"
+    ]
+   }
+  },
+  "przedsiębiorstwo": {
+   "tokens_per_word": 1.67,
+   "segmentations": {
+    "przedsiębiorstwo": [
+     " przedsiębiorstwo"
+    ],
+    "przedsiębiorstwa": [
+     " przedsiębiorstwa"
+    ],
+    "przedsiębiorstwu": [
+     " przedsiębiorstw",
+     "u"
+    ],
+    "przedsiębiorstwem": [
+     " przedsiębior",
+     "stwem"
+    ],
+    "przedsiębiorstwie": [
+     " przedsiębior",
+     "stwie"
+    ],
+    "przedsiębiorstw": [
+     " przedsiębiorstw"
+    ],
+    "przedsiębiorstwom": [
+     " przedsiębiorstw",
+     "om"
+    ],
+    "przedsiębiorstwami": [
+     " przedsiębiorstw",
+     "ami"
+    ],
+    "przedsiębiorstwach": [
+     " przedsiębiorstw",
+     "ach"
+    ]
+   }
+  },
+  "robić": {
+   "tokens_per_word": 1.73,
+   "segmentations": {
+    "robię": [
+     " robię"
+    ],
+    "robisz": [
+     " robisz"
+    ],
+    "robi": [
+     " robi"
+    ],
+    "robimy": [
+     " robimy"
+    ],
+    "robicie": [
+     " rob",
+     "icie"
+    ],
+    "robią": [
+     " robią"
+    ],
+    "robiłem": [
+     " rob",
+     "iłem"
+    ],
+    "robiłam": [
+     " rob",
+     "iłam"
+    ],
+    "robiłbym": [
+     " robił",
+     "bym"
+    ],
+    "zrobiliśmy": [
+     " zrob",
+     "iliśmy"
+    ],
+    "przerobiłyby": [
+     " przer",
+     "ob",
+     "iły",
+     "by"
+    ]
+   }
+  },
+  "niezwykły": {
+   "tokens_per_word": 2.22,
+   "segmentations": {
+    "niezwykły": [
+     " niezwykły"
+    ],
+    "niezwykła": [
+     " niezwyk",
+     "ła"
+    ],
+    "niezwykłe": [
+     " niezwykłe"
+    ],
+    "niezwykłego": [
+     " niezwyk",
+     "łego"
+    ],
+    "niezwykłej": [
+     " niezwyk",
+     "łej"
+    ],
+    "niezwykłemu": [
+     " niezwyk",
+     "łem",
+     "u"
+    ],
+    "niezwykłych": [
+     " niezwyk",
+     "łych"
+    ],
+    "niezwykłymi": [
+     " niezwyk",
+     "łymi"
+    ],
+    "najniezwyklejszy": [
+     " naj",
+     "niez",
+     "wyk",
+     "lej",
+     "szy"
+    ]
+   }
+  },
+  "Łódź": {
+   "tokens_per_word": 2.14,
+   "segmentations": {
+    "Łódź": [
+     " Łódź"
+    ],
+    "Łodzi": [
+     " Łodzi"
+    ],
+    "Łodzią": [
+     " Ł",
+     "odz",
+     "ią"
+    ],
+    "łódzki": [
+     " łódz",
+     "ki"
+    ],
+    "łódzkiego": [
+     " łódz",
+     "kiego"
+    ],
+    "łodzianin": [
+     " ł",
+     "odzian",
+     "in"
+    ],
+    "łodzianka": [
+     " ł",
+     "odzian",
+     "ka"
+    ]
+   }
+  }
+ },
+ "cleanl16": {
+  "dom": {
+   "tokens_per_word": 1.4,
+   "segmentations": {
+    "dom": [
+     " dom"
+    ],
+    "domu": [
+     " domu"
+    ],
+    "domowi": [
+     " dom",
+     "owi"
+    ],
+    "domem": [
+     " domem"
+    ],
+    "domie": [
+     " dom",
+     "ie"
+    ],
+    "domy": [
+     " domy"
+    ],
+    "domów": [
+     " domów"
+    ],
+    "domom": [
+     " dom",
+     "om"
+    ],
+    "domami": [
+     " dom",
+     "ami"
+    ],
+    "domach": [
+     " domach"
+    ]
+   }
+  },
+  "przedsiębiorstwo": {
+   "tokens_per_word": 1.67,
+   "segmentations": {
+    "przedsiębiorstwo": [
+     " przedsiębiorstwo"
+    ],
+    "przedsiębiorstwa": [
+     " przedsiębiorstwa"
+    ],
+    "przedsiębiorstwu": [
+     " przedsiębiorstw",
+     "u"
+    ],
+    "przedsiębiorstwem": [
+     " przedsiębior",
+     "stwem"
+    ],
+    "przedsiębiorstwie": [
+     " przedsiębior",
+     "stwie"
+    ],
+    "przedsiębiorstw": [
+     " przedsiębiorstw"
+    ],
+    "przedsiębiorstwom": [
+     " przedsiębiorstw",
+     "om"
+    ],
+    "przedsiębiorstwami": [
+     " przedsiębiorstw",
+     "ami"
+    ],
+    "przedsiębiorstwach": [
+     " przedsiębiorstw",
+     "ach"
+    ]
+   }
+  },
+  "robić": {
+   "tokens_per_word": 1.73,
+   "segmentations": {
+    "robię": [
+     " robię"
+    ],
+    "robisz": [
+     " robisz"
+    ],
+    "robi": [
+     " robi"
+    ],
+    "robimy": [
+     " robimy"
+    ],
+    "robicie": [
+     " rob",
+     "icie"
+    ],
+    "robią": [
+     " robią"
+    ],
+    "robiłem": [
+     " rob",
+     "iłem"
+    ],
+    "robiłam": [
+     " rob",
+     "iłam"
+    ],
+    "robiłbym": [
+     " robił",
+     "bym"
+    ],
+    "zrobiliśmy": [
+     " zrob",
+     "iliśmy"
+    ],
+    "przerobiłyby": [
+     " przer",
+     "ob",
+     "iły",
+     "by"
+    ]
+   }
+  },
+  "niezwykły": {
+   "tokens_per_word": 2.22,
+   "segmentations": {
+    "niezwykły": [
+     " niezwykły"
+    ],
+    "niezwykła": [
+     " niezwyk",
+     "ła"
+    ],
+    "niezwykłe": [
+     " niezwykłe"
+    ],
+    "niezwykłego": [
+     " niezwyk",
+     "łego"
+    ],
+    "niezwykłej": [
+     " niezwyk",
+     "łej"
+    ],
+    "niezwykłemu": [
+     " niezwyk",
+     "łem",
+     "u"
+    ],
+    "niezwykłych": [
+     " niezwyk",
+     "łych"
+    ],
+    "niezwykłymi": [
+     " niezwyk",
+     "łymi"
+    ],
+    "najniezwyklejszy": [
+     " naj",
+     "niez",
+     "wyk",
+     "lej",
+     "szy"
+    ]
+   }
+  },
+  "Łódź": {
+   "tokens_per_word": 2.14,
+   "segmentations": {
+    "Łódź": [
+     " Łódź"
+    ],
+    "Łodzi": [
+     " Łodzi"
+    ],
+    "Łodzią": [
+     " Ł",
+     "odz",
+     "ią"
+    ],
+    "łódzki": [
+     " łódz",
+     "ki"
+    ],
+    "łódzkiego": [
+     " łódz",
+     "kiego"
+    ],
+    "łodzianin": [
+     " ł",
+     "odzian",
+     "in"
+    ],
+    "łodzianka": [
+     " ł",
+     "odzian",
+     "ka"
+    ]
+   }
+  }
+ },
+ "lines16p": {
+  "dom": {
+   "tokens_per_word": 1.4,
+   "segmentations": {
+    "dom": [
+     " dom"
+    ],
+    "domu": [
+     " domu"
+    ],
+    "domowi": [
+     " dom",
+     "owi"
+    ],
+    "domem": [
+     " domem"
+    ],
+    "domie": [
+     " dom",
+     "ie"
+    ],
+    "domy": [
+     " domy"
+    ],
+    "domów": [
+     " domów"
+    ],
+    "domom": [
+     " dom",
+     "om"
+    ],
+    "domami": [
+     " dom",
+     "ami"
+    ],
+    "domach": [
+     " domach"
+    ]
+   }
+  },
+  "przedsiębiorstwo": {
+   "tokens_per_word": 1.67,
+   "segmentations": {
+    "przedsiębiorstwo": [
+     " przedsiębiorstwo"
+    ],
+    "przedsiębiorstwa": [
+     " przedsiębiorstwa"
+    ],
+    "przedsiębiorstwu": [
+     " przedsiębiorstw",
+     "u"
+    ],
+    "przedsiębiorstwem": [
+     " przedsiębior",
+     "stwem"
+    ],
+    "przedsiębiorstwie": [
+     " przedsiębior",
+     "stwie"
+    ],
+    "przedsiębiorstw": [
+     " przedsiębiorstw"
+    ],
+    "przedsiębiorstwom": [
+     " przedsiębiorstw",
+     "om"
+    ],
+    "przedsiębiorstwami": [
+     " przedsiębiorstw",
+     "ami"
+    ],
+    "przedsiębiorstwach": [
+     " przedsiębiorstw",
+     "ach"
+    ]
+   }
+  },
+  "robić": {
+   "tokens_per_word": 1.73,
+   "segmentations": {
+    "robię": [
+     " robię"
+    ],
+    "robisz": [
+     " robisz"
+    ],
+    "robi": [
+     " robi"
+    ],
+    "robimy": [
+     " robimy"
+    ],
+    "robicie": [
+     " rob",
+     "icie"
+    ],
+    "robią": [
+     " robią"
+    ],
+    "robiłem": [
+     " rob",
+     "iłem"
+    ],
+    "robiłam": [
+     " rob",
+     "iłam"
+    ],
+    "robiłbym": [
+     " robił",
+     "bym"
+    ],
+    "zrobiliśmy": [
+     " zrob",
+     "iliśmy"
+    ],
+    "przerobiłyby": [
+     " przer",
+     "ob",
+     "iły",
+     "by"
+    ]
+   }
+  },
+  "niezwykły": {
+   "tokens_per_word": 2.33,
+   "segmentations": {
+    "niezwykły": [
+     " niezwyk",
+     "ły"
+    ],
+    "niezwykła": [
+     " niezwyk",
+     "ła"
+    ],
+    "niezwykłe": [
+     " niezwykłe"
+    ],
+    "niezwykłego": [
+     " niezwyk",
+     "łego"
+    ],
+    "niezwykłej": [
+     " niezwyk",
+     "łej"
+    ],
+    "niezwykłemu": [
+     " niezwyk",
+     "łem",
+     "u"
+    ],
+    "niezwykłych": [
+     " niezwyk",
+     "łych"
+    ],
+    "niezwykłymi": [
+     " niezwyk",
+     "łymi"
+    ],
+    "najniezwyklejszy": [
+     " naj",
+     "niez",
+     "wyk",
+     "lej",
+     "szy"
+    ]
+   }
+  },
+  "Łódź": {
+   "tokens_per_word": 2.14,
+   "segmentations": {
+    "Łódź": [
+     " Łódź"
+    ],
+    "Łodzi": [
+     " Łodzi"
+    ],
+    "Łodzią": [
+     " Ł",
+     "odz",
+     "ią"
+    ],
+    "łódzki": [
+     " łódz",
+     "ki"
+    ],
+    "łódzkiego": [
+     " łódz",
+     "kiego"
+    ],
+    "łodzianin": [
+     " ł",
+     "odzian",
+     "in"
+    ],
+    "łodzianka": [
+     " ł",
+     "odzian",
+     "ka"
+    ]
+   }
+  }
+ }
+}

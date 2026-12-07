@@ -1,0 +1,96 @@
+{
+ "name": "cleanl16d3",
+ "args": {
+  "name": "cleanl16d3",
+  "regex": "clean-lines-d3",
+  "mix": "pl=.40,en=.20,code=.25,math=.04,agent=.11",
+  "budget": 2500000000.0,
+  "seed": "tok64k",
+  "no_nfc": true,
+  "nfd_frac": 0.2,
+  "maxlen": 32,
+  "superwords": 16384,
+  "max_sym": 6,
+  "stage2_every": 4,
+  "model": "bpe",
+  "total": 65536
+ },
+ "regex": "[^\\S\\r\\n]{0,16}[\\r\\n]{1,16}|\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))|(?:[^\\s\\p{N}]+| (?=[^\\s\\p{N}]))+|[^\\S\\r\\n]{1,16}(?!\\S)|[^\\S\\r\\n]{1,16}",
+ "llama_cpp_pre_type": "clean-lines-d3",
+ "stage1_regex": "[^\\S\\r\\n]{0,16}[\\r\\n]{1,16}| ?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]*[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]+(?i:'s|'t|'re|'ve|'m|'ll|'d)?| ?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]+[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]*(?i:'s|'t|'re|'ve|'m|'ll|'d)?|\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))| ?[^\\s\\p{L}\\p{N}]{1,16}|[^\\S\\r\\n]{1,16}(?!\\S)|[^\\S\\r\\n]{1,16}",
+ "nfc_normalizer": false,
+ "sample": {
+  "pl": {
+   "share": 0.4,
+   "pool_bytes": 1410907213,
+   "bytes": 1000045340,
+   "docs": 367808,
+   "keep_p": 0.7088
+  },
+  "en": {
+   "share": 0.2,
+   "pool_bytes": 1028380267,
+   "bytes": 500002515,
+   "docs": 108196,
+   "keep_p": 0.4862
+  },
+  "code": {
+   "share": 0.25,
+   "pool_bytes": 1140131750,
+   "bytes": 625000517,
+   "docs": 124432,
+   "keep_p": 0.5482
+  },
+  "math": {
+   "share": 0.04,
+   "pool_bytes": 261945069,
+   "bytes": 98902498,
+   "docs": 21577,
+   "keep_p": 0.3818
+  },
+  "agent": {
+   "share": 0.11,
+   "pool_bytes": 724420134,
+   "bytes": 275000824,
+   "docs": 99745,
+   "keep_p": 0.3796
+  }
+ },
+ "stage2_skipped": {
+  "missing": 3,
+  "exists": 0,
+  "too_long": 13,
+  "trailing_space": 10
+ },
+ "selfcheck": {
+  "roundtrip_fail": 0,
+  "partial_utf8_tokens": 439,
+  "unreachable": 0,
+  "unreachable_examples": [],
+  "longest_bytes": 32
+ },
+ "named_struct_tokens": [
+  "<|eot|>",
+  "<|bos|>",
+  "<|pad|>",
+  "<|im_start|>",
+  "<|im_end|>",
+  "<|fim_prefix|>",
+  "<|fim_middle|>",
+  "<|fim_suffix|>",
+  "<|think_start|>",
+  "<|think_end|>",
+  "<|tool_call_start|>",
+  "<|tool_call_end|>",
+  "<|tool_result_start|>",
+  "<|tool_result_end|>",
+  "<|untrusted_start|>",
+  "<|untrusted_end|>",
+  "<|fim_pad|>",
+  "<|repo_name|>",
+  "<|file_sep|>"
+ ],
+ "corpus_manifest_sha256": "0cf06274add5c489e5676bea15e7d26a4bd0f0211d830c69f30fb8fadec700b9",
+ "tokenizer_sha256": "76541429c0250602887bc6c4aba21b49cb28dda0b6e84c2d528b624c06d62a76",
+ "seconds": 612
+}
