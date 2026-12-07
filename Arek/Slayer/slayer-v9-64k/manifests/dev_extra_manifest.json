@@ -1,0 +1,47 @@
+{
+ "math": {
+  "documents": 418,
+  "bytes": 2502250,
+  "sha256": "da4ca70ca3999f21350329b3a64c56b8c8f68fa536508d4a85d6842628d8dba5",
+  "repo": "HuggingFaceTB/finemath",
+  "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+  "file": "finemath-4plus/train-00040-of-00064.parquet",
+  "rows_read": 418
+ },
+ "prompts_pl": {
+  "documents": 539,
+  "bytes": 151622,
+  "sha256": "536cd8ae9dbd171e8072d51520fd01fd743a0632b88cd331bfd40b0d17999415",
+  "repo": "allenai/WildChat-1M",
+  "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+  "files": [
+   "data/train-00013-of-00014.parquet",
+   "data/train-00012-of-00014.parquet",
+   "data/train-00011-of-00014.parquet"
+  ],
+  "rows_read": {
+   "data/train-00013-of-00014.parquet": 59856,
+   "data/train-00012-of-00014.parquet": 59856,
+   "data/train-00011-of-00014.parquet": 59856
+  },
+  "filter": "language == Polish, first user turn, dedup, 1-4000 chars"
+ },
+ "prompts_en": {
+  "documents": 946,
+  "bytes": 1502892,
+  "sha256": "ba4e742d2e632e70f254eab2ee52660d64a0caa3d507994ed494aa0b07d514ad",
+  "repo": "allenai/WildChat-1M",
+  "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+  "files": [
+   "data/train-00013-of-00014.parquet",
+   "data/train-00012-of-00014.parquet",
+   "data/train-00011-of-00014.parquet"
+  ],
+  "rows_read": {
+   "data/train-00013-of-00014.parquet": 59856,
+   "data/train-00012-of-00014.parquet": 59856,
+   "data/train-00011-of-00014.parquet": 59856
+  },
+  "filter": "language == English, first user turn, dedup, 1-4000 chars"
+ }
+}

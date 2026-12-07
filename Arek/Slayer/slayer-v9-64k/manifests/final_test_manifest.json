@@ -1,0 +1,29 @@
+{
+ "math_final": {
+  "docs": 484,
+  "bytes": 2501620,
+  "sha256": "c667a0e8ea72ed135764fe3f6c83bfdbc00234a10c176c389c4db673d13f20fc"
+ },
+ "chat_final_pl": {
+  "docs": 209,
+  "bytes": 31657,
+  "sha256": "a6e5dd0540b5219f1a65e2403c0d7c9813f28871f3fc2c4886fb6975705be02d"
+ },
+ "chat_final_en": {
+  "docs": 736,
+  "bytes": 1001763,
+  "sha256": "c09b1760c631aace732791bf2c475a699ef5ad29b1e8ba759109af4fc76e405b"
+ },
+ "sources": {
+  "math": [
+   "HuggingFaceTB/finemath",
+   "e92b25a616738fe95dc186b64dfb19f9c8525594",
+   "finemath-4plus/train-00050-of-00064.parquet"
+  ],
+  "chat": [
+   "allenai/WildChat-1M",
+   "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+   "data/train-00010-of-00014.parquet"
+  ]
+ }
+}

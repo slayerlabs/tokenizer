@@ -1,0 +1,23 @@
+{
+ "name": "slayer-v9-64k corpus",
+ "note": "Same domain files as Slayer v8 (sha256 identical to ../slayer-v8-64k/manifests/v8_manifest.json, where every source file and row group is listed), except math.txt = v8 math.txt + FineMath-4plus files 00042-00043. Documents end with \\x00\\n. Pool bytes include the separators.",
+ "domains": {
+  "pl": {"file": "pl.txt", "pool_bytes": 701024176, "sha256": "2dd367c7de84eb2b1a11726b5d7ff44d3ba4c7d8d5bb09486e473b886afe7789", "sources": "as v8 (FineWeb-2 pol_Latn, see v8_manifest.json)"},
+  "en": {"file": "en.txt", "pool_bytes": 661210518, "sha256": "dd2137a60fa378f2e048456fba83fc1e37a4acd66559acb6b3f5bf3e334be9ec", "sources": "as v8 (FineWeb-Edu, see v8_manifest.json)"},
+  "code": {"file": "code.txt", "pool_bytes": 540837333, "sha256": "408e2893fe3df378b83b5caeb922e90e0114da1c991cbc149020462abd4eb656", "sources": "as v8 (see v8_manifest.json)"},
+  "agent": {"file": "agent.txt", "pool_bytes": 370694837, "sha256": "4baa02699956588dec425b38fd438b7ca358c41fb129e3302e50e0ce5551e043", "sources": "as v8 (24 source files, see v8_manifest.json)"},
+  "math": {
+   "file": "math.txt",
+   "pool_bytes": 232419165,
+   "sha256": "359f155eb2453a291606ffcb860b75d6d378ac6eaf6600cc828668a6934d8d78",
+   "parts": [
+    {"file": "math.txt of v8", "pool_bytes": 102360707, "sha256": "82e745008df68e96437115823bcbc26ed9374b86c5859974e623fb815e7a261f", "sources": "as v8 (see v8_manifest.json)"},
+    {"file": "math_extra.txt", "pool_bytes": 130058458, "sha256": "34ea2c873481a1ca7b1e2e631bab4caf1927c1e9df820fb5cb16927812248bce",
+     "sources": [{"repo": "HuggingFaceTB/finemath", "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+                  "files": ["finemath-4plus/train-00042-of-00064.parquet", "finemath-4plus/train-00043-of-00064.parquet"],
+                  "column": "text", "processing": "NFC, NUL removed, stripped, empty docs dropped, stop at 130e6 bytes", "code": "code/math_extra.py"}]}
+   ]
+  }
+ },
+ "held_out": "FineMath-4plus files 00040 and 00050 are not in the corpus (dev and final test of the math domain)."
+}
