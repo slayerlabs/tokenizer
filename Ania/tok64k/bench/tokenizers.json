@@ -1,0 +1,201 @@
+{
+ "arek_v8": {
+  "kind": "file",
+  "path": "Arek/Slayer/slayer-v8-64k/tokenizer.json",
+  "source": "workshop:Arek/Slayer/slayer-v8-64k/tokenizer.json",
+  "local": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo/Arek/Slayer/slayer-v8-64k/tokenizer.json",
+  "sha256": "42fd68001620360a229ab58b06ec2036b67ade70b7becacb64643122e3d67ec0",
+  "workshop_repo": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo",
+  "status": "ok",
+  "workshop_commit": "50657ed786ffd942486e83ecdd9f02a2cfff5db4"
+ },
+ "bielik_v3_apt4": {
+  "kind": "hf",
+  "repo": "speakleash/Bielik-4.5B-v3.0-Instruct-FP8-Dynamic",
+  "file": "tokenizer.json",
+  "status": "ok",
+  "note": "speakleash/Bielik-4.5B-v3.0-Instruct is gated (403 for this account); same-org FP8 release ships the same tokenizer",
+  "revision": "a7c57771865ab4ec99bc4348f2146cd314848ba3",
+  "local": "bench/tokenizers/bielik_v3_apt4/tokenizer.json",
+  "sha256": "8273157142fceac13d24235b5b9e8871de43c78a0386987a1c723af6f3b1a2fd"
+ },
+ "bielik_11b_v3": {
+  "kind": "hf",
+  "repo": "speakleash/Bielik-11B-v3.0-Instruct",
+  "file": "tokenizer.json",
+  "revision": "735bfee1125fe8b497ac2769de94822a11f77167",
+  "local": "bench/tokenizers/bielik_11b_v3/tokenizer.json",
+  "sha256": "c3574b108114217bdfc00cb1de99bd84a71b218a360dc30671669c1e50c53604",
+  "status": "ok"
+ },
+ "pllum_12b": {
+  "kind": "hf",
+  "repo": "CYFRAGOVPL/PLLuM-12B-instruct-2412",
+  "file": "tokenizer.json",
+  "revision": "a123ff5ca9788883dd7c326e5fefd7eefc134cb1",
+  "local": "bench/tokenizers/pllum_12b/tokenizer.json",
+  "sha256": "b0240ce510f08e6c2041724e9043e33be9d251d1e4a4d94eb68cd47b954b61d2",
+  "status": "ok"
+ },
+ "pllum_llama_8b": {
+  "kind": "hf",
+  "repo": "CYFRAGOVPL/Llama-PLLuM-8B-instruct-2412",
+  "file": "tokenizer.json",
+  "revision": "57af3dddb681b3a695d40bc4f422927f9c386324",
+  "local": "bench/tokenizers/pllum_llama_8b/tokenizer.json",
+  "sha256": "3bb9cd0eb9fcfb13e3cc47781601ae6c45c1fa3f55f04f06efa1efeb1d3d34f5",
+  "status": "ok"
+ },
+ "mistral_nemo_tekken": {
+  "kind": "hf",
+  "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+  "file": "tokenizer.json",
+  "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+  "local": "bench/tokenizers/mistral_nemo_tekken/tokenizer.json",
+  "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db",
+  "status": "ok"
+ },
+ "eurollm_9b": {
+  "kind": "hf",
+  "repo": "adamo1139/EuroLLM-9B-Instruct-ungated",
+  "file": "tokenizer.json",
+  "status": "ok",
+  "note": "utter-project/EuroLLM-9B-Instruct is gated (403 for this account); ungated mirror",
+  "revision": "0143ff1d1114705534f5494d319c20ad39e2b871",
+  "local": "bench/tokenizers/eurollm_9b/tokenizer.json",
+  "sha256": "923e2c68bc44c2886322dadc77c3ad14b7f803d5dace5917c3aa5d321a4202b4"
+ },
+ "salamandra_7b": {
+  "kind": "hf",
+  "repo": "BSC-LT/salamandra-7b-instruct",
+  "file": "tokenizer.json",
+  "revision": "a3ed5452fafb3698a0423b1a18bfb5888f4e611b",
+  "local": "bench/tokenizers/salamandra_7b/tokenizer.json",
+  "sha256": "139de51e6bbe12b772a255e157829f43bd67b63a4d55f1fe0e3abce37b2d8c9a",
+  "status": "ok"
+ },
+ "teuken_7b": {
+  "kind": "spm",
+  "repo": "openGPT-X/Teuken-7B-instruct-research-v0.4",
+  "file": "tokenizer.model",
+  "revision": "1e971646850a86ca810dafecc90cb4efa8c8ea39",
+  "local": "bench/tokenizers/teuken_7b/tokenizer.model",
+  "sha256": "08d0c8316539a853f2fe6e14f51f0df583011dfb078fa08c8b6dc5c15a19a7e6",
+  "status": "ok"
+ },
+ "apertus_8b": {
+  "kind": "hf",
+  "repo": "swiss-ai/Apertus-8B-Instruct-2509",
+  "file": "tokenizer.json",
+  "revision": "b946d40447b2b597999b9c86d44bee0b452c919f",
+  "local": "bench/tokenizers/apertus_8b/tokenizer.json",
+  "sha256": "bb201fb226cde11f66c3cf51c5344fb37b1611f00c21e75c324546d854eff2e1",
+  "status": "ok"
+ },
+ "lfm2": {
+  "kind": "hf",
+  "repo": "LiquidAI/LFM2-1.2B",
+  "file": "tokenizer.json",
+  "revision": "40f3da0d0164913923aee9462c23077868b816a3",
+  "local": "bench/tokenizers/lfm2/tokenizer.json",
+  "sha256": "98cff83b4f6d7e9d8929bebc62b07e92cf1b3f99c80d16bafe8b84a75448f40b",
+  "status": "ok"
+ },
+ "llama3": {
+  "kind": "hf",
+  "repo": "unsloth/Llama-3.1-8B-Instruct",
+  "file": "tokenizer.json",
+  "note": "ungated mirror of meta-llama/Llama-3.1-8B-Instruct (gated: manual)",
+  "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "local": "bench/tokenizers/llama3/tokenizer.json",
+  "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+  "status": "ok"
+ },
+ "qwen3": {
+  "kind": "hf",
+  "repo": "Qwen/Qwen3-8B",
+  "file": "tokenizer.json",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "local": "bench/tokenizers/qwen3/tokenizer.json",
+  "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "status": "ok"
+ },
+ "gemma3": {
+  "kind": "hf",
+  "repo": "unsloth/gemma-3-4b-it",
+  "file": "tokenizer.json",
+  "note": "ungated mirror of google/gemma-3-4b-it (gated: manual)",
+  "revision": "bf46152c47f5dd20b896357cb51abc4c03b8ee8c",
+  "local": "bench/tokenizers/gemma3/tokenizer.json",
+  "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+  "status": "ok"
+ },
+ "gpt4o_o200k": {
+  "kind": "tiktoken",
+  "encoding": "o200k_base",
+  "tiktoken_version": "0.14.0",
+  "local": "tiktoken:o200k_base",
+  "status": "ok"
+ },
+ "slayer1b_1.09_32k": {
+  "kind": "hf",
+  "repo": "SlayerLab/Slayer1B-1.09-Instruct-26.11",
+  "file": "tokenizer.json",
+  "note": "SlayerLab/Slayer1B-1.09 (base) has no tokenizer file; the Instruct release ships it",
+  "revision": "c4170ff925ac2deb7de433173909b4b4c4b09306",
+  "local": "bench/tokenizers/slayer1b_1.09_32k/tokenizer.json",
+  "sha256": "0640d3bd3674d7a6e59c540d945a2ad275a12e1bcaeb6007c37a90751f9815dd",
+  "status": "ok"
+ },
+ "ws_ppuzio_dynaword_64k": {
+  "kind": "file",
+  "path": "ppuzio/tokenizers/dynaword-64k-220mb/tokenizer.json",
+  "source": "workshop:ppuzio/tokenizers/dynaword-64k-220mb/tokenizer.json",
+  "local": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo/ppuzio/tokenizers/dynaword-64k-220mb/tokenizer.json",
+  "sha256": "cee1f494964dd8b762ea09815c97ac73b16a376abeec0baf1d2608f8f4bb6fd5",
+  "workshop_repo": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo",
+  "status": "ok",
+  "note": "trained on SlayerLab/polish-dynaword incl. wolne_lektury and dziennik_ustaw: overlaps pl_wolne_lektury/pl_dziennik_ustaw",
+  "workshop_commit": "50657ed786ffd942486e83ecdd9f02a2cfff5db4"
+ },
+ "ws_maciej_hplt_64k": {
+  "kind": "convert_slayerlabs",
+  "path": "maciej/tokenizers/hplt-pl-64k-pl.json",
+  "source": "workshop:maciej/tokenizers/hplt-pl-64k-pl.json",
+  "source_sha256": "8dae9018b83f643345941a89501c6e3bb7b30f21e9789ff62447d7f48838d7bb",
+  "local": "bench/tokenizers/ws_maciej_hplt_64k/tokenizer.json",
+  "converted": "HF tokenizer.json: Split(regex, Isolated) + ByteLevel(use_regex=False), ByteLevel decoder",
+  "sha256": "60be464025a2039dddb4fbfa656d2dcf0b4bf40d76b3f40b708649be735e7e8a",
+  "workshop_repo": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo",
+  "status": "ok",
+  "workshop_commit": "50657ed786ffd942486e83ecdd9f02a2cfff5db4"
+ },
+ "ws_arek_64k_v1": {
+  "kind": "convert_model_only",
+  "path": "Arek/64000/slayer-v1.json",
+  "pattern": " ?[^\\W\\d]+| ?\\d+| ?[^\\s\\w]+|\\s+",
+  "pattern_note": "meta.regex_pretok (exact)",
+  "source": "workshop:Arek/64000/slayer-v1.json",
+  "source_sha256": "f69705ed9b8f38315330dd01efd37a608fbad828f360e1731c88b925b241b6dc",
+  "local": "bench/tokenizers/ws_arek_64k_v1/tokenizer.json",
+  "converted": "HF tokenizer.json: Split(regex, Isolated) + ByteLevel(use_regex=False), ByteLevel decoder",
+  "sha256": "04928474982354ebeb9e60b10804165a29a5afecb8e713ebb6829b50414d4e9b",
+  "workshop_repo": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo",
+  "status": "ok",
+  "workshop_commit": "50657ed786ffd942486e83ecdd9f02a2cfff5db4"
+ },
+ "ws_arek_64k_v2": {
+  "kind": "convert_model_only",
+  "path": "Arek/64000/slayer-v2.json",
+  "pattern": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\\p{N}+| ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+",
+  "pattern_note": "reconstructed from meta.pretok: cl100k regex with \\p{N}{1,3} -> \\p{N}+",
+  "source": "workshop:Arek/64000/slayer-v2.json",
+  "source_sha256": "25e874b897f5011f00863290613e1d80ae94d410b90d94070efeaa32c60bb987",
+  "local": "bench/tokenizers/ws_arek_64k_v2/tokenizer.json",
+  "converted": "HF tokenizer.json: Split(regex, Isolated) + ByteLevel(use_regex=False), ByteLevel decoder",
+  "sha256": "6161117820c15bb63c20792e74d7d024f7dabb81c57929fe21984806f13c69c4",
+  "workshop_repo": "/Users/lolita/Documents/GitHub/labaj-agency/out/tokenizer-lab/repo",
+  "status": "ok",
+  "workshop_commit": "50657ed786ffd942486e83ecdd9f02a2cfff5db4"
+ }
+}
