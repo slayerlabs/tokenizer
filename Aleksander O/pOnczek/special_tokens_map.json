@@ -1,0 +1,23 @@
+{
+  "bos_token": "<|bos|>",
+  "eos_token": "<|eot|>",
+  "pad_token": "<|pad|>",
+  "additional_special_tokens": [
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|fim_prefix|>",
+    "<|fim_middle|>",
+    "<|fim_suffix|>",
+    "<|think_start|>",
+    "<|think_end|>",
+    "<|tool_call_start|>",
+    "<|tool_call_end|>",
+    "<|tool_result_start|>",
+    "<|tool_result_end|>",
+    "<|untrusted_start|>",
+    "<|untrusted_end|>",
+    "<|fim_pad|>",
+    "<|repo_name|>",
+    "<|file_sep|>"
+  ]
+}

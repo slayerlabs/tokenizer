@@ -1,0 +1,129 @@
+{
+  "version": "slayertok-x1-corpus-v1",
+  "domains": {
+    "pl": {
+      "file": "pl.jsonl",
+      "bytes": 260678245,
+      "docs": 61232,
+      "sha256": "3ae5443e1ccbabc246fd4c75216b589656574fba569aeeec14644fc5cabee549",
+      "sources": [
+        {
+          "repo": "HuggingFaceFW/fineweb-2",
+          "file": "data/pol_Latn/train/000_00000.parquet",
+          "license": "ODC-By",
+          "bytes": 230000984,
+          "docs": 58115
+        },
+        {
+          "repo": "PolskiAgentW/monitor-polski-md",
+          "file": "data/monitor-polski-md.parquet",
+          "license": "CC0-1.0",
+          "bytes": 30677261,
+          "docs": 3117
+        }
+      ]
+    },
+    "en": {
+      "file": "en.jsonl",
+      "bytes": 260009456,
+      "docs": 53382,
+      "sha256": "05b43e40eaa14f24136de08531644a070b213074c95afc7b1c76a8addae0d738",
+      "sources": [
+        {
+          "repo": "HuggingFaceFW/fineweb-edu",
+          "file": "sample/10BT/000_00000.parquet",
+          "license": "ODC-By",
+          "bytes": 260009456,
+          "docs": 53382
+        }
+      ]
+    },
+    "code": {
+      "file": "code.jsonl",
+      "bytes": 258861746,
+      "docs": 34747,
+      "sha256": "b94e94cb50edd6cfd275c72294dc071dff85aa5588f3ccc96a8d283dff90e24a",
+      "sources": [
+        {
+          "repo": "bigcode/the-stack-smol-xl",
+          "file": "data/python/data.json",
+          "license": "Permissive (The Stack)",
+          "bytes": 80028313,
+          "docs": 9939
+        },
+        {
+          "repo": "bigcode/the-stack-smol-xl",
+          "file": "data/typescript/data.json",
+          "license": "Permissive (The Stack)",
+          "bytes": 50008509,
+          "docs": 6917
+        },
+        {
+          "repo": "bigcode/the-stack-smol-xl",
+          "file": "data/javascript/data.json",
+          "license": "Permissive (The Stack)",
+          "bytes": 40005042,
+          "docs": 3214
+        },
+        {
+          "repo": "bigcode/the-stack-smol-xl",
+          "file": "data/rust/data.json",
+          "license": "Permissive (The Stack)",
+          "bytes": 35117688,
+          "docs": 2571
+        },
+        {
+          "repo": "bigcode/the-stack-smol-xl",
+          "file": "data/sql/data.json",
+          "license": "Permissive (The Stack)",
+          "bytes": 30022696,
+          "docs": 2249
+        },
+        {
+          "repo": "bigcode/the-stack-smol-xl",
+          "file": "data/shell/data.json",
+          "license": "Permissive (The Stack)",
+          "bytes": 23679498,
+          "docs": 9857
+        }
+      ]
+    },
+    "agent": {
+      "file": "agent.jsonl",
+      "bytes": 70000974,
+      "docs": 41483,
+      "sha256": "f1a2eadf5d021b3a5425cba5e7d89fb8f0f30810552a74ba4550c6e6d2d39f52",
+      "sources": [
+        {
+          "repo": "argilla/apigen-function-calling",
+          "file": "data/train-00000-of-00001.parquet",
+          "license": "CC-BY-4.0",
+          "bytes": 70000974,
+          "docs": 41483
+        }
+      ]
+    },
+    "agent_nemo": {
+      "file": "agent_nemo.jsonl",
+      "bytes": 70024698,
+      "docs": 4148,
+      "sha256": "35e2cd7ed671447be3c66e5146a664494298baafb503e2a5f0c8a58e2cda42aa",
+      "sources": [
+        {
+          "repo": "nvidia/Nemotron-Agentic-v1",
+          "file": "data/tool_calling.jsonl",
+          "license": "CC-BY-4.0",
+          "bytes": 70024698,
+          "docs": 4148
+        }
+      ]
+    },
+    "struct": {
+      "file": "struct.jsonl",
+      "bytes": 15000035,
+      "docs": 88605,
+      "sha256": "3dfb43fb8bc8fe69b3452e0fa90e5d3b055d78632bbe3c5d9137370a631a4d4c",
+      "license": "CC0-1.0 (synthetic)"
+    }
+  }
+}
