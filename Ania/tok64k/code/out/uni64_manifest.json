@@ -1,0 +1,107 @@
+{
+ "name": "uni64",
+ "args": {
+  "name": "uni64",
+  "regex": "qwen35",
+  "mix": "pl=.33,en=.27,code=.22,math=.05,agent=.13",
+  "budget": 1000000000.0,
+  "seed": "tok64k",
+  "no_nfc": false,
+  "nfd_frac": 0.0,
+  "maxlen": 32,
+  "superwords": 0,
+  "max_sym": 6,
+  "stage2_every": 4,
+  "model": "unigram",
+  "total": 65536
+ },
+ "regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}\\p{M}]+|\\p{N}| ?[^\\s\\p{L}\\p{M}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+",
+ "llama_cpp_pre_type": "qwen35",
+ "stage1_regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}\\p{M}]+|\\p{N}| ?[^\\s\\p{L}\\p{M}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+",
+ "nfc_normalizer": true,
+ "sample": {
+  "pl": {
+   "share": 0.33,
+   "pool_bytes": 1410907213,
+   "bytes": 326107776,
+   "docs": 120977,
+   "keep_p": 0.2339
+  },
+  "en": {
+   "share": 0.27,
+   "pool_bytes": 1028380267,
+   "bytes": 268274325,
+   "docs": 58623,
+   "keep_p": 0.2625
+  },
+  "code": {
+   "share": 0.22,
+   "pool_bytes": 1140131750,
+   "bytes": 219619403,
+   "docs": 45961,
+   "keep_p": 0.193
+  },
+  "math": {
+   "share": 0.05,
+   "pool_bytes": 261945069,
+   "bytes": 48358991,
+   "docs": 10924,
+   "keep_p": 0.1909
+  },
+  "agent": {
+   "share": 0.13,
+   "pool_bytes": 724420134,
+   "bytes": 130000277,
+   "docs": 47277,
+   "keep_p": 0.1795
+  }
+ },
+ "stage2_skipped": null,
+ "selfcheck": {
+  "roundtrip_fail": 0,
+  "partial_utf8_tokens": 576,
+  "unreachable": 15,
+  "unreachable_examples": [
+   " Service",
+   " Method",
+   " Server",
+   " mar",
+   " Format",
+   " Record",
+   " PL",
+   " Thread",
+   " Json",
+   " arrow",
+   " AA",
+   "   \n              \n            ",
+   "        \n                  \n    ",
+   "  \n                  \n        ",
+   "\n\n  \n    \n      \n        \n      "
+  ],
+  "longest_bytes": 32
+ },
+ "named_struct_tokens": [
+  "<|eot|>",
+  "<|bos|>",
+  "<|pad|>",
+  "<|im_start|>",
+  "<|im_end|>",
+  "<|fim_prefix|>",
+  "<|fim_middle|>",
+  "<|fim_suffix|>",
+  "<|think_start|>",
+  "<|think_end|>",
+  "<|tool_call_start|>",
+  "<|tool_call_end|>",
+  "<|tool_result_start|>",
+  "<|tool_result_end|>",
+  "<|untrusted_start|>",
+  "<|untrusted_end|>",
+  "<|fim_pad|>",
+  "<|repo_name|>",
+  "<|file_sep|>"
+ ],
+ "corpus_manifest_sha256": "0cf06274add5c489e5676bea15e7d26a4bd0f0211d830c69f30fb8fadec700b9",
+ "tokenizer_sha256": "798ea6a54276361b619ab08a39f59af06733ee64ea87f297fd288abf8989ad3d",
+ "seconds": 101
+}

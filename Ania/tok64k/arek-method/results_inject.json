@@ -1,0 +1,35 @@
+{
+ "arek_v8": {
+  "n_added": 256,
+  "special_ids_hit_by_plain_text": {
+   "<|im_start|>": [
+    65283
+   ],
+   "<|im_end|>": [
+    65284
+   ]
+  }
+ },
+ "cleanl16": {
+  "n_added": 256,
+  "special_ids_hit_by_plain_text": {
+   "<|im_start|>": [
+    65283
+   ],
+   "<|im_end|>": [
+    65284
+   ]
+  }
+ },
+ "lines16p": {
+  "n_added": 256,
+  "special_ids_hit_by_plain_text": {
+   "<|im_start|>": [
+    65283
+   ],
+   "<|im_end|>": [
+    65284
+   ]
+  }
+ }
+}

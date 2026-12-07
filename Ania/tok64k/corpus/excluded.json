@@ -1,0 +1,224 @@
+{
+ "ngram": 13,
+ "tokenization": "lowercase, regex \\w+ words",
+ "bench_files": [
+  "agent_arek.txt",
+  "agent_hermes.txt",
+  "agent_mcp.txt",
+  "code_fresh.txt",
+  "code_python_valid.txt",
+  "en_fineweb_edu.txt",
+  "en_flores.txt",
+  "math_finemath.txt",
+  "pl_dziennik_ustaw.txt",
+  "pl_finepdfs.txt",
+  "pl_fineweb2.txt",
+  "pl_flores.txt",
+  "pl_ud_pdb.txt",
+  "pl_wolne_lektury.txt"
+ ],
+ "bench_sha256": {
+  "agent_arek.txt": "fe64d3314a9fc031e9fbe09fa0a96fffaba8f77a685fc06e04fc3a78ced9e83d",
+  "agent_hermes.txt": "4957db2eaaa3c83daad5cef635167a60f85fc5c602e7c8e0d8d57e29d3ccef8b",
+  "agent_mcp.txt": "1c73e71cb49380a5172d461df3569a90c71a762d512cce396aab04205c4218d2",
+  "code_fresh.txt": "6ad8cb88c67269d49af54f66681fe5397b9256988a253e84a3f664b54f69bb93",
+  "code_python_valid.txt": "0741cdb7fb7d58d1144e118fd5b8d63125e248ffec64433093d284cacaa8d541",
+  "en_fineweb_edu.txt": "40b383dca564b9a4631f1f0feac409541cbd7fb70845510de1842a24a59581d2",
+  "en_flores.txt": "be8e545bf3b56af0d540c3c4a19be8153031b4a714542f9c05b8eda013d154dc",
+  "math_finemath.txt": "20a5671adb5d9302e2e8091bdd54afd52371e6f02a662d7384bed191d2f92558",
+  "pl_dziennik_ustaw.txt": "ef19406ec71ab64dbc67b9a8d3b9862ca374f72a54745c9446dbe23e4a549df9",
+  "pl_finepdfs.txt": "11af41d5b43b2537363bdfb8cb8a9fb6063610951543e681cc614c15bab168c2",
+  "pl_fineweb2.txt": "9b7be39727ac51194a0af66b5f9c34b50f2e45f0a3b6b4a4ca6fc51c5979d7a5",
+  "pl_flores.txt": "83b44da9ef7e986336a40f4d80cb9d40bf3b7a3155aee47950ef500040dbcb04",
+  "pl_ud_pdb.txt": "28ec87879cdfe94ad5fabbf0a25813bf3bd8d3ec2c672671efc0e898156e6fa6",
+  "pl_wolne_lektury.txt": "7b82c192dd9f0dc6f21f89cd4337dfd7aea431948e10600ad4c10529b305950b"
+ },
+ "ignored_template_13grams": 35729,
+ "bench_doc_freq_max": 5,
+ "drop_rule": "doc shares >= 1 non-template bench 13-gram seen in <= 10 corpus docs of its domain, or >= 20 distinct non-template bench 13-grams",
+ "domains": {
+  "pl": {
+   "dropped_docs": 13846,
+   "dropped_bytes": 187972442,
+   "per_bench_file": {
+    "pl_dziennik_ustaw.txt": 4954,
+    "pl_fineweb2.txt": 7952,
+    "pl_finepdfs.txt": 3239,
+    "en_fineweb_edu.txt": 40,
+    "pl_wolne_lektury.txt": 155,
+    "pl_ud_pdb.txt": 24,
+    "code_python_valid.txt": 53,
+    "math_finemath.txt": 100,
+    "agent_arek.txt": 1
+   },
+   "per_source": {
+    "fineweb2_pol_000_00000": 2400,
+    "fineweb2_pol_001_00000": 2544,
+    "fineweb2_pol_001_00001": 2514,
+    "fineweb2_pol_000_00001": 829,
+    "fineweb2_pol_000_00002": 1765,
+    "wikipedia_pl": 133,
+    "finepdfs_pol": 1658,
+    "dynaword_eurlex": 173,
+    "dynaword_govpl": 477,
+    "dynaword_sejm_api_2011_2022": 140,
+    "dynaword_sejm_committee_transcripts": 202,
+    "dynaword_parliamentary": 6,
+    "monitor_polski": 816,
+    "monitor_polski_2000_2011": 189
+   },
+   "reasons": {
+    "kept_stock_phrase_only": 8160,
+    "rare": 11798,
+    "bulk": 2048
+   },
+   "docs_with_any_overlap": 22006
+  },
+  "en": {
+   "dropped_docs": 2205,
+   "dropped_bytes": 19826109,
+   "per_bench_file": {
+    "math_finemath.txt": 483,
+    "en_fineweb_edu.txt": 1700,
+    "pl_wolne_lektury.txt": 3,
+    "pl_finepdfs.txt": 33,
+    "code_python_valid.txt": 32,
+    "pl_fineweb2.txt": 85,
+    "en_flores.txt": 4,
+    "pl_dziennik_ustaw.txt": 10,
+    "agent_arek.txt": 11
+   },
+   "per_source": {
+    "fineweb_edu_010_00000": 1103,
+    "fineweb_edu_011_00000": 1086,
+    "wikipedia_en": 16
+   },
+   "reasons": {
+    "kept_stock_phrase_only": 1179,
+    "rare": 1758,
+    "bulk": 447
+   },
+   "docs_with_any_overlap": 3384
+  },
+  "code": {
+   "dropped_docs": 5042,
+   "dropped_bytes": 83749670,
+   "per_bench_file": {
+    "code_python_valid.txt": 4504,
+    "code_fresh.txt": 271,
+    "agent_arek.txt": 203,
+    "en_fineweb_edu.txt": 24,
+    "math_finemath.txt": 255,
+    "pl_dziennik_ustaw.txt": 57,
+    "pl_finepdfs.txt": 73,
+    "pl_fineweb2.txt": 48,
+    "agent_hermes.txt": 2
+   },
+   "per_source": {
+    "github_code_clean_0": 1641,
+    "github_code_clean_1": 1166,
+    "github_code_clean_2": 1083,
+    "github_code_clean_3": 991,
+    "stack_smol_xl_rust": 13,
+    "stack_smol_xl_typescript": 13,
+    "stack_smol_xl_go": 33,
+    "stack_smol_xl_sql": 6,
+    "stack_smol_xl_shell": 25,
+    "stack_smol_xl_kotlin": 26,
+    "stack_smol_xl_dart": 1,
+    "stack_smol_xl_dockerfile": 2,
+    "stack_smol_xl_makefile": 6,
+    "stack_smol_xl_protocol-buffer": 5,
+    "stack_smol_xl_r": 11,
+    "stack_yaml_k8s": 14,
+    "commitpackft_json_files": 6
+   },
+   "reasons": {
+    "bulk": 530,
+    "rare": 4512,
+    "kept_stock_phrase_only": 5122
+   },
+   "docs_with_any_overlap": 10164
+  },
+  "math": {
+   "dropped_docs": 9343,
+   "dropped_bytes": 73573457,
+   "per_bench_file": {
+    "en_fineweb_edu.txt": 385,
+    "math_finemath.txt": 9115,
+    "code_python_valid.txt": 245,
+    "pl_finepdfs.txt": 106,
+    "pl_dziennik_ustaw.txt": 58,
+    "pl_fineweb2.txt": 59,
+    "agent_arek.txt": 39,
+    "code_fresh.txt": 9
+   },
+   "per_source": {
+    "finemath4plus_00020": 4073,
+    "finemath4plus_00021": 3525,
+    "finemath4plus_00022": 1745
+   },
+   "reasons": {
+    "rare": 7938,
+    "kept_stock_phrase_only": 3108,
+    "bulk": 1405
+   },
+   "docs_with_any_overlap": 12451
+  },
+  "agent": {
+   "dropped_docs": 2162,
+   "dropped_bytes": 22551727,
+   "per_bench_file": {
+    "agent_hermes.txt": 963,
+    "code_python_valid.txt": 362,
+    "agent_arek.txt": 251,
+    "math_finemath.txt": 409,
+    "pl_finepdfs.txt": 50,
+    "en_fineweb_edu.txt": 33,
+    "agent_mcp.txt": 278,
+    "code_fresh.txt": 20,
+    "pl_dziennik_ustaw.txt": 20,
+    "pl_fineweb2.txt": 2
+   },
+   "per_source": {
+    "glaive_v2_hermes": 502,
+    "glaive_v2_pl_hermes": 1,
+    "xlam_60k_hermes": 499,
+    "apigen_distilabel_hermes": 244,
+    "nemotron_tool_calling_hermes": 184,
+    "toucan_mcp_hermes": 311,
+    "swegym_issue_patch": 80,
+    "swegym_openhands_sft_traj": 9,
+    "commitpackft_diff_php": 2,
+    "commitpackft_diff_ruby": 11,
+    "commitpackft_diff_kotlin": 45,
+    "commitpackft_diff_swift": 7,
+    "commitpackft_diff_markdown": 23,
+    "commitpackft_diff_html": 22,
+    "commitpackft_diff_css": 9,
+    "commitpackft_diff_json": 1,
+    "commitpackft_diff_makefile": 7,
+    "commitpackft_diff_lua": 8,
+    "commitpackft_diff_scala": 10,
+    "commitpackft_diff_perl": 4,
+    "commitpackft_diff_powershell": 1,
+    "commitpackft_diff_xml": 44,
+    "commitpackft_diff_toml": 3,
+    "commitpackft_diff_haskell": 2,
+    "commitpackft_diff_dart": 10,
+    "openthoughts_114k_00001": 17,
+    "openthoughts_114k_00002": 27,
+    "openthoughts_114k_00003": 30,
+    "openthoughts_114k_00004": 27,
+    "openthoughts_114k_00005": 21,
+    "pl_thinking_r1": 1
+   },
+   "reasons": {
+    "rare": 1320,
+    "kept_stock_phrase_only": 9965,
+    "bulk": 842
+   },
+   "docs_with_any_overlap": 12127
+  }
+ }
+}

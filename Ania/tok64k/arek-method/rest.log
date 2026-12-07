@@ -1,0 +1,5 @@
+MB/s {'arek_v8': 36.9, 'cleanl16': 60.01, 'lines16p': 66.22}
+arek_v8 {'vocab': 65536, 'unused_on_heldout': 3073, 'unused_share': 0.0469, 'categories': {'replacement_char': 458, 'repeated_char_5+': 128, 'url_or_domain': 25, 'email_like': 8, 'boilerplate_pl': 14, 'boilerplate_en': 12}, 'mean_token_bytes': 6.83, 'max_token_bytes': 41}
+cleanl16 {'vocab': 65536, 'unused_on_heldout': 3799, 'unused_share': 0.058, 'categories': {'replacement_char': 444, 'repeated_char_5+': 128, 'url_or_domain': 82, 'boilerplate_en': 10, 'boilerplate_pl': 12, 'email_like': 42}, 'mean_token_bytes': 6.8, 'max_token_bytes': 32}
+lines16p {'vocab': 65536, 'unused_on_heldout': 3735, 'unused_share': 0.057, 'categories': {'replacement_char': 441, 'repeated_char_5+': 184, 'url_or_domain': 85, 'boilerplate_en': 10, 'boilerplate_pl': 11, 'email_like': 43}, 'mean_token_bytes': 6.72, 'max_token_bytes': 32}
+FUZZ 100000 {}

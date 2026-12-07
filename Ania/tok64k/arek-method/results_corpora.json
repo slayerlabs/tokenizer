@@ -1,0 +1,72 @@
+{
+ "code_python": {
+  "docs": 4000,
+  "bytes": 30957020,
+  "arek_v8": 3.9739,
+  "cleanl16": 3.9089,
+  "lines16p": 4.344,
+  "arek_v8_NFD_token_ratio": 1.0001,
+  "cleanl16_NFD_token_ratio": 1.0001,
+  "lines16p_NFD_token_ratio": 1.0001
+ },
+ "en_fineweb_edu": {
+  "docs": 4000,
+  "bytes": 17752351,
+  "arek_v8": 5.1134,
+  "cleanl16": 5.1207,
+  "lines16p": 5.212,
+  "arek_v8_NFD_token_ratio": 1.0002,
+  "cleanl16_NFD_token_ratio": 1.0003,
+  "lines16p_NFD_token_ratio": 1.0003
+ },
+ "math_finemath": {
+  "docs": 3000,
+  "bytes": 14156274,
+  "arek_v8": 3.8435,
+  "cleanl16": 3.776,
+  "lines16p": 3.976,
+  "arek_v8_NFD_token_ratio": 1.0007,
+  "cleanl16_NFD_token_ratio": 1.0007,
+  "lines16p_NFD_token_ratio": 1.0008
+ },
+ "pl_dziennik_ustaw": {
+  "docs": 2000,
+  "bytes": 23420930,
+  "arek_v8": 4.1497,
+  "cleanl16": 3.9046,
+  "lines16p": 4.199,
+  "arek_v8_NFD_token_ratio": 1.0623,
+  "cleanl16_NFD_token_ratio": 1.0612,
+  "lines16p_NFD_token_ratio": 1.0601
+ },
+ "pl_finepdfs_edu": {
+  "docs": 3000,
+  "bytes": 36246478,
+  "arek_v8": 4.4325,
+  "cleanl16": 4.5795,
+  "lines16p": 4.7231,
+  "arek_v8_NFD_token_ratio": 1.0617,
+  "cleanl16_NFD_token_ratio": 1.0621,
+  "lines16p_NFD_token_ratio": 1.0647
+ },
+ "pl_fineweb2_late": {
+  "docs": 6000,
+  "bytes": 16323129,
+  "arek_v8": 4.7898,
+  "cleanl16": 4.9862,
+  "lines16p": 5.0832,
+  "arek_v8_NFD_token_ratio": 1.0774,
+  "cleanl16_NFD_token_ratio": 1.0778,
+  "lines16p_NFD_token_ratio": 1.0804
+ },
+ "pl_wolne_lektury": {
+  "docs": 1500,
+  "bytes": 5784719,
+  "arek_v8": 3.9864,
+  "cleanl16": 4.1527,
+  "lines16p": 4.1659,
+  "arek_v8_NFD_token_ratio": 1.0616,
+  "cleanl16_NFD_token_ratio": 1.0629,
+  "lines16p_NFD_token_ratio": 1.0644
+ }
+}

@@ -1,0 +1,878 @@
+{
+ "format": "UTF-8, NFC, each document terminated by \\x00\\n (\\x00 inside text removed)",
+ "forbidden_for_training": {
+  "hf_datasets": [
+   {
+    "repo": "openlanguagedata/flores_plus",
+    "files": "all"
+   },
+   {
+    "repo": "alexei-v-ivanov-amd/flores_plus",
+    "files": "all"
+   },
+   {
+    "repo": "facebook/flores",
+    "files": "all"
+   },
+   {
+    "repo": "HuggingFaceFW/fineweb-2",
+    "files": [
+     "data/pol_Latn/train/001_00004.parquet"
+    ]
+   },
+   {
+    "repo": "HuggingFaceFW/finepdfs-edu",
+    "files": [
+     "data/pol_Latn/train/000_00010.parquet"
+    ]
+   },
+   {
+    "repo": "SlayerLab/polish-dynaword",
+    "files": [
+     "data/wolne_lektury/wolne_lektury.parquet"
+    ]
+   },
+   {
+    "repo": "SlayerLab/polish-dynaword",
+    "files": [
+     "data/dziennik_ustaw/dziennik_ustaw.parquet"
+    ]
+   },
+   {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "files": [
+     "sample/100BT/013_00000.parquet"
+    ]
+   },
+   {
+    "repo": "HuggingFaceTB/finemath",
+    "files": [
+     "finemath-4plus/train-00010-of-00064.parquet"
+    ]
+   },
+   {
+    "repo": "codeparrot/codeparrot-clean-valid",
+    "files": [
+     "default/train/0001.parquet"
+    ]
+   },
+   {
+    "repo": "codeparrot/codeparrot-clean-valid",
+    "files": "all"
+   },
+   {
+    "repo": "NousResearch/hermes-function-calling-v1",
+    "files": "all"
+   },
+   {
+    "repo": "Team-ACE/ToolACE",
+    "files": "all"
+   },
+   {
+    "repo": "bigcode/commitpackft",
+    "files": [
+     "data/python/data.jsonl",
+     "data/javascript/data.jsonl",
+     "data/typescript/data.jsonl",
+     "data/go/data.jsonl",
+     "data/rust/data.jsonl",
+     "data/java/data.jsonl",
+     "data/c++/data.jsonl",
+     "data/shell/data.jsonl",
+     "data/sql/data.jsonl",
+     "data/yaml/data.jsonl"
+    ]
+   },
+   {
+    "repo": "bigcode/commitpack",
+    "files": [
+     "data/python/*",
+     "data/javascript/*",
+     "data/typescript/*",
+     "data/go/*",
+     "data/rust/*",
+     "data/java/*",
+     "data/c++/*",
+     "data/shell/*",
+     "data/sql/*",
+     "data/yaml/*"
+    ]
+   },
+   {
+    "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "files": "all"
+   }
+  ],
+  "github_repos": [
+   "ShishirPatil/gorilla",
+   "UniversalDependencies/UD_Polish-PDB",
+   "basecamp/omarchy",
+   "eslint/rewrite",
+   "github/github-mcp-server",
+   "google/adk-java",
+   "google/gemma.cpp",
+   "microsoft/agent-framework",
+   "microsoft/playwright-mcp",
+   "microsoft/typescript-go",
+   "modelcontextprotocol/servers",
+   "openai/codex",
+   "openai/openai-agents-js",
+   "pgmq/pgmq",
+   "pydantic/pydantic-ai",
+   "UniversalDependencies/* (all UD treebanks)"
+  ],
+  "npm_pypi_packages": [
+   "@modelcontextprotocol/server-everything@2.4.1",
+   "@modelcontextprotocol/server-filesystem@2.4.2",
+   "@modelcontextprotocol/server-memory@2.2.3",
+   "@modelcontextprotocol/server-sequential-thinking@2.2.1",
+   "mcp-server-git==2026.12.5 --repository",
+   "mcp-server-fetch==2026.12.5",
+   "mcp-server-time==2026.12.5 --local-timezone",
+   "@playwright/mcp@0.0.86"
+  ],
+  "text_markers": [
+   "FLORES+ sentences",
+   "BFCL questions"
+  ]
+ },
+ "sets": {
+  "pl_flores": {
+   "domain": "pl",
+   "file": "bench/data/pl_flores.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "alexei-v-ivanov-amd/flores_plus",
+     "revision": "95695a94af481f94f652676dbe572313e0dcfe84",
+     "files": [
+      "pol_Latn.parquet"
+     ],
+     "note": "ungated mirror of openlanguagedata/flores_plus devtest (official repo gated for this account: 403); 1012 sentences, one doc per source article url"
+    }
+   ],
+   "status": "ok",
+   "docs": 281,
+   "bytes": 149544,
+   "sha256": "83b44da9ef7e986336a40f4d80cb9d40bf3b7a3155aee47950ef500040dbcb04",
+   "split": "devtest",
+   "sentences": 1012
+  },
+  "en_flores": {
+   "domain": "en",
+   "file": "bench/data/en_flores.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "alexei-v-ivanov-amd/flores_plus",
+     "revision": "95695a94af481f94f652676dbe572313e0dcfe84",
+     "files": [
+      "eng_Latn.parquet"
+     ],
+     "note": "same mirror, devtest eng_Latn"
+    }
+   ],
+   "status": "ok",
+   "docs": 281,
+   "bytes": 133389,
+   "sha256": "be8e545bf3b56af0d540c3c4a19be8153031b4a714542f9c05b8eda013d154dc",
+   "split": "devtest",
+   "sentences": 1012
+  },
+  "pl_ud_pdb": {
+   "domain": "pl",
+   "file": "bench/data/pl_ud_pdb.txt",
+   "sources": [
+    {
+     "type": "github",
+     "repo": "UniversalDependencies/UD_Polish-PDB",
+     "revision": "d5c68e37e7c927028907b5a8b7bbc6e77a0f393c",
+     "files": [
+      "pl_pdb-ud-test.conllu"
+     ],
+     "filter": "`# text =` lines, one doc per 50 consecutive sentences (no newdoc ids in file)"
+    }
+   ],
+   "status": "ok",
+   "docs": 45,
+   "bytes": 208305,
+   "sha256": "28ec87879cdfe94ad5fabbf0a25813bf3bd8d3ec2c672671efc0e898156e6fa6",
+   "sentences": 2215
+  },
+  "pl_fineweb2": {
+   "domain": "pl",
+   "file": "bench/data/pl_fineweb2.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "HuggingFaceFW/fineweb-2",
+     "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+     "files": [
+      "data/pol_Latn/train/001_00004.parquet"
+     ],
+     "column": "text",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 6000
+    }
+   ],
+   "status": "ok",
+   "docs": 6000,
+   "bytes": 16335129,
+   "sha256": "9b7be39727ac51194a0af66b5f9c34b50f2e45f0a3b6b4a4ca6fc51c5979d7a5"
+  },
+  "pl_finepdfs": {
+   "domain": "pl",
+   "file": "bench/data/pl_finepdfs.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "HuggingFaceFW/finepdfs-edu",
+     "revision": "9cfabe2127faca99b3d5c4dc6d1fcb397399ebde",
+     "files": [
+      "data/pol_Latn/train/000_00010.parquet"
+     ],
+     "column": "text",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 3000
+    }
+   ],
+   "status": "ok",
+   "docs": 3000,
+   "bytes": 36252163,
+   "sha256": "11af41d5b43b2537363bdfb8cb8a9fb6063610951543e681cc614c15bab168c2"
+  },
+  "pl_wolne_lektury": {
+   "domain": "pl",
+   "file": "bench/data/pl_wolne_lektury.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/wolne_lektury/wolne_lektury.parquet"
+     ],
+     "column": "text",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 1500
+    }
+   ],
+   "status": "ok",
+   "docs": 1500,
+   "bytes": 5787719,
+   "sha256": "7b82c192dd9f0dc6f21f89cd4337dfd7aea431948e10600ad4c10529b305950b"
+  },
+  "pl_dziennik_ustaw": {
+   "domain": "pl",
+   "file": "bench/data/pl_dziennik_ustaw.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/dziennik_ustaw/dziennik_ustaw.parquet"
+     ],
+     "column": "text",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 2000
+    }
+   ],
+   "status": "ok",
+   "docs": 2000,
+   "bytes": 23424930,
+   "sha256": "ef19406ec71ab64dbc67b9a8d3b9862ca374f72a54745c9446dbe23e4a549df9"
+  },
+  "en_fineweb_edu": {
+   "domain": "en",
+   "file": "bench/data/en_fineweb_edu.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "HuggingFaceFW/fineweb-edu",
+     "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+     "files": [
+      "sample/100BT/013_00000.parquet"
+     ],
+     "column": "text",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 4000
+    }
+   ],
+   "status": "ok",
+   "docs": 4000,
+   "bytes": 17760351,
+   "sha256": "40b383dca564b9a4631f1f0feac409541cbd7fb70845510de1842a24a59581d2"
+  },
+  "math_finemath": {
+   "domain": "math",
+   "file": "bench/data/math_finemath.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "HuggingFaceTB/finemath",
+     "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+     "files": [
+      "finemath-4plus/train-00010-of-00064.parquet"
+     ],
+     "column": "text",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 3000
+    }
+   ],
+   "status": "ok",
+   "docs": 3000,
+   "bytes": 14162252,
+   "sha256": "20a5671adb5d9302e2e8091bdd54afd52371e6f02a662d7384bed191d2f92558"
+  },
+  "code_python_valid": {
+   "domain": "code",
+   "file": "bench/data/code_python_valid.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "codeparrot/codeparrot-clean-valid",
+     "revision": "5b57998a7113db34fe3c7de7d462fc2cfcc356dc",
+     "files": [
+      "default/train/0001.parquet"
+     ],
+     "column": "content",
+     "filter": "200 < len(text) < 60000; row groups shuffled with random.Random(7); first N in that order (Arek tokbench.py)",
+     "max_docs": 4000
+    }
+   ],
+   "status": "ok",
+   "docs": 4000,
+   "bytes": 30965020,
+   "sha256": "0741cdb7fb7d58d1144e118fd5b8d63125e248ffec64433093d284cacaa8d541"
+  },
+  "code_fresh": {
+   "domain": "code",
+   "file": "bench/data/code_fresh.txt",
+   "sources": [
+    {
+     "type": "github",
+     "repo": "pydantic/pydantic-ai",
+     "revision": "db81a3f9b83c15120a202f648125db932f3e8309",
+     "files": [
+      "/pydantic_ai_slim/**/*.py"
+     ],
+     "language": "python",
+     "licence": "MIT",
+     "created": "2024-06"
+    },
+    {
+     "type": "github",
+     "repo": "eslint/rewrite",
+     "revision": "ce17c2361bc7236f788500ae9c0c21f524d8752a",
+     "files": [
+      "/packages/**/*.js"
+     ],
+     "language": "javascript",
+     "licence": "Apache-2.0",
+     "created": "2024-04"
+    },
+    {
+     "type": "github",
+     "repo": "openai/openai-agents-js",
+     "revision": "85b159e2ff358ffc9e994efbeb0b6937ab69e9a3",
+     "files": [
+      "/packages/**/*.ts"
+     ],
+     "language": "typescript",
+     "licence": "MIT",
+     "created": "2025-05"
+    },
+    {
+     "type": "github",
+     "repo": "openai/codex",
+     "revision": "2984948552791947ad95be4db7bd98a747d73fee",
+     "files": [
+      "/codex-rs/**/*.rs"
+     ],
+     "language": "rust",
+     "licence": "Apache-2.0",
+     "created": "2025-04"
+    },
+    {
+     "type": "github",
+     "repo": "microsoft/typescript-go",
+     "revision": "89d5d5b2849a0db0957065889ca58536fa6d2e4a",
+     "files": [
+      "/internal/**/*.go"
+     ],
+     "language": "go",
+     "licence": "Apache-2.0",
+     "created": "2024-09"
+    },
+    {
+     "type": "github",
+     "repo": "google/adk-java",
+     "revision": "0239ff08a4f8e52500cecd47b91fe905b5444f26",
+     "files": [
+      "/core/**/*.java"
+     ],
+     "language": "java",
+     "licence": "Apache-2.0",
+     "created": "2025-05"
+    },
+    {
+     "type": "github",
+     "repo": "google/gemma.cpp",
+     "revision": "3ed403e28707c0e3eb5f48b0e487b63a446d8e2e",
+     "files": [
+      "*.cc",
+      "*.h"
+     ],
+     "language": "cpp",
+     "licence": "Apache-2.0",
+     "created": "2024-02"
+    },
+    {
+     "type": "github",
+     "repo": "microsoft/agent-framework",
+     "revision": "567e4d458b59b83ac9b19088a43a2853094c6df1",
+     "files": [
+      "/dotnet/**/*.cs"
+     ],
+     "language": "csharp",
+     "licence": "MIT",
+     "created": "2025-04"
+    },
+    {
+     "type": "github",
+     "repo": "basecamp/omarchy",
+     "revision": "196bf5d06e3062f5b7107e8dfba27ce4a4dba081",
+     "files": [
+      "*.sh",
+      "/bin/*"
+     ],
+     "language": "shell",
+     "licence": "MIT",
+     "created": "2025-06"
+    },
+    {
+     "type": "github",
+     "repo": "pgmq/pgmq",
+     "revision": "51468f6ba2afeb4a4a9a67e9a532f37b590a0929",
+     "files": [
+      "*.sql"
+     ],
+     "language": "sql",
+     "licence": "PostgreSQL",
+     "created": "2023-07"
+    }
+   ],
+   "status": "ok",
+   "docs": 342,
+   "bytes": 2614745,
+   "sha256": "6ad8cb88c67269d49af54f66681fe5397b9256988a253e84a3f664b54f69bb93",
+   "per_language": [
+    {
+     "language": "python",
+     "repo": "pydantic/pydantic-ai",
+     "revision": "db81a3f9b83c15120a202f648125db932f3e8309",
+     "files": 21,
+     "bytes": 284416
+    },
+    {
+     "language": "javascript",
+     "repo": "eslint/rewrite",
+     "revision": "ce17c2361bc7236f788500ae9c0c21f524d8752a",
+     "files": 27,
+     "bytes": 256740
+    },
+    {
+     "language": "typescript",
+     "repo": "openai/openai-agents-js",
+     "revision": "85b159e2ff358ffc9e994efbeb0b6937ab69e9a3",
+     "files": 16,
+     "bytes": 250201
+    },
+    {
+     "language": "rust",
+     "repo": "openai/codex",
+     "revision": "2984948552791947ad95be4db7bd98a747d73fee",
+     "files": 20,
+     "bytes": 270613
+    },
+    {
+     "language": "go",
+     "repo": "microsoft/typescript-go",
+     "revision": "89d5d5b2849a0db0957065889ca58536fa6d2e4a",
+     "files": 106,
+     "bytes": 251328
+    },
+    {
+     "language": "java",
+     "repo": "google/adk-java",
+     "revision": "0239ff08a4f8e52500cecd47b91fe905b5444f26",
+     "files": 25,
+     "bytes": 261785
+    },
+    {
+     "language": "cpp",
+     "repo": "google/gemma.cpp",
+     "revision": "3ed403e28707c0e3eb5f48b0e487b63a446d8e2e",
+     "files": 25,
+     "bytes": 261355
+    },
+    {
+     "language": "csharp",
+     "repo": "microsoft/agent-framework",
+     "revision": "567e4d458b59b83ac9b19088a43a2853094c6df1",
+     "files": 27,
+     "bytes": 261137
+    },
+    {
+     "language": "shell",
+     "repo": "basecamp/omarchy",
+     "revision": "196bf5d06e3062f5b7107e8dfba27ce4a4dba081",
+     "files": 55,
+     "bytes": 265067
+    },
+    {
+     "language": "sql",
+     "repo": "pgmq/pgmq",
+     "revision": "51468f6ba2afeb4a4a9a67e9a532f37b590a0929",
+     "files": 20,
+     "bytes": 251419
+    }
+   ]
+  },
+  "agent_hermes": {
+   "domain": "agent",
+   "file": "bench/data/agent_hermes.txt",
+   "sources": [
+    {
+     "type": "github",
+     "repo": "ShishirPatil/gorilla",
+     "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+     "files": [
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_java.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_javascript.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_parallel.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_parallel_multiple.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_live_simple.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_live_multiple.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_live_parallel.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_live_parallel_multiple.json",
+      "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multi_turn_base.json"
+     ],
+     "render": "Hermes/Qwen: tools JSON in <tools>, calls in <tool_call>, multi_turn_base tool results executed with BFCL's own simulated API classes in <tool_response>; chat markers <|im_start|>/<|im_end|> omitted (inserted by id)"
+    }
+   ],
+   "status": "ok",
+   "docs": 420,
+   "bytes": 1508643,
+   "sha256": "4957db2eaaa3c83daad5cef635167a60f85fc5c602e7c8e0d8d57e29d3ccef8b",
+   "per_category": {
+    "multiple": 35,
+    "live_simple": 44,
+    "simple_python": 60,
+    "live_multiple": 164,
+    "parallel_multiple": 34,
+    "live_parallel_multiple": 8,
+    "parallel": 30,
+    "simple_java": 11,
+    "simple_javascript": 8,
+    "live_parallel": 3,
+    "multi_turn_base": 23
+   },
+   "multi_turn_tool_errors": 0
+  },
+  "agent_mcp": {
+   "domain": "agent",
+   "file": "bench/data/agent_mcp.txt",
+   "sources": [
+    {
+     "type": "github",
+     "repo": "github/github-mcp-server",
+     "revision": "0f01201313c2858dd127010aa04262747054463c",
+     "files": [],
+     "licence": "MIT"
+    },
+    {
+     "type": "github",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "files": [],
+     "licence": "MIT"
+    },
+    {
+     "type": "github",
+     "repo": "microsoft/playwright-mcp",
+     "revision": "1c3292069e5e04b6f206734eaa64464c6fc10cea",
+     "files": [],
+     "licence": "Apache-2.0"
+    }
+   ],
+   "status": "ok",
+   "docs": 32,
+   "bytes": 509702,
+   "sha256": "1c73e71cb49380a5172d461df3569a90c71a762d512cce396aab04205c4218d2",
+   "servers": [
+    {
+     "server": "github",
+     "repo": "github/github-mcp-server",
+     "revision": "0f01201313c2858dd127010aa04262747054463c",
+     "source": "pkg/github/__toolsnaps__/*.snap",
+     "tools_total": 159,
+     "tools": 32
+    },
+    {
+     "server": "everything",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "@modelcontextprotocol/server-everything@2.4.1",
+     "serverInfo": {
+      "name": "mcp-servers/everything",
+      "title": "Everything Reference Server",
+      "icons": [
+       {
+        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+         "any"
+        ],
+        "theme": "light"
+       },
+       {
+        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+         "any"
+        ],
+        "theme": "dark"
+       }
+      ],
+      "version": "2.4.1"
+     },
+     "tools_total": 16,
+     "tools": 16,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "filesystem",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "@modelcontextprotocol/server-filesystem@2.4.2",
+     "serverInfo": {
+      "name": "secure-filesystem-server",
+      "version": "2.4.2"
+     },
+     "tools_total": 16,
+     "tools": 16,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "memory",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "@modelcontextprotocol/server-memory@2.2.3",
+     "serverInfo": {
+      "name": "memory-server",
+      "version": "2.2.3"
+     },
+     "tools_total": 9,
+     "tools": 9,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "sequential-thinking",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "@modelcontextprotocol/server-sequential-thinking@2.2.1",
+     "serverInfo": {
+      "name": "sequential-thinking-server",
+      "version": "2.2.1"
+     },
+     "tools_total": 1,
+     "tools": 1,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "git",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "mcp-server-git==2026.12.5 --repository",
+     "serverInfo": {
+      "name": "mcp-git",
+      "version": "2026.12.5"
+     },
+     "tools_total": 14,
+     "tools": 14,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "fetch",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "mcp-server-fetch==2026.12.5",
+     "serverInfo": {
+      "name": "mcp-fetch",
+      "version": "2026.12.5"
+     },
+     "tools_total": 1,
+     "tools": 1,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "time",
+     "repo": "modelcontextprotocol/servers",
+     "revision": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+     "package": "mcp-server-time==2026.12.5 --local-timezone",
+     "serverInfo": {
+      "name": "mcp-time",
+      "version": "2026.12.5"
+     },
+     "tools_total": 3,
+     "tools": 3,
+     "source": "live tools/list over stdio"
+    },
+    {
+     "server": "playwright",
+     "repo": "microsoft/playwright-mcp",
+     "revision": "1c3292069e5e04b6f206734eaa64464c6fc10cea",
+     "package": "@playwright/mcp@0.0.86",
+     "serverInfo": {
+      "name": "Playwright",
+      "version": "1.66.0-alpha-2026-11-18"
+     },
+     "tools_total": 25,
+     "tools": 25,
+     "source": "live tools/list over stdio"
+    }
+   ],
+   "skipped_servers": [],
+   "note": "tools/list results are real; tools/call arguments are synthesized deterministically from each inputSchema (enum/default/examples/type)"
+  },
+  "agent_arek": {
+   "domain": "agent",
+   "file": "bench/data/agent_arek.txt",
+   "sources": [
+    {
+     "type": "hf_dataset",
+     "repo": "NousResearch/hermes-function-calling-v1",
+     "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+     "files": [
+      "func-calling-singleturn.json",
+      "func-calling.json",
+      "json-mode-singleturn.json",
+      "json-mode-agentic.json"
+     ]
+    },
+    {
+     "type": "hf_dataset",
+     "repo": "Team-ACE/ToolACE",
+     "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+     "files": [
+      "data.json"
+     ]
+    },
+    {
+     "type": "hf_dataset",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/python/data.jsonl",
+      "data/javascript/data.jsonl",
+      "data/typescript/data.jsonl",
+      "data/go/data.jsonl",
+      "data/rust/data.jsonl",
+      "data/java/data.jsonl",
+      "data/c++/data.jsonl",
+      "data/shell/data.jsonl",
+      "data/sql/data.jsonl",
+      "data/yaml/data.jsonl"
+     ]
+    }
+   ],
+   "status": "ok",
+   "docs": 1127,
+   "bytes": 2019102,
+   "sha256": "fe64d3314a9fc031e9fbe09fa0a96fffaba8f77a685fc06e04fc3a78ced9e83d",
+   "parts": [
+    {
+     "part": "hermes:func-calling-singleturn.json",
+     "docs": 43,
+     "bytes": 303174
+    },
+    {
+     "part": "hermes:func-calling.json",
+     "docs": 34,
+     "bytes": 302708
+    },
+    {
+     "part": "hermes:json-mode-singleturn.json",
+     "docs": 100,
+     "bytes": 150417
+    },
+    {
+     "part": "hermes:json-mode-agentic.json",
+     "docs": 56,
+     "bytes": 150044
+    },
+    {
+     "part": "toolace",
+     "docs": 168,
+     "bytes": 503830
+    },
+    {
+     "part": "cpft:python",
+     "docs": 72,
+     "bytes": 61452
+    },
+    {
+     "part": "cpft:javascript",
+     "docs": 76,
+     "bytes": 60605
+    },
+    {
+     "part": "cpft:typescript",
+     "docs": 69,
+     "bytes": 60709
+    },
+    {
+     "part": "cpft:go",
+     "docs": 87,
+     "bytes": 60534
+    },
+    {
+     "part": "cpft:rust",
+     "docs": 73,
+     "bytes": 61697
+    },
+    {
+     "part": "cpft:java",
+     "docs": 38,
+     "bytes": 60475
+    },
+    {
+     "part": "cpft:c++",
+     "docs": 61,
+     "bytes": 60054
+    },
+    {
+     "part": "cpft:shell",
+     "docs": 92,
+     "bytes": 60510
+    },
+    {
+     "part": "cpft:sql",
+     "docs": 58,
+     "bytes": 60600
+    },
+    {
+     "part": "cpft:yaml",
+     "docs": 100,
+     "bytes": 60039
+    }
+   ],
+   "skipped_parts": [],
+   "note": "rebuild of the #56 composition; rendering `role: content` (Arek's _render_messages style), CPFT as subject+message+unified diff (his cpft format); CPFT sampled from the first 3000 records per language"
+  }
+ }
+}
