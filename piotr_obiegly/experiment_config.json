@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "seed": 42,
+  "training_implementation": "working.py:train_bpe",
+  "base_vocab_size": 256,
+  "vocab_sizes": [512, 1024, 2048, 4096],
+  "primary_vocab_size": 4096,
+  "variants": {
+    "A": "data/train_A.txt",
+    "B": "data/train_B.txt"
+  },
+  "ab_manifest": "data/ab_manifest.json",
+  "test_documents": "data/corpus_test.jsonl",
+  "case_probes": "data/case_probes.json",
+  "word_definition": "Python str.split() whitespace-separated units",
+  "bootstrap_replicates": 2000,
+  "confidence_level": 0.95,
+  "artifacts_folder": "artifacts",
+  "results_folder": "results",
+  "vocab_size_decision": {
+    "date": "2026-12-04",
+    "basis": "Runtime-only benchmark and preference for the simple reference implementation; no test quality measurements",
+    "benchmark": "results/benchmark_full.json"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "ethereum/ethereum-org-website",
+  "revision": "003088abda046e0efd476b4f137c5903bd06d5d1",
+  "source": "ethereum",
+  "source_url": "https://github.com/ethereum/ethereum-org-website/tree/003088abda046e0efd476b4f137c5903bd06d5d1/public/content/translations/pl",
+  "seed": 42,
+  "shuffle_buffer_size": null,
+  "sampling": "all selected Polish topic documents, seeded full document shuffle",
+  "split_method": "SHA256(seed:text_sha256), first 8 hex digits modulo 10; 0 = test",
+  "deduplication": "exact cleaned-text SHA256, across both splits",
+  "cleaning": [
+    "Unicode NFC",
+    "LF line endings",
+    "collapse spaces and tabs",
+    "at most two consecutive newlines",
+    "strip"
+  ],
+  "wiki_cleaning": null,
+  "exhaust_source": true,
+  "read": 215,
+  "dropped_empty": 0,
+  "dropped_duplicate": 0,
+  "dropped_markup": 0,
+  "skipped_full_split": 0,
+  "splits": {
+    "train": {
+      "file": "ethereum_train.jsonl",
+      "documents": 192,
+      "text_bytes": 2274050,
+      "target_text_bytes": 0,
+      "licenses": {
+        "CC-BY-4.0": 192
+      },
+      "sha256": "17ddf2ed18384609fdfef68fdf0d7d826c2c5e3e5781939ab6ab6f0477eafb7c"
+    },
+    "test": {
+      "file": "ethereum_test.jsonl",
+      "documents": 23,
+      "text_bytes": 249279,
+      "target_text_bytes": 0,
+      "licenses": {
+        "CC-BY-4.0": 23
+      },
+      "sha256": "636c985c7ccdb1cbb9f3fab8f102351ce1059d209bc3e780f78bd4b809b5825c"
+    }
+  },
+  "extra_cleaning": "Markdown prose only; skip fenced code, images, frontmatter and link URLs; preserve inline code/terms",
+  "language_filter": "lang=pl (or absent), at least three occurrences of selected Polish function words",
+  "license_url": "https://ethereum.org/terms-of-use/"
+}

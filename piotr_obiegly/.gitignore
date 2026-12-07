@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.cache/
+dist/
+data/raw/
+data/download_cache/
+data/tiktoken_cache/
+data/*.jsonl
+data/train_*.txt
+*.mp4
+*.m4a
+*.vtt
+Token page PL/
