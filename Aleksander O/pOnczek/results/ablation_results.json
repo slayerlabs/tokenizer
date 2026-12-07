@@ -1,0 +1,122 @@
+{
+  "ania_tok64k": {
+    "bpt": {
+      "PL_local": 4.89065564583917,
+      "EN_docs": 4.437690669429575,
+      "Code_Py": 3.519963425784822,
+      "Agent_Real": 4.115552977891931,
+      "Struct_OOD": 2.5144643000240405
+    },
+    "avg": 3.8956654037939074,
+    "hygiene": {
+      "vocab": 65536,
+      "rt_fail": 0,
+      "inj_leaks": 0,
+      "nfd_x": 1.091,
+      "unreach": 0,
+      "bnd_code": 59.0,
+      "max_B": 32,
+      "MB_s": 3.4
+    }
+  },
+  "arek_v8": {
+    "bpt": {
+      "PL_local": 4.799051448602949,
+      "EN_docs": 4.360386855947062,
+      "Code_Py": 3.4418689360574852,
+      "Agent_Real": 3.6277943118674187,
+      "Struct_OOD": 2.752456140350877
+    },
+    "avg": 3.7963115385651585,
+    "hygiene": {
+      "vocab": 65536,
+      "rt_fail": 0,
+      "inj_leaks": 0,
+      "nfd_x": 1.096,
+      "unreach": 75,
+      "bnd_code": 54.5,
+      "max_B": 41,
+      "MB_s": 1.8
+    }
+  },
+  "x1_clean_sw0": {
+    "bpt": {
+      "PL_local": 4.317009831200148,
+      "EN_docs": 3.6465802667675717,
+      "Code_Py": 3.02778991523202,
+      "Agent_Real": 3.4571933996462025,
+      "Struct_OOD": 2.230452089849303
+    },
+    "avg": 3.335805100539049,
+    "hygiene": {
+      "vocab": 65536,
+      "rt_fail": 0,
+      "inj_leaks": 0,
+      "nfd_x": 1.075,
+      "unreach": 63,
+      "bnd_code": 57.5,
+      "max_B": 31,
+      "MB_s": 1.7
+    }
+  },
+  "x1_clean_sw12k": {
+    "bpt": {
+      "PL_local": 4.519029126213592,
+      "EN_docs": 4.338303978391762,
+      "Code_Py": 3.580345148289759,
+      "Agent_Real": 4.322808035390529,
+      "Struct_OOD": 2.493681951839784
+    },
+    "avg": 3.8508336480250853,
+    "hygiene": {
+      "vocab": 65536,
+      "rt_fail": 0,
+      "inj_leaks": 0,
+      "nfd_x": 1.097,
+      "unreach": 2,
+      "bnd_code": 64.0,
+      "max_B": 32,
+      "MB_s": 3.1
+    }
+  },
+  "x1_clean_sw16k": {
+    "bpt": {
+      "PL_local": 4.518151815181518,
+      "EN_docs": 4.377967064168086,
+      "Code_Py": 3.6192416170479476,
+      "Agent_Real": 4.312268948902892,
+      "Struct_OOD": 2.499641519955389
+    },
+    "avg": 3.8654541930511663,
+    "hygiene": {
+      "vocab": 65536,
+      "rt_fail": 0,
+      "inj_leaks": 0,
+      "nfd_x": 1.092,
+      "unreach": 2,
+      "bnd_code": 64.0,
+      "max_B": 32,
+      "MB_s": 3.5
+    }
+  },
+  "x1_d3_sw16k": {
+    "bpt": {
+      "PL_local": 4.643455706304868,
+      "EN_docs": 4.42241725463202,
+      "Code_Py": 3.68899063032368,
+      "Agent_Real": 4.431070241820979,
+      "Struct_OOD": 2.819734004313444
+    },
+    "avg": 4.001133567478998,
+    "hygiene": {
+      "vocab": 65536,
+      "rt_fail": 0,
+      "inj_leaks": 0,
+      "nfd_x": 1.095,
+      "unreach": 2,
+      "bnd_code": 64.5,
+      "max_B": 32,
+      "MB_s": 3.6
+    }
+  }
+}
