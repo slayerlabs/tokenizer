@@ -11,7 +11,7 @@ na **tych samych bajtach tekstu** (2 GB, proporcje PL/EN/kod/matematyka/agent = 
 cd code/mini
 # 1. tokenizacja tego samego tekstu (CPU, równolegle)
 python run_queue.py prep arek_v8=/ścieżka/Arek/Slayer/slayer-v8-64k/tokenizer.json \
-  kandydat=../out/super64xc.json base64=../out/base64.json \
+  kandydat=../out/super64xn.json base64=../out/base64.json \
   nest128=../out/nest256_128k.json uni64=../out/uni64.json
 # 2. 5 tokenizerów × 3 ziarna = 15 przebiegów, po jednym na kartę
 python run_queue.py train arek_v8 kandydat base64 nest128 uni64 --gpus 0,1,2,3 --seeds 0,1,2 -- --compile

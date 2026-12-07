@@ -12166,8 +12166,342 @@
    "runtime_s": 34.3,
    "runtime_compression_s": 32.1,
    "speed_MBps": 5.45
+  },
+  "ours:super64xn": {
+   "name": "ours:super64xn",
+   "vocab_size": 65536,
+   "kind": "hf",
+   "path": "/Users/lolita/Documents/GitHub/labaj-agency/out/tok64k/code/out/super64xn.json",
+   "sha256": "04a469926ebf85536bb2b579e1636769a4a04f6db1fc6a939df7558d4c0fe8ea",
+   "revision": null,
+   "repo": null,
+   "n_added": 256,
+   "files": {
+    "agent_arek": {
+     "docs": 1127,
+     "bytes": 2016465,
+     "chars": 2015018,
+     "words": 282284,
+     "tokens": 498395,
+     "bytes_per_token": 4.0459,
+     "chars_per_token": 4.043,
+     "tokens_per_word": 1.7656
+    },
+    "agent_hermes": {
+     "docs": 420,
+     "bytes": 1507803,
+     "chars": 1507291,
+     "words": 191594,
+     "tokens": 348584,
+     "bytes_per_token": 4.3255,
+     "chars_per_token": 4.324,
+     "tokens_per_word": 1.8194
+    },
+    "agent_mcp": {
+     "docs": 32,
+     "bytes": 509638,
+     "chars": 509626,
+     "words": 38916,
+     "tokens": 118929,
+     "bytes_per_token": 4.2852,
+     "chars_per_token": 4.2851,
+     "tokens_per_word": 3.056
+    },
+    "code_fresh": {
+     "docs": 342,
+     "bytes": 2614061,
+     "chars": 2612748,
+     "words": 259857,
+     "tokens": 670386,
+     "bytes_per_token": 3.8993,
+     "chars_per_token": 3.8974,
+     "tokens_per_word": 2.5798
+    },
+    "code_python_valid": {
+     "docs": 4000,
+     "bytes": 30934474,
+     "chars": 30903029,
+     "words": 3254691,
+     "tokens": 7742356,
+     "bytes_per_token": 3.9955,
+     "chars_per_token": 3.9914,
+     "tokens_per_word": 2.3788
+    },
+    "en_fineweb_edu": {
+     "docs": 4000,
+     "bytes": 17752351,
+     "chars": 17655279,
+     "words": 2935494,
+     "tokens": 3465288,
+     "bytes_per_token": 5.1229,
+     "chars_per_token": 5.0949,
+     "tokens_per_word": 1.1805
+    },
+    "en_flores": {
+     "docs": 281,
+     "bytes": 132827,
+     "chars": 132697,
+     "words": 22281,
+     "tokens": 25250,
+     "bytes_per_token": 5.2605,
+     "chars_per_token": 5.2553,
+     "tokens_per_word": 1.1333
+    },
+    "math_finemath": {
+     "docs": 3000,
+     "bytes": 14156252,
+     "chars": 13957550,
+     "words": 2525859,
+     "tokens": 3695815,
+     "bytes_per_token": 3.8303,
+     "chars_per_token": 3.7766,
+     "tokens_per_word": 1.4632
+    },
+    "pl_dziennik_ustaw": {
+     "docs": 2000,
+     "bytes": 23420930,
+     "chars": 22356128,
+     "words": 3233632,
+     "tokens": 5418161,
+     "bytes_per_token": 4.3227,
+     "chars_per_token": 4.1261,
+     "tokens_per_word": 1.6756
+    },
+    "pl_finepdfs": {
+     "docs": 3000,
+     "bytes": 36246163,
+     "chars": 34337535,
+     "words": 4630117,
+     "tokens": 8081262,
+     "bytes_per_token": 4.4852,
+     "chars_per_token": 4.249,
+     "tokens_per_word": 1.7454
+    },
+    "pl_fineweb2": {
+     "docs": 6000,
+     "bytes": 16323129,
+     "chars": 15466971,
+     "words": 2180229,
+     "tokens": 3356547,
+     "bytes_per_token": 4.8631,
+     "chars_per_token": 4.608,
+     "tokens_per_word": 1.5395
+    },
+    "pl_flores": {
+     "docs": 281,
+     "bytes": 148982,
+     "chars": 140214,
+     "words": 19577,
+     "tokens": 29158,
+     "bytes_per_token": 5.1095,
+     "chars_per_token": 4.8088,
+     "tokens_per_word": 1.4894
+    },
+    "pl_ud_pdb": {
+     "docs": 45,
+     "bytes": 208215,
+     "chars": 196124,
+     "words": 27809,
+     "tokens": 42828,
+     "bytes_per_token": 4.8617,
+     "chars_per_token": 4.5793,
+     "tokens_per_word": 1.5401
+    },
+    "pl_wolne_lektury": {
+     "docs": 1500,
+     "bytes": 5784719,
+     "chars": 5349721,
+     "words": 804784,
+     "tokens": 1451457,
+     "bytes_per_token": 3.9855,
+     "chars_per_token": 3.6858,
+     "tokens_per_word": 1.8035
+    }
+   },
+   "aggregate": {
+    "PL": 4.6046,
+    "EN": 5.1917,
+    "CODE": 3.9474,
+    "AGENT": 4.2189,
+    "MATH": 3.8303,
+    "PL_tokens_per_word": 1.6868
+   },
+   "round_trip": {
+    "docs": 26028,
+    "hard": 0,
+    "normalizer": 0,
+    "examples": [],
+    "strings": 46341
+   },
+   "nfd_multiplier": 1.0878,
+   "nodiacritics_multiplier": 1.2233,
+   "vocab": {
+    "non_added": 65280,
+    "byte_fragments": 473,
+    "unreachable": 0,
+    "unreachable_examples": [],
+    "unused_on_bench": 2514,
+    "unused_share": 0.0385,
+    "unused_examples": [
+     "'\\\\xc0'",
+     "'\\\\xc1'",
+     "'\\\\xd4'",
+     "'\\\\xdc'",
+     "'\\\\xdd'",
+     "'\\\\xde'",
+     "'\\\\xdf'",
+     "'\\\\xe4'",
+     "'\\\\xf1'",
+     "'\\\\xf2'",
+     "'\\\\xf5'",
+     "'\\\\xf6'",
+     "'\\\\xf7'",
+     "'\\\\xf8'",
+     "'\\\\xf9'",
+     "'\\\\xfa'",
+     "'\\\\xfb'",
+     "'\\\\xfc'",
+     "'\\\\xfd'",
+     "'\\\\xfe'",
+     "'\\\\xff'",
+     "'\\x00'",
+     "'\\x05'",
+     "'\\x06'",
+     "'\\x0b'",
+     "'\\r'",
+     "'\\x0f'",
+     "'\\x15'",
+     "'\\x16'",
+     "'\\x17'"
+    ],
+    "longest_token_bytes": 32,
+    "tokens_over_32B": 0,
+    "longest_tokens": [
+     "'--------------------------------'",
+     "'................................'",
+     "'********************************'",
+     "'================================'",
+     "'ICAgICAgICAgICAgICAgICAgICAgICAg'",
+     "' okrążająca Słońce w ciągu'",
+     "'////////////////////////////////'",
+     "'################################'",
+     "'\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0\\xa0'",
+     "'________________________________'"
+    ],
+    "mean_token_bytes": 6.78
+   },
+   "segmentation": {
+    "1234567": [
+     "1",
+     "234",
+     "567"
+    ],
+    "3.14159": [
+     "3",
+     ".",
+     "14",
+     "159"
+    ],
+    "2026-12-07": [
+     "2",
+     "026",
+     "-",
+     "12",
+     "-",
+     "07"
+    ],
+    " 42": [
+     " ",
+     "42"
+    ],
+    "x=1000000": [
+     "x",
+     "=",
+     "1",
+     "000",
+     "000"
+    ],
+    "przedsiębiorstwami": [
+     "przed",
+     "siębior",
+     "stw",
+     "ami"
+    ],
+    "Zażółć": [
+     "Z",
+     "aż",
+     "ół",
+     "ć"
+    ],
+    "    return x": [
+     "   ",
+     " return",
+     " x"
+    ],
+    "        return x": [
+     "       ",
+     " return",
+     " x"
+    ],
+    "            return x": [
+     "           ",
+     " return",
+     " x"
+    ],
+    "\t\tpass": [
+     "\t",
+     "\tp",
+     "ass"
+    ],
+    "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Kraków\"}}": [
+     "{\"",
+     "name",
+     "\":",
+     " \"",
+     "get",
+     "_weather",
+     "\",",
+     " \"",
+     "arguments",
+     "\":",
+     " {\"",
+     "city",
+     "\":",
+     " \"",
+     "Kra",
+     "ków",
+     "\"}}"
+    ]
+   },
+   "injection": {
+    "n_added": 256,
+    "n_control": 256,
+    "payloads": 268,
+    "hits": 0,
+    "hit_strings": {},
+    "lossy": 0,
+    "own_controls": 256,
+    "default_mode_hits": 256,
+    "probes": {
+     "<|im_start|>": {
+      "ids": 6,
+      "single_control": false
+     },
+     "<|endoftext|>": {
+      "ids": 7,
+      "single_control": false
+     },
+     "<tool_call>": {
+      "ids": 3,
+      "single_control": false
+     }
+    }
+   },
+   "runtime_s": 39.6,
+   "runtime_compression_s": 37.1,
+   "speed_MBps": 4.84
   }
  },
  "fuzz_seed": 20261207,
- "wall_s": 37.3
+ "wall_s": 43.2
 }
