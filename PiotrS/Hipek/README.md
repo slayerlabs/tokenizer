@@ -12,7 +12,7 @@ Byte-level BPE przebijający zespół: **PL BPB #1, EN BPB #1, NFD 0%**.
 | korpus | PL `SlayerLab/slayer-pl-8x3b` + EN `HuggingFaceFW/fineweb-edu` |
 | wagi | 0.5 PL / 0.5 EN |
 | budżet | 2 G znaków |
-| vocab | 128k / 200k / 256k |
+| vocab | 128k / 200k / 256k / 512k |
 
 ## Trening
 
@@ -40,6 +40,17 @@ python trenuj_tokenizer.py --alg bpe --vocab-size 256000 --byte-fallback \
 
 **2× mniej tokenów na słowo po polsku niż cl100k_base** (fertility 1.285 vs 2.603), przy lepszym EN niż oba generyczne tokenizery.
 
+## Krzywa skalowania (ten sam held-out)
+
+| vocab | PL fert↓ | EN fert↓ | PL znak/tok↑ | NFD % | SI | adv t/zn | PL BPB | EN BPB |
+|---|---|---|---|---|---|---|---|---|
+| 128k | 1.36 | 1.27 | — | 0.00 | 0.33 | 0.369 | 2.240 | 2.206 |
+| 200k | 1.31 | 1.24 | — | 0.00 | 0.40 | 0.363 | 2.208 | 2.188 |
+| 256k | 1.28 | 1.23 | 5.50 | 0.00 | 0.45 | 0.353 | 2.168 | 2.181 |
+| 512k | 1.24 | 1.22 | 5.68 | 0.00 | 0.61 | 0.333 | —¹ | —¹ |
+
+¹ BPB 512k niezmierzalne — logits 8×256×512k = 4,2 GB → OOM na 12 GB; to i tak metryka |V|-biasowana, więc clean metryki wystarczą.
+
 ## Leaderboard (jeden run, sonda 800 kroków)
 
 | # | tokenizer | \|V\| | PL t/sł | EN t/sł | NFD % | SI | adv t/zn | PL BPB | EN BPB |
@@ -60,7 +71,7 @@ BPB ma bias |V| (arXiv:2611.04215); fertility i NFD są czyste. Sonda niedotreno
 
 1. **NFKC to darmowe NFD 0% — ale kosztuje round-trip.** Bez normalizacji diakrytyki NFD rozbijają słowo na 2–3× więcej tokenów (Arek: NFD 47%). NFKC to składa (NFD 0%, fertility ↓). Cena: round-trip spada do **84% (PL) / 90% (EN)** — bo normalizacja zmienia *formę* Unicode (decomposed → composed, ligatury → osobne znaki), nie treść. To świadomy wybór (standard SentencePiece); jeśli wymagany jest round-trip 100%, wystarczy `--normalization none`.
 2. **Regex cl100k vs gpt2 to szum** (<0.004 BPB). Grupowanie cyfr w kawałki 1-3 nie rusza BPB na tekście ogólnym — liczy się dopiero na długich liczbach/ID, których w korpusie jest mało.
-3. **Rozmiar słownika nie wypłaszcza się przy 128k.** Krzywa dalej opada: PL BPB 2.24 (128k) → 2.22 (200k) → 2.17 (256k), a SI rośnie samo z siebie 0.33 → 0.40 → 0.45 (większy słownik łapie całe morfemy).
+3. **Rozmiar słownika nie wypłaszcza się nawet przy 512k.** Krzywa dalej opada: PL BPB 2.24 (128k) → 2.22 (200k) → 2.17 (256k); fertility 1.36 → 1.31 → 1.28 → 1.24. Najciekawsze: **SI skacze 0.45 → 0.61 przy 512k** — to poziom Arka (0.60), osiągnięty czystym BPE bez MorphBPE. Zyski jednak maleją, a embedding rośnie 2×.
 4. **MorphBPE (α) nie pomaga — wynik negatywny.** Sweep α (vocab 2k, 4M znaków): SI płaskie, BPB *gorsze* z α. Korzyść z α w extrinsic eval to artefakt małego korpusu; trening nie skaluje się (kwadratowo).
 
 ## Koszt embeddingu (model 4.2B, hidden 3584)
@@ -69,8 +80,10 @@ BPB ma bias |V| (arXiv:2611.04215); fertility i NFD są czyste. Sonda niedotreno
 |---|---|---|
 | 128k tied | 458.8M | 10.9% |
 | 256k tied | 917.5M | 21.8% |
+| 512k tied | 1 835.0M | 43.7% |
 | **256k fakt. D=1024 tied** | **269.5M** | **6.4%** |
 | 256k fakt. D=512 tied | 134.7M | 3.2% |
+| 512k fakt. D=1024 tied | 531.6M | 12.7% |
 | 256k untied | 1 835.0M | 43.7% |
 
-Rekomendacja: **256k z faktoryzowanym embeddingiem (D=1024, tied)** — lepszy tokenizer i taniej niż bezpośredni 128k.
+Rekomendacja: **256k z faktoryzowanym embeddingiem (D=1024, tied)** — lepszy tokenizer i taniej niż bezpośredni 128k. 512k tylko, jeśli morfologia (SI) jest twardym wymogiem — i wtedy też z faktoryzacją.
