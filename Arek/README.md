@@ -3,7 +3,9 @@
 Byte-level BPE trenowany **od zera w czystym Pythonie** (bez bibliotek). Wszystkie: alfabet bazowy 256 bajtów,
 **zero `<UNK>`, round-trip lossless**.
 
-> **Nowe: [Slayer v8](Slayer/slayer-v8-64k/)** — tokenizer 64k dla polskiego, angielskiego, kodu i pracy agentowej, następca SlayerTok v7 (numeracja SlayerTok, osobna od `slayer-v1`/`slayer-v2` niżej). Polski: 4,99 B/tok na FLORES, najlepiej w zestawieniu; szczegóły w jego README.
+> **Nowe: [Slayer v9](Slayer/slayer-v9-64k/)** — następca v8: czysty podział (nowa linia nigdy nie skleja się z interpunkcją ani wcięciem), superwordy w obrębie linii, cyfry po 3 od prawej, 0 tokenów nieosiągalnych. Na naszym dev średnio +4,8% bajtów na token wobec v8 (agent +14%, matematyka +6,5%), kod 98,3% v8; zgodność z llama.cpp potwierdzona (z łatką). Szczegóły w jego README.
+>
+> **[Slayer v8](Slayer/slayer-v8-64k/)** — tokenizer 64k dla polskiego, angielskiego, kodu i pracy agentowej, następca SlayerTok v7 (numeracja SlayerTok, osobna od `slayer-v1`/`slayer-v2` niżej). Polski: 4,99 B/tok na FLORES, najlepiej w zestawieniu; szczegóły w jego README.
 
 **Organizacja repo = katalog per rozmiar słownika (`vocab`)** — bo *vocab to główna dźwignia fertility*
 (zmierzone, patrz „Krzywa vocab"). W katalogu warianty: **`slayer-v1`/`slayer-v2`** (SpeakLeash) lub **`lektury-*`** (Wolne Lektury) — patrz „Nazewnictwo".
