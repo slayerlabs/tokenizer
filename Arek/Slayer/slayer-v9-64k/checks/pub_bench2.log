@@ -1,0 +1,7 @@
+DONE ours:v9-cleanl16d3 10.4s PL=4.7673 EN=5.6042
+DONE ours:v9-math8-pl30 10.8s PL=4.7726 EN=5.5693
+DONE ours:slayer-v8 11.3s PL=4.5691 EN=5.2492
+SPEED ours:v9-math8-pl30 3.23 MB/s
+SPEED ours:v9-cleanl16d3 3.27 MB/s
+SPEED ours:slayer-v8 2.86 MB/s
+WROTE results/bench2.json and results/bench2.md in 20s

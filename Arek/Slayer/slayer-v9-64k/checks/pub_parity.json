@@ -1,0 +1,97 @@
+{
+ "tokenizer": "code/out/v9-math8-pl30.json",
+ "pre": "slayer-clean-lines-d3",
+ "checked": 423,
+ "mismatch": 1,
+ "by_set": {
+  "agent_arek": [
+   18,
+   0
+  ],
+  "agent_mcp": [
+   6,
+   0
+  ],
+  "code_fresh": [
+   18,
+   0
+  ],
+  "code_python_valid": [
+   18,
+   0
+  ],
+  "en_fineweb_edu": [
+   18,
+   0
+  ],
+  "en_flores": [
+   18,
+   0
+  ],
+  "math_finemath": [
+   18,
+   0
+  ],
+  "pl_dziennik_ustaw": [
+   18,
+   0
+  ],
+  "pl_finepdfs": [
+   18,
+   0
+  ],
+  "pl_fineweb2": [
+   18,
+   0
+  ],
+  "pl_flores": [
+   18,
+   0
+  ],
+  "pl_ud_pdb": [
+   18,
+   0
+  ],
+  "pl_wolne_lektury": [
+   18,
+   0
+  ],
+  "fuzz": [
+   200,
+   0
+  ],
+  "special": [
+   1,
+   1
+  ]
+ },
+ "examples": [
+  {
+   "set": "special",
+   "text": "<|im_start|>user\n<tool_call>{\"name\": \"x\"}</tool_call><|eot|>",
+   "hf": [
+    27,
+    91,
+    351,
+    52162,
+    1186,
+    1569,
+    198,
+    27
+   ],
+   "llama": [
+    65283,
+    1569,
+    198,
+    27,
+    3708,
+    60096,
+    29,
+    1761
+   ]
+  }
+ ],
+ "nfd_tokens_hf": 27,
+ "nfd_tokens_llama": 27,
+ "nfc_tokens": 22
+}

@@ -1,0 +1,96 @@
+{
+ "name": "v9-math8-pl30",
+ "args": {
+  "name": "v9-math8-pl30",
+  "regex": "clean-lines-d3",
+  "mix": "pl=.30,en=.24,code=.23,math=.08,agent=.15",
+  "budget": 2300000000.0,
+  "seed": "tok64k",
+  "no_nfc": true,
+  "nfd_frac": 0.2,
+  "maxlen": 32,
+  "superwords": 16384,
+  "max_sym": 6,
+  "stage2_every": 1,
+  "model": "bpe",
+  "total": 65536
+ },
+ "regex": "[^\\S\\r\\n]{0,16}[\\r\\n]{1,16}|\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))|(?:[^\\s\\p{N}]+| (?=[^\\s\\p{N}]))+|[^\\S\\r\\n]{1,16}(?!\\S)|[^\\S\\r\\n]{1,16}",
+ "llama_cpp_pre_type": "clean-lines-d3",
+ "stage1_regex": "[^\\S\\r\\n]{0,16}[\\r\\n]{1,16}| ?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]*[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]+(?i:'s|'t|'re|'ve|'m|'ll|'d)?| ?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]+[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]*(?i:'s|'t|'re|'ve|'m|'ll|'d)?|\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))| ?[^\\s\\p{L}\\p{N}]{1,16}|[^\\S\\r\\n]{1,16}(?!\\S)|[^\\S\\r\\n]{1,16}",
+ "nfc_normalizer": false,
+ "sample": {
+  "pl": {
+   "share": 0.3,
+   "pool_bytes": 701024176,
+   "bytes": 689808611,
+   "docs": 230788,
+   "keep_p": 0.9843
+  },
+  "en": {
+   "share": 0.24,
+   "pool_bytes": 661210518,
+   "bytes": 552021633,
+   "docs": 115096,
+   "keep_p": 0.8348
+  },
+  "code": {
+   "share": 0.23,
+   "pool_bytes": 540837333,
+   "bytes": 529003191,
+   "docs": 76864,
+   "keep_p": 0.9781
+  },
+  "math": {
+   "share": 0.08,
+   "pool_bytes": 232419165,
+   "bytes": 183601818,
+   "docs": 36383,
+   "keep_p": 0.7917
+  },
+  "agent": {
+   "share": 0.15,
+   "pool_bytes": 370694837,
+   "bytes": 345000483,
+   "docs": 135407,
+   "keep_p": 0.9307
+  }
+ },
+ "stage2_skipped": {
+  "missing": 8,
+  "exists": 0,
+  "too_long": 35,
+  "trailing_space": 5
+ },
+ "selfcheck": {
+  "roundtrip_fail": 0,
+  "partial_utf8_tokens": 435,
+  "unreachable": 0,
+  "unreachable_examples": [],
+  "longest_bytes": 32
+ },
+ "named_struct_tokens": [
+  "<|eot|>",
+  "<|bos|>",
+  "<|pad|>",
+  "<|im_start|>",
+  "<|im_end|>",
+  "<|fim_prefix|>",
+  "<|fim_middle|>",
+  "<|fim_suffix|>",
+  "<|think_start|>",
+  "<|think_end|>",
+  "<|tool_call_start|>",
+  "<|tool_call_end|>",
+  "<|tool_result_start|>",
+  "<|tool_result_end|>",
+  "<|untrusted_start|>",
+  "<|untrusted_end|>",
+  "<|fim_pad|>",
+  "<|repo_name|>",
+  "<|file_sep|>"
+ ],
+ "corpus_manifest_sha256": null,
+ "tokenizer_sha256": "1136fd931182af2497e0dd78f299b98bd6da3cc203421ed041e9d6ff8f1518f8",
+ "seconds": 1550
+}
