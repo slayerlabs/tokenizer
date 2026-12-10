@@ -21,7 +21,7 @@ Podział tekstu przed BPE (regex, bez normalizacji Unicode): nowe linie osobno, 
 [^\S\r\n]{0,16}[\r\n]{1,16}|\p{N}{1,3}(?=(?:\p{N}{3})*(?!\p{N}))|(?:[^\s\p{N}]+| (?=[^\s\p{N}]))+|[^\S\r\n]{1,16}(?!\S)|[^\S\r\n]{1,16}
 ```
 
-256 tokenów specjalnych na ID 65 280–65 535, takie same jak w Slayer v8/v9 (19 nazwanych: czat, FIM, think, wywołania narzędzi, untrusted; 237 wolnych).
+256 tokenów specjalnych na ID 65 280–65 535, takie same jak w Slayer v9 (19 nazwanych: czat, FIM, think, wywołania narzędzi, untrusted; 237 wolnych).
 
 ## Pliki (`final/`)
 
