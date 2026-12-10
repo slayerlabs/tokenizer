@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+# local data and work directories (GREGA_DATA, GREGA_WORK defaults; may be symlinks)
+/data
+/work

@@ -1,0 +1,12 @@
+{
+  "tokenizer_class": "PreTrainedTokenizerFast",
+  "bos_token": "<|bos|>",
+  "eos_token": "<|eot|>",
+  "pad_token": "<|pad|>",
+  "unk_token": null,
+  "add_bos_token": false,
+  "add_eos_token": false,
+  "clean_up_tokenization_spaces": false,
+  "split_special_tokens": false,
+  "model_max_length": 1000000000000000019884624838656
+}
