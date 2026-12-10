@@ -1,0 +1,222 @@
+[
+ {
+  "label": "Arek Slayer v8",
+  "vocab": 65536,
+  "domains": {
+   "PL": 4.517,
+   "EN": 5.249,
+   "CODE": 4.197,
+   "MATH": 3.839,
+   "AGENT": 3.667
+  },
+  "per_file": {
+   "pl_flores_dev": 5.014,
+   "pl_web_b": 4.894,
+   "pl_wolne_lektury": 3.986,
+   "pl_dziennik_ustaw": 4.259,
+   "pl_finepdfs": 4.43,
+   "en_flores_dev": 5.228,
+   "en_edu_b": 5.271,
+   "code_b": 4.197,
+   "math_finemath": 3.839,
+   "agent_b": 4.117,
+   "agent_b_calls": 3.217
+  },
+  "pl_tok_per_word": 1.68,
+  "pl_en_flores": 1.18,
+  "nfd_x": 1.088,
+  "no_diacr_x": 1.215,
+  "mb_s": 4.64,
+  "unused": 6716,
+  "unreachable": 75,
+  "nfd_toks": 1205,
+  "byte_frags": 455,
+  "leaf_inv_utf8": 130,
+  "cjk_toks": 319,
+  "nl_punct_toks": 591,
+  "longest_B": 41,
+  "indent_123_toks": 3,
+  "boundary_pct": {
+   "PL": 11.2,
+   "EN": 19.8,
+   "CODE": 28.2,
+   "AGENT": 22.2
+  }
+ },
+ {
+  "label": "Ania tok64k",
+  "vocab": 65536,
+  "domains": {
+   "PL": 4.684,
+   "EN": 5.326,
+   "CODE": 4.1,
+   "MATH": 3.781,
+   "AGENT": 4.364
+  },
+  "per_file": {
+   "pl_flores_dev": 5.45,
+   "pl_web_b": 5.106,
+   "pl_wolne_lektury": 4.153,
+   "pl_dziennik_ustaw": 4.135,
+   "pl_finepdfs": 4.579,
+   "en_flores_dev": 5.355,
+   "en_edu_b": 5.296,
+   "code_b": 4.1,
+   "math_finemath": 3.781,
+   "agent_b": 4.94,
+   "agent_b_calls": 3.787
+  },
+  "pl_tok_per_word": 1.64,
+  "pl_en_flores": 1.112,
+  "nfd_x": 1.093,
+  "no_diacr_x": 1.253,
+  "mb_s": 5.23,
+  "unused": 6755,
+  "unreachable": 0,
+  "nfd_toks": 1434,
+  "byte_frags": 441,
+  "leaf_inv_utf8": 134,
+  "cjk_toks": 273,
+  "nl_punct_toks": 0,
+  "longest_B": 32,
+  "indent_123_toks": 5,
+  "boundary_pct": {
+   "PL": 12.8,
+   "EN": 19.5,
+   "CODE": 32.8,
+   "AGENT": 19.8
+  }
+ },
+ {
+  "label": "kuba_sw12k_nfd02",
+  "vocab": 65536,
+  "domains": {
+   "PL": 4.651,
+   "EN": 5.235,
+   "CODE": 4.085,
+   "MATH": 3.753,
+   "AGENT": 4.043
+  },
+  "per_file": {
+   "pl_flores_dev": 5.452,
+   "pl_web_b": 4.991,
+   "pl_wolne_lektury": 4.139,
+   "pl_dziennik_ustaw": 4.12,
+   "pl_finepdfs": 4.552,
+   "en_flores_dev": 5.268,
+   "en_edu_b": 5.201,
+   "code_b": 4.085,
+   "math_finemath": 3.753,
+   "agent_b": 4.65,
+   "agent_b_calls": 3.435
+  },
+  "pl_tok_per_word": 1.656,
+  "pl_en_flores": 1.093,
+  "nfd_x": 1.263,
+  "no_diacr_x": 1.26,
+  "mb_s": 5.19,
+  "unused": 4288,
+  "unreachable": 0,
+  "nfd_toks": 156,
+  "byte_frags": 221,
+  "leaf_inv_utf8": 45,
+  "cjk_toks": 1,
+  "nl_punct_toks": 0,
+  "longest_B": 26,
+  "indent_123_toks": 4,
+  "boundary_pct": {
+   "PL": 10.5,
+   "EN": 18.2,
+   "CODE": 31.2,
+   "AGENT": 20.0
+  }
+ },
+ {
+  "label": "kuba_sw16k_nfd02",
+  "vocab": 65536,
+  "domains": {
+   "PL": 4.642,
+   "EN": 5.265,
+   "CODE": 4.138,
+   "MATH": 3.785,
+   "AGENT": 4.174
+  },
+  "per_file": {
+   "pl_flores_dev": 5.436,
+   "pl_web_b": 4.979,
+   "pl_wolne_lektury": 4.127,
+   "pl_dziennik_ustaw": 4.125,
+   "pl_finepdfs": 4.541,
+   "en_flores_dev": 5.294,
+   "en_edu_b": 5.236,
+   "code_b": 4.138,
+   "math_finemath": 3.785,
+   "agent_b": 4.791,
+   "agent_b_calls": 3.557
+  },
+  "pl_tok_per_word": 1.659,
+  "pl_en_flores": 1.102,
+  "nfd_x": 1.268,
+  "no_diacr_x": 1.259,
+  "mb_s": 5.15,
+  "unused": 4768,
+  "unreachable": 0,
+  "nfd_toks": 139,
+  "byte_frags": 216,
+  "leaf_inv_utf8": 41,
+  "cjk_toks": 1,
+  "nl_punct_toks": 0,
+  "longest_B": 28,
+  "indent_123_toks": 4,
+  "boundary_pct": {
+   "PL": 10.8,
+   "EN": 20.0,
+   "CODE": 32.0,
+   "AGENT": 20.2
+  }
+ },
+ {
+  "label": "kuba_v2_sw16k",
+  "vocab": 65536,
+  "domains": {
+   "PL": 4.667,
+   "EN": 5.282,
+   "CODE": 4.114,
+   "MATH": 3.73,
+   "AGENT": 4.33
+  },
+  "per_file": {
+   "pl_flores_dev": 5.473,
+   "pl_web_b": 5.007,
+   "pl_wolne_lektury": 4.146,
+   "pl_dziennik_ustaw": 4.149,
+   "pl_finepdfs": 4.562,
+   "en_flores_dev": 5.315,
+   "en_edu_b": 5.249,
+   "code_b": 4.114,
+   "math_finemath": 3.73,
+   "agent_b": 4.874,
+   "agent_b_calls": 3.785
+  },
+  "pl_tok_per_word": 1.651,
+  "pl_en_flores": 1.099,
+  "nfd_x": 1.27,
+  "no_diacr_x": 1.265,
+  "mb_s": 5.16,
+  "unused": 4541,
+  "unreachable": 0,
+  "nfd_toks": 147,
+  "byte_frags": 214,
+  "leaf_inv_utf8": 42,
+  "cjk_toks": 1,
+  "nl_punct_toks": 0,
+  "longest_B": 30,
+  "indent_123_toks": 4,
+  "boundary_pct": {
+   "PL": 11.2,
+   "EN": 20.8,
+   "CODE": 32.2,
+   "AGENT": 19.0
+  }
+ }
+]

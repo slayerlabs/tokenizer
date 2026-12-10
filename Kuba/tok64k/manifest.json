@@ -1,0 +1,115 @@
+{
+ "name": "kuba_v2_sw16k",
+ "args": {
+  "name": "kuba_v2_sw16k",
+  "mix": "pl=.43,en=.20,code=.22,math=.04,agent=.11",
+  "s2_mix": "pl=.42,en=.20,code=.21,math=.03,agent=.14",
+  "budget": 2200000000.0,
+  "s2_budget": 800000000.0,
+  "nfd_frac": 0.02,
+  "superwords": 16384,
+  "s1_maxlen": 28,
+  "s2_maxlen": 30,
+  "max_sym": 6,
+  "seed": "kuba64k"
+ },
+ "stage1_regex": "[^\\S\\r\\n]{0,16}[\\r\\n]{1,16}| ?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]*[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]+(?i:'s|'t|'re|'ve|'m|'ll|'d)?| ?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]+[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]*(?i:'s|'t|'re|'ve|'m|'ll|'d)?|\\p{N}| ?[^\\s\\p{L}\\p{N}]{1,16}|[^\\S\\r\\n]{1,16}(?![^\\s\\p{N}])|[^\\S\\r\\n]{1,16}",
+ "stage2_regex": "[^\\S\\r\\n]{0,16}[\\r\\n]{1,16}|\\p{N}|(?:[^\\s\\p{N}]{1,32}| (?=[^\\s\\p{N}])){1,64}|[^\\S\\r\\n]{1,16}(?![^\\s\\p{N}])|[^\\S\\r\\n]{1,16}",
+ "stage1_sample": {
+  "pl": {
+   "share": 0.43,
+   "pool_bytes": 991269648,
+   "bytes": 946022962,
+   "docs": 293509,
+   "nfd_docs": 5856
+  },
+  "en": {
+   "share": 0.2,
+   "pool_bytes": 543550017,
+   "bytes": 437960946,
+   "docs": 94734,
+   "nfd_docs": 0
+  },
+  "code": {
+   "share": 0.22,
+   "pool_bytes": 718517946,
+   "bytes": 484000481,
+   "docs": 133411,
+   "nfd_docs": 0
+  },
+  "math": {
+   "share": 0.04,
+   "pool_bytes": 160999296,
+   "bytes": 87494917,
+   "docs": 16407,
+   "nfd_docs": 0
+  },
+  "agent": {
+   "share": 0.11,
+   "pool_bytes": 290550744,
+   "bytes": 241586178,
+   "docs": 93077,
+   "nfd_docs": 0
+  }
+ },
+ "stage2_sample": {
+  "pl": {
+   "share": 0.42,
+   "pool_bytes": 991269648,
+   "bytes": 336039832,
+   "docs": 106341,
+   "nfd_docs": 0
+  },
+  "en": {
+   "share": 0.2,
+   "pool_bytes": 543550017,
+   "bytes": 160001570,
+   "docs": 34076,
+   "nfd_docs": 0
+  },
+  "code": {
+   "share": 0.21,
+   "pool_bytes": 718517946,
+   "bytes": 167635065,
+   "docs": 46914,
+   "nfd_docs": 0
+  },
+  "math": {
+   "share": 0.03,
+   "pool_bytes": 160999296,
+   "bytes": 24024748,
+   "docs": 4515,
+   "nfd_docs": 0
+  },
+  "agent": {
+   "share": 0.14,
+   "pool_bytes": 290550744,
+   "bytes": 112001583,
+   "docs": 42744,
+   "nfd_docs": 0
+  }
+ },
+ "stage2_skipped": {
+  "missing": 10,
+  "exists": 0,
+  "too_long": 10,
+  "trailing_space": 167,
+  "invalid_utf8": 0,
+  "nfd": 0,
+  "bad_ws": 0,
+  "rep_punct": 4
+ },
+ "selfcheck": {
+  "roundtrip_fail": 0,
+  "indent_digit_ok": true,
+  "unreachable": 0,
+  "partial_utf8_total": 214,
+  "partial_utf8_stage2": 0,
+  "nfd_stage1": 147,
+  "nfd_stage2": 0,
+  "inject_hits": 0,
+  "longest_bytes": 30
+ },
+ "tokenizer_sha256": "81fd98165498f5fdbf6ffc32a905afab6357b3b03839978a0b0423c1e7cd4f92",
+ "seconds": 451
+}

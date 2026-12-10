@@ -1,0 +1,1729 @@
+{
+ "format": "UTF-8 NFC, \\x00\\n delimited",
+ "seed": 20261207,
+ "domains": {
+  "pl": {
+   "domain": "pl",
+   "sources": [
+    "fineweb2_hq_pol_000_00000",
+    "fineweb2_hq_pol_000_00001",
+    "fineweb2_hq_pol_000_00002",
+    "fineweb2_pol_000_00000",
+    "fineweb2_pol_001_00000",
+    "fineweb2_pol_001_00001",
+    "wikipedia_pl_nostub",
+    "finepdfs_pol",
+    "dynaword_biblioteka_nauki",
+    "dynaword_eltec_pol",
+    "dynaword_ted_pl",
+    "dynaword_plwiki_talk",
+    "dynaword_plwiki_user_talk",
+    "dynaword_nkjp1m",
+    "dynaword_wikibooks",
+    "dynaword_wikinews",
+    "dynaword_wikivoyage",
+    "dynaword_global_voices",
+    "dynaword_wiktionary_examples",
+    "dynaword_govpl",
+    "dynaword_sejm_api",
+    "dynaword_sejm_committee_transcripts",
+    "dynaword_eurlex",
+    "dynaword_parliamentary"
+   ],
+   "raw_bytes": 1179040627,
+   "bytes": 991269648,
+   "docs": 313691,
+   "sha256": "88b93d103145f46e74d53d49c5f280bc28088f08e7eccb4d21cdc3ce87eae262",
+   "removed": {
+    "p99_truncated": 1379,
+    "fuzzy_dup_docs": 3177,
+    "cjk_dropped": 424,
+    "too_short": 21242,
+    "exact_dup_docs": 1,
+    "repeated_skel_lines": 141017,
+    "emptied_docs": 72
+   },
+   "top_repeated_skeletons": [
+    [
+     "linki zewnętrzne",
+     7775
+    ],
+    [
+     "urodzeni w 0",
+     4237
+    ],
+    [
+     "charakterystyka",
+     4063
+    ],
+    [
+     "bezpieczeństwo",
+     3867
+    ],
+    [
+     "warto zobaczyć",
+     3197
+    ],
+    [
+     "informacje turystyczne",
+     2645
+    ],
+    [
+     "najbliższe okolice",
+     2564
+    ],
+    [
+     "nafta-gaz, nr 0/0",
+     2465
+    ],
+    [
+     "twp 0,0 (0)",
+     2063
+    ],
+    [
+     "festiwale, imprezy",
+     1825
+    ],
+    [
+     "dziękuję bardzo.",
+     992
+    ],
+    [
+     "bibliografia[edytuj | edytuj kod]",
+     949
+    ],
+    [
+     "informacje o publikacji dokumentu",
+     946
+    ],
+    [
+     "ciekawe miejsca",
+     806
+    ],
+    [
+     "instytut nafty i gazu – państwowy instytut badawczy",
+     803
+    ]
+   ],
+   "scan": {
+    "dropped_docs": 5655,
+    "kept_docs": 313691,
+    "kept_bytes": 991269648,
+    "sha256": "88b93d103145f46e74d53d49c5f280bc28088f08e7eccb4d21cdc3ce87eae262"
+   },
+   "source_details": [
+    {
+     "name": "fineweb2_hq_pol_000_00000",
+     "domain": "pl",
+     "repo": "epfml/FineWeb2-HQ",
+     "revision": "c0c06e94fd3a",
+     "files": [
+      "pol_Latn/000_00000.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 40045,
+     "bytes": 120000361,
+     "sha256": "5884d0505ff843d755526e98ba02dd4a7d702ba28b00ed05fbbbde1188a243b6",
+     "seconds": 42
+    },
+    {
+     "name": "fineweb2_hq_pol_000_00001",
+     "domain": "pl",
+     "repo": "epfml/FineWeb2-HQ",
+     "revision": "c0c06e94fd3a",
+     "files": [
+      "pol_Latn/000_00001.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 37456,
+     "bytes": 120006609,
+     "sha256": "7e4431743e6c306878c6a2d248f11ad19a46abd07b2f4d5d06ef1896bd48d1b9",
+     "seconds": 29
+    },
+    {
+     "name": "fineweb2_hq_pol_000_00002",
+     "domain": "pl",
+     "repo": "epfml/FineWeb2-HQ",
+     "revision": "c0c06e94fd3a",
+     "files": [
+      "pol_Latn/000_00002.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 37522,
+     "bytes": 110009345,
+     "sha256": "a2f73f8ab067dfaac2dd7066f1983bcb02f3d67ba8971dd991062657c595630b",
+     "seconds": 71
+    },
+    {
+     "name": "fineweb2_pol_000_00000",
+     "domain": "pl",
+     "repo": "HuggingFaceFW/fineweb-2",
+     "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+     "files": [
+      "data/pol_Latn/train/000_00000.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 33319,
+     "bytes": 100001329,
+     "sha256": "e6a0caf0d8a8cd65a599dd3d5cefe2b33a5f6b04283152bfc010464356e34729",
+     "seconds": 10
+    },
+    {
+     "name": "fineweb2_pol_001_00000",
+     "domain": "pl",
+     "repo": "HuggingFaceFW/fineweb-2",
+     "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+     "files": [
+      "data/pol_Latn/train/001_00000.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 33575,
+     "bytes": 100002306,
+     "sha256": "54382a9e9d6d04a573560cf99838f8214141a710818e8d6514cad53c0029c678",
+     "seconds": 9
+    },
+    {
+     "name": "fineweb2_pol_001_00001",
+     "domain": "pl",
+     "repo": "HuggingFaceFW/fineweb-2",
+     "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+     "files": [
+      "data/pol_Latn/train/001_00001.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 27153,
+     "bytes": 80007084,
+     "sha256": "42b057ae9cc6e81c27df25115ce30148bf7ef5cfd761e74cd5daf74c7e73aa68",
+     "seconds": 10
+    },
+    {
+     "name": "wikipedia_pl_nostub",
+     "domain": "pl",
+     "repo": "wikimedia/wikipedia",
+     "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+     "files": [
+      "20231101.pl/train-00000-of-00006.parquet",
+      "20231101.pl/train-00003-of-00006.parquet"
+     ],
+     "licence": "CC-BY-SA-3.0",
+     "docs": 16688,
+     "bytes": 100013490,
+     "sha256": "0830633f4e27c24af8b1c02223610dc122e21ee914f193d81915ef829820b842",
+     "seconds": 11,
+     "stubs_dropped": 16466
+    },
+    {
+     "name": "finepdfs_pol",
+     "domain": "pl",
+     "repo": "HuggingFaceFW/finepdfs",
+     "revision": "220bac3acbf07789502c621d2d33952f51ac7f86",
+     "files": [
+      "data/pol_Latn/train/000_00003.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 4139,
+     "bytes": 85014555,
+     "sha256": "bb33dcbf22c56a67bbf2343514eeb62b48d2b1bd9771a0c49aac9707edef50a4",
+     "seconds": 5
+    },
+    {
+     "name": "dynaword_biblioteka_nauki",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/biblioteka_nauki/biblioteka_nauki.parquet"
+     ],
+     "licence": "CC-BY / open access",
+     "docs": 2102,
+     "bytes": 90028735,
+     "sha256": "8c73f1de7cd4258598abd6515cddd0c6ac72401efc7f357689b29032e9b39dbc",
+     "seconds": 10
+    },
+    {
+     "name": "dynaword_eltec_pol",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/eltec_pol/eltec_pol.parquet"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 74,
+     "bytes": 45527244,
+     "sha256": "12ef2a77b70a6d8c426ed90c6d5094674b8093609c3edd2a4f90002f3db12bce",
+     "seconds": 4
+    },
+    {
+     "name": "dynaword_ted_pl",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/ted_pl/ted_pl.parquet"
+     ],
+     "licence": "CC-BY-NC-ND / open",
+     "docs": 3799,
+     "bytes": 25001892,
+     "sha256": "a0dca9bfaf5eb4cf0acf70276df0bcf492b7803d4c85050baba4b753fc775276",
+     "seconds": 3
+    },
+    {
+     "name": "dynaword_plwiki_talk",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/plwiki_talk/plwiki_talk.parquet"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "docs": 3451,
+     "bytes": 25047631,
+     "sha256": "5267ce864924584d1e78c3fcdf3f0017450f1232e1be8bca46c1bcbec01ed503",
+     "seconds": 5
+    },
+    {
+     "name": "dynaword_plwiki_user_talk",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/plwiki_user_talk/plwiki_user_talk.parquet"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "docs": 1282,
+     "bytes": 15025366,
+     "sha256": "c0aea54c455a30859a93be7d0450bcf8c39245ed56a026fcf9228bd902368970",
+     "seconds": 8
+    },
+    {
+     "name": "dynaword_nkjp1m",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/nkjp1m/nkjp1m.parquet"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 18381,
+     "bytes": 7285899,
+     "sha256": "6cf6fd6906d3517f19f6f9f7c8551c100708b657721abf538461861c12f15e64",
+     "seconds": 2
+    },
+    {
+     "name": "dynaword_wikibooks",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/wikibooks/wikibooks.parquet"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "docs": 5980,
+     "bytes": 20004892,
+     "sha256": "e252c8b40d00bf09fb0ee3a74e66d91e0818bab98d5c91d318ff2e9e7d5f629d",
+     "seconds": 3
+    },
+    {
+     "name": "dynaword_wikinews",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/wikinews/wikinews.parquet"
+     ],
+     "licence": "CC-BY-2.5",
+     "docs": 12962,
+     "bytes": 15000711,
+     "sha256": "01b2b6ea264395b06499e870cd6fffe101bd5d5a2faae2ff64e393d3d84bb287",
+     "seconds": 2
+    },
+    {
+     "name": "dynaword_wikivoyage",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/wikivoyage/wikivoyage.parquet"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "docs": 5567,
+     "bytes": 12101665,
+     "sha256": "20c017b30b83ed21ba903efa57694795bb0eedb82ca8960aa98141823bafb644",
+     "seconds": 2
+    },
+    {
+     "name": "dynaword_global_voices",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/global_voices/global_voices.parquet"
+     ],
+     "licence": "CC-BY-3.0",
+     "docs": 1526,
+     "bytes": 8001267,
+     "sha256": "5fe92a8c42143b0db033fb3b1ebc9610184eb55b6ce1a3db63e7cf65c560d4ae",
+     "seconds": 2
+    },
+    {
+     "name": "dynaword_wiktionary_examples",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/wiktionary_examples/wiktionary_examples.parquet"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "docs": 1818,
+     "bytes": 573504,
+     "sha256": "8541e7ab5e0c171a94b369f6128e9be428b3794490378713e8dbb029b8d6cd67",
+     "seconds": 2
+    },
+    {
+     "name": "dynaword_govpl",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/govpl/govpl.parquet"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "docs": 8919,
+     "bytes": 25000295,
+     "sha256": "f95f5e41d32c5f9bd4cb5c17664a2b5a27e7d3a7406542dcab2d72dc0c44c588",
+     "seconds": 6
+    },
+    {
+     "name": "dynaword_sejm_api",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/sejm_api/sejm_api.parquet"
+     ],
+     "licence": "public domain",
+     "docs": 9272,
+     "bytes": 20000918,
+     "sha256": "e0dc87d6d7703fdfa64dc68b4366da89c771434a6a266a6aeb559d997584d5f9",
+     "seconds": 4
+    },
+    {
+     "name": "dynaword_sejm_committee_transcripts",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/sejm_committee_transcripts/sejm_committee_transcripts.parquet"
+     ],
+     "licence": "public domain",
+     "docs": 37970,
+     "bytes": 20000355,
+     "sha256": "af781a5b04be76b5c545fea94a29e89151c43237dd00e41ebcbe8f98ca836d95",
+     "seconds": 9
+    },
+    {
+     "name": "dynaword_eurlex",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/eurlex/eurlex.parquet"
+     ],
+     "licence": "EU reuse policy",
+     "docs": 853,
+     "bytes": 20361316,
+     "sha256": "8273498ca5431ff13f267ed1529846a16df74242e6c3da9326b16e4c889443d8",
+     "seconds": 16
+    },
+    {
+     "name": "dynaword_parliamentary",
+     "domain": "pl",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/parliamentary/parliamentary.parquet"
+     ],
+     "licence": "public domain",
+     "docs": 409,
+     "bytes": 15023858,
+     "sha256": "69c24ceb2ff67d92eabc1e9d3ca225bdc47c1f07616bd0497375dda939a24135",
+     "seconds": 7
+    }
+   ]
+  },
+  "en": {
+   "domain": "en",
+   "sources": [
+    "fineweb_edu_010_00000",
+    "fineweb_edu_011_00000",
+    "wikipedia_en_nostub"
+   ],
+   "raw_bytes": 560014526,
+   "bytes": 543550017,
+   "docs": 116942,
+   "sha256": "05abd6d8111746e7459b7c2d5c7fc53a5e0869f9c03a4c134fd1048bb3b8d6b7",
+   "removed": {
+    "p99_truncated": 325,
+    "cjk_dropped": 330,
+    "fuzzy_dup_docs": 124,
+    "exact_dup_docs": 36,
+    "repeated_skel_lines": 39668
+   },
+   "top_repeated_skeletons": [
+    [
+     "external links",
+     14035
+    ],
+    [
+     "further reading",
+     1228
+    ],
+    [
+     "|align=center|0",
+     632
+    ],
+    [
+     "official website",
+     529
+    ],
+    [
+     "educational institutions established in 0",
+     353
+    ],
+    [
+     "year of birth missing (living people)",
+     320
+    ],
+    [
+     "critical reception",
+     291
+    ],
+    [
+     "professional career",
+     290
+    ],
+    [
+     "early life and education",
+     283
+    ],
+    [
+     "notable alumni",
+     278
+    ],
+    [
+     "0s english-language films",
+     251
+    ],
+    [
+     "notable people",
+     235
+    ],
+    [
+     "[-0.0, 0.0],",
+     215
+    ],
+    [
+     "0 video games",
+     208
+    ],
+    [
+     "college career",
+     198
+    ]
+   ],
+   "scan": {
+    "dropped_docs": 304,
+    "kept_docs": 116942,
+    "kept_bytes": 543550017,
+    "sha256": "05abd6d8111746e7459b7c2d5c7fc53a5e0869f9c03a4c134fd1048bb3b8d6b7"
+   },
+   "source_details": [
+    {
+     "name": "fineweb_edu_010_00000",
+     "domain": "en",
+     "repo": "HuggingFaceFW/fineweb-edu",
+     "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+     "files": [
+      "sample/100BT/010_00000.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 48633,
+     "bytes": 230004913,
+     "sha256": "23e8d9faf41694a1160adb889af1d1599affb8b465f0f8b81e3b039c5edbfe33",
+     "seconds": 17
+    },
+    {
+     "name": "fineweb_edu_011_00000",
+     "domain": "en",
+     "repo": "HuggingFaceFW/fineweb-edu",
+     "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+     "files": [
+      "sample/100BT/011_00000.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 47121,
+     "bytes": 220002652,
+     "sha256": "0d9e3d88b3ae8e8cf35609595857463de883687cf02de16b27c5749148146e63",
+     "seconds": 16
+    },
+    {
+     "name": "wikipedia_en_nostub",
+     "domain": "en",
+     "repo": "wikimedia/wikipedia",
+     "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+     "files": [
+      "20231101.en/train-00000-of-00041.parquet",
+      "20231101.en/train-00020-of-00041.parquet"
+     ],
+     "licence": "CC-BY-SA-3.0",
+     "docs": 21982,
+     "bytes": 110006961,
+     "sha256": "c76b7cdc444f7289a3122b013733a219fa43e7f225d9e2c406f87a3b7746b2f9",
+     "seconds": 6,
+     "stubs_dropped": 5604
+    }
+   ]
+  },
+  "code": {
+   "domain": "code",
+   "sources": [
+    "github_code_clean_0",
+    "github_code_clean_1",
+    "github_code_clean_2",
+    "github_code_clean_3",
+    "stack_smol_xl_rust",
+    "stack_smol_xl_typescript",
+    "stack_smol_xl_go",
+    "stack_smol_xl_sql",
+    "stack_smol_xl_shell",
+    "stack_smol_xl_kotlin",
+    "stack_smol_xl_dart",
+    "stack_smol_xl_dockerfile",
+    "stack_smol_xl_makefile",
+    "stack_smol_xl_protocol-buffer",
+    "stack_smol_xl_r",
+    "stack_yaml_k8s",
+    "commitpackft_json_files"
+   ],
+   "raw_bytes": 793302165,
+   "bytes": 718517946,
+   "docs": 200212,
+   "sha256": "d5027ad8a61747aa1064b2190ba68745c44b70412bcec705c9bcc59abb5415c4",
+   "removed": {
+    "too_short": 6552,
+    "fuzzy_dup_docs": 17365,
+    "p99_truncated": 1338,
+    "cjk_dropped": 11,
+    "exact_dup_docs": 690,
+    "repeated_skel_lines": 432598,
+    "emptied_docs": 210
+   },
+   "top_repeated_skeletons": [
+    [
+     "",
+     17189
+    ],
+    [
+     "using system.collections.generic;",
+     3158
+    ],
+    [
+     "--------------------------------------------------------",
+     3148
+    ],
+    [
+     "apiversion: rbac.authorization.k0s.io/v0",
+     2284
+    ],
+    [
+     "0, 0, 0, 0,",
+     2017
+    ],
+    [
+     "if __name__ == '__main__':",
+     1962
+    ],
+    [
+     "0, 0, 0, 0, 0, 0, 0, 0,",
+     1948
+    ],
+    [
+     "http://www.apache.org/licenses/license-0.0",
+     1757
+    ],
+    [
+     "fixture.detectchanges();",
+     1686
+    ],
+    [
+     "unless required by applicable law or agreed to in writing, software",
+     1590
+    ],
+    [
+     "-----------------------------------------------------------------------------",
+     1566
+    ],
+    [
+     "imagepullpolicy: ifnotpresent",
+     1563
+    ],
+    [
+     "use of this source code is governed by a bsd-style license that can be",
+     1500
+    ],
+    [
+     "found in the license file.",
+     1499
+    ],
+    [
+     "see the license for the specific language governing permissions and",
+     1409
+    ]
+   ],
+   "scan": {
+    "dropped_docs": 390,
+    "kept_docs": 200212,
+    "kept_bytes": 718517946,
+    "sha256": "d5027ad8a61747aa1064b2190ba68745c44b70412bcec705c9bcc59abb5415c4"
+   },
+   "source_details": [
+    {
+     "name": "github_code_clean_0",
+     "domain": "code",
+     "repo": "codeparrot/github-code-clean",
+     "revision": "c48d40f9e70f0196f8236901ee35807f7d6c44c0",
+     "files": [
+      "data/train-00000-of-00880.parquet",
+      "data/train-00292-of-00880.parquet",
+      "data/train-00584-of-00880.parquet",
+      "data/train-00876-of-00880.parquet"
+     ],
+     "licence": "permissive",
+     "docs": 34689,
+     "bytes": 152007682,
+     "sha256": "c238c8d3349d7ac52e44b7a35e16595b6183dc2b26565cca4505c425da133d50",
+     "seconds": 88,
+     "code_filtered": 4584
+    },
+    {
+     "name": "github_code_clean_1",
+     "domain": "code",
+     "repo": "codeparrot/github-code-clean",
+     "revision": "c48d40f9e70f0196f8236901ee35807f7d6c44c0",
+     "files": [
+      "data/train-00073-of-00880.parquet",
+      "data/train-00365-of-00880.parquet",
+      "data/train-00657-of-00880.parquet"
+     ],
+     "licence": "permissive",
+     "docs": 32651,
+     "bytes": 149949682,
+     "sha256": "c19c997a02fb6e954c96c5687b93425ac29f24089fed1db50d613c8813a16ce1",
+     "seconds": 90,
+     "code_filtered": 4313
+    },
+    {
+     "name": "github_code_clean_2",
+     "domain": "code",
+     "repo": "codeparrot/github-code-clean",
+     "revision": "c48d40f9e70f0196f8236901ee35807f7d6c44c0",
+     "files": [
+      "data/train-00146-of-00880.parquet",
+      "data/train-00438-of-00880.parquet",
+      "data/train-00730-of-00880.parquet"
+     ],
+     "licence": "permissive",
+     "docs": 33391,
+     "bytes": 149823387,
+     "sha256": "c650e7791f4774abd16efa228ff39d03d11699ebabef33f2ece0139988d5306c",
+     "seconds": 92,
+     "code_filtered": 4238
+    },
+    {
+     "name": "github_code_clean_3",
+     "domain": "code",
+     "repo": "codeparrot/github-code-clean",
+     "revision": "c48d40f9e70f0196f8236901ee35807f7d6c44c0",
+     "files": [
+      "data/train-00219-of-00880.parquet",
+      "data/train-00511-of-00880.parquet",
+      "data/train-00803-of-00880.parquet"
+     ],
+     "licence": "permissive",
+     "docs": 33468,
+     "bytes": 149971876,
+     "sha256": "d411aa82dbad83b915ca3d37c88eef2d055e776e7573270590319808eb55f972",
+     "seconds": 96,
+     "code_filtered": 4356
+    },
+    {
+     "name": "stack_smol_xl_rust",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/rust/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 3086,
+     "bytes": 24022694,
+     "sha256": "825af0b6a4e63938ff5e455be8174962b0ba8e2785adea21b7f20a6a59406afc",
+     "seconds": 27
+    },
+    {
+     "name": "stack_smol_xl_typescript",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/typescript/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 7998,
+     "bytes": 28001615,
+     "sha256": "eeb51b3c0fff696026dee71524f64562cb2dc57e633cb5662249458aa46d205b",
+     "seconds": 39
+    },
+    {
+     "name": "stack_smol_xl_go",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/go/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 3665,
+     "bytes": 22001066,
+     "sha256": "041e73abdf0b7e229907a99c516ff360e4f9fc46faa181de2fd2c709275863ca",
+     "seconds": 20
+    },
+    {
+     "name": "stack_smol_xl_sql",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/sql/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 3840,
+     "bytes": 16000359,
+     "sha256": "c8efe7771c17246111dcdd242181a26cf1b8345db993f2cbdeca01f3dd17d892",
+     "seconds": 27
+    },
+    {
+     "name": "stack_smol_xl_shell",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/shell/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 5345,
+     "bytes": 12002293,
+     "sha256": "b51f89041612abc998cbcd8e2bf2a8f4f6fead2b738f730be51691c38243a474",
+     "seconds": 10
+    },
+    {
+     "name": "stack_smol_xl_kotlin",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/kotlin/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 3722,
+     "bytes": 10001426,
+     "sha256": "6a43196070ecb86c374916678263ccab4d8719f2ce1a442087ec6e7f3e352a0b",
+     "seconds": 6
+    },
+    {
+     "name": "stack_smol_xl_dart",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/dart/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 1216,
+     "bytes": 6000862,
+     "sha256": "18b6dd2c12f1b2afbdbf8e955507e7d2e7b5906f98f198553f59dae85f1a4cd8",
+     "seconds": 4
+    },
+    {
+     "name": "stack_smol_xl_dockerfile",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/dockerfile/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 3281,
+     "bytes": 4002258,
+     "sha256": "1b61605823cb68ae7eb12751be94d991bae7865afcb50fa08828a8b95f8ac63c",
+     "seconds": 7
+    },
+    {
+     "name": "stack_smol_xl_makefile",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/makefile/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 1376,
+     "bytes": 4000403,
+     "sha256": "ee7d98492dcf4c84fd81596edd4e802b90459f2d2b432778eb4958d6f432000a",
+     "seconds": 4
+    },
+    {
+     "name": "stack_smol_xl_protocol-buffer",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/protocol-buffer/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 871,
+     "bytes": 4011937,
+     "sha256": "7494b143aa4a1244ce8db2b375a6ea716f8fcba28dad15e7912f1b4ef21269e7",
+     "seconds": 4
+    },
+    {
+     "name": "stack_smol_xl_r",
+     "domain": "code",
+     "repo": "bigcode/the-stack-smol-xl",
+     "revision": "e782ebf35c",
+     "files": [
+      "data/r/data.json"
+     ],
+     "licence": "permissive",
+     "docs": 1059,
+     "bytes": 5000623,
+     "sha256": "6c6a392b36d15806e00e40964f698b48af5be5682f8988fd3f38eb347effd854",
+     "seconds": 3
+    },
+    {
+     "name": "stack_yaml_k8s",
+     "domain": "code",
+     "repo": "substratusai/the-stack-yaml-k8s",
+     "revision": "0ff728d19f",
+     "files": [
+      "data/train-00000-of-00005",
+      "data/train-00001-of-00005",
+      "data/train-00002-of-00005",
+      "data/train-00003-of-00005",
+      "data/train-00004-of-00005"
+     ],
+     "licence": "permissive",
+     "docs": 26119,
+     "bytes": 35001362,
+     "sha256": "4cb5435646ee2200fe436ec9c39055e35bdf051e1bbf69a2b9fbb966209086f9",
+     "seconds": 11
+    },
+    {
+     "name": "commitpackft_json_files",
+     "domain": "code",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/json/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 29653,
+     "bytes": 21502640,
+     "sha256": "4fbbf77e7bcacd8fe5ad10578dbb50f9eccd163f915195c2cdde105852d1f523",
+     "seconds": 35
+    }
+   ]
+  },
+  "math": {
+   "domain": "math",
+   "sources": [
+    "finemath4plus_00020",
+    "finemath4plus_00021",
+    "finemath4plus_00022",
+    "openwebmath_0",
+    "pl_stem_open_agh_chemistry_pl",
+    "pl_stem_open_icm_pl",
+    "pl_stem_studia_bas",
+    "pl_stem_wiadomosci_statystyczne_pl"
+   ],
+   "raw_bytes": 198460083,
+   "bytes": 160999296,
+   "docs": 30066,
+   "sha256": "f696236a9d5c6dd16f2bea30f87bfe4124fd140fc84af3a6c92e99d40f9e398a",
+   "removed": {
+    "cjk_dropped": 221,
+    "p99_truncated": 414,
+    "too_short": 112,
+    "fuzzy_dup_docs": 99,
+    "exact_dup_docs": 3,
+    "repeated_skel_lines": 41690
+   },
+   "top_repeated_skeletons": [
+    [
+     "stage: 0 challenge level:",
+     6763
+    ],
+    [
+     "age 0 to 0 challenge level:",
+     3387
+    ],
+    [
+     "kudos [?]: 0 [0], given: 0",
+     2769
+    ],
+    [
+     "stage: 0 and 0 challenge level:",
+     1107
+    ],
+    [
+     "0",
+     780
+    ],
+    [
+     "share on other sites",
+     626
+    ],
+    [
+     "",
+     473
+    ],
+    [
+     "gmat club daily prep",
+     431
+    ],
+    [
+     "• introductory physics homework help",
+     380
+    ],
+    [
+     "0. the attempt at a solution",
+     367
+    ],
+    [
+     "0. the problem statement, all variables and given/known data",
+     366
+    ],
+    [
+     "0% (0:0) correct 0% (0:0) wrong based on 0 sessions",
+     348
+    ],
+    [
+     "events & promotions in june",
+     328
+    ],
+    [
+     "hideshow timer statistics",
+     318
+    ],
+    [
+     "this preview shows pages 0–0. sign up to view the full content.",
+     301
+    ]
+   ],
+   "scan": {
+    "dropped_docs": 2464,
+    "kept_docs": 30066,
+    "kept_bytes": 160999296,
+    "sha256": "f696236a9d5c6dd16f2bea30f87bfe4124fd140fc84af3a6c92e99d40f9e398a"
+   },
+   "source_details": [
+    {
+     "name": "finemath4plus_00020",
+     "domain": "math",
+     "repo": "HuggingFaceTB/finemath",
+     "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+     "files": [
+      "finemath-4plus/train-00020-of-00064.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 8939,
+     "bytes": 45000017,
+     "sha256": "a9758f8c1a208abdc6e975fb0fb1ab9dd8d7b533467d9ebccfd451b44ef9247b",
+     "seconds": 7
+    },
+    {
+     "name": "finemath4plus_00021",
+     "domain": "math",
+     "repo": "HuggingFaceTB/finemath",
+     "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+     "files": [
+      "finemath-4plus/train-00021-of-00064.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 8937,
+     "bytes": 45001514,
+     "sha256": "2f41db1c3eef52345ecae10cabb061b9a255323b1b8efa3bf9abfb987204c7b4",
+     "seconds": 10
+    },
+    {
+     "name": "finemath4plus_00022",
+     "domain": "math",
+     "repo": "HuggingFaceTB/finemath",
+     "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+     "files": [
+      "finemath-4plus/train-00022-of-00064.parquet"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 5770,
+     "bytes": 30000176,
+     "sha256": "532894643e13cd68c09f05cccfffc6b10654abe46ee422ea5062f99b40309288",
+     "seconds": 4
+    },
+    {
+     "name": "openwebmath_0",
+     "domain": "math",
+     "repo": "open-web-math/open-web-math",
+     "revision": "fde8ef8de230",
+     "files": [
+      "00000",
+      "00015",
+      "00030"
+     ],
+     "licence": "ODC-BY-1.0",
+     "docs": 8657,
+     "bytes": 65007156,
+     "sha256": "48be7ba4c6cb1ec73a1b3a8958e50b7c21e94d19ccc7c4f3d1122d87fd400473",
+     "seconds": 3
+    },
+    {
+     "name": "pl_stem_open_agh_chemistry_pl",
+     "domain": "math",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/open_agh_chemistry_pl/open_agh_chemistry_pl.parquet"
+     ],
+     "licence": "open/CC-BY",
+     "docs": 370,
+     "bytes": 1508501,
+     "sha256": "1dfcfa29c63b97a4571b5e7281b5a4251a528b4a9ddbbf049eb3368895e903d5",
+     "seconds": 1
+    },
+    {
+     "name": "pl_stem_open_icm_pl",
+     "domain": "math",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/open_icm_pl/open_icm_pl.parquet"
+     ],
+     "licence": "open/CC-BY",
+     "docs": 11,
+     "bytes": 1266025,
+     "sha256": "b1673661d401d44539f48946c7293f700d612fe37a8694e401170f3fdef535c7",
+     "seconds": 2
+    },
+    {
+     "name": "pl_stem_studia_bas",
+     "domain": "math",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/studia_bas/studia_bas.parquet"
+     ],
+     "licence": "open/CC-BY",
+     "docs": 112,
+     "bytes": 6349464,
+     "sha256": "14ee7b9e8016ed1108260abb6aedc5cd323ccd64ed65387bdc809d06ac7436aa",
+     "seconds": 2
+    },
+    {
+     "name": "pl_stem_wiadomosci_statystyczne_pl",
+     "domain": "math",
+     "repo": "SlayerLab/polish-dynaword",
+     "revision": "cc80dd9ae30203a54cf669f402f25754d964cf3c",
+     "files": [
+      "data/wiadomosci_statystyczne_pl/wiadomosci_statystyczne_pl.parquet"
+     ],
+     "licence": "open/CC-BY",
+     "docs": 169,
+     "bytes": 4327230,
+     "sha256": "0c046b2f61323c667cbbe292c044244bc8516b8a0c5bbb52d5b780e90caf4b5e",
+     "seconds": 1
+    }
+   ]
+  },
+  "agent": {
+   "domain": "agent",
+   "sources": [
+    "glaive_v2_clean",
+    "glaive_v2_pl_clean",
+    "xlam_60k_clean",
+    "apigen_distilabel_clean",
+    "nemotron_tc_clean",
+    "nemotron_ia_clean",
+    "toucan_mcp_clean",
+    "swegym_issue_patch",
+    "swegym_openhands",
+    "cpft_diff_c",
+    "cpft_diff_c#",
+    "cpft_diff_php",
+    "cpft_diff_ruby",
+    "cpft_diff_kotlin",
+    "cpft_diff_swift",
+    "cpft_diff_markdown",
+    "cpft_diff_html",
+    "cpft_diff_css",
+    "cpft_diff_json",
+    "cpft_diff_makefile",
+    "cpft_diff_dockerfile",
+    "cpft_diff_lua",
+    "cpft_diff_scala",
+    "cpft_diff_perl",
+    "cpft_diff_powershell",
+    "cpft_diff_xml",
+    "cpft_diff_toml",
+    "cpft_diff_haskell",
+    "cpft_diff_dart",
+    "openthoughts_114k",
+    "pl_medical_cot",
+    "pl_thinking_r1"
+   ],
+   "raw_bytes": 429969685,
+   "bytes": 290550744,
+   "docs": 111704,
+   "sha256": "ac1bb0c3ee613adc81b08524faf46f1b22dd582b0e21ddfe6eb2db71992345c3",
+   "removed": {
+    "fuzzy_dup_docs": 33585,
+    "exact_dup_docs": 2101,
+    "cjk_dropped": 122,
+    "p99_truncated": 807,
+    "repeated_skel_lines": 147465,
+    "emptied_docs": 76
+   },
+   "top_repeated_skeletons": [
+    [
+     "you are a helpful assistant, with no access to external functions.",
+     10460
+    ],
+    [
+     "index 0..0 0",
+     3430
+    ],
+    [
+     "- na końcu napisz dokładnie: 'prawidłowa odpowiedź to: x'",
+     2604
+    ],
+    [
+     "- odpowiadaj wyłącznie po polsku.",
+     2604
+    ],
+    [
+     "- omów każdą opcję (a, b, c, d, e) – dlaczego jest prawidłowa lub nieprawidłowa.",
+     2603
+    ],
+    [
+     "jesteś ekspertem medycznym. analizujesz pytania z polskich egzaminów lekarskich.",
+     2601
+    ],
+    [
+     "- przywołuj konkretny mechanizm medyczny, farmakologię lub patofizjologię.",
+     2601
+    ],
+    [
+     "\"additionalproperties\": {",
+     2069
+    ],
+    [
+     "de: 0/0/0, 0:0:0",
+     1990
+    ],
+    [
+     "até: 0/0/0, 0:0:0",
+     1990
+    ],
+    [
+     "url: https://www.semanticscholar.org/paper/0",
+     1900
+    ],
+    [
+     "diff --git a/cargo.toml b/cargo.toml",
+     1890
+    ],
+    [
+     "diff --git a/readme.md b/readme.md",
+     1635
+    ],
+    [
+     "diff --git a/package.json b/package.json",
+     1623
+    ],
+    [
+     "you're welcome! if you have any other questions, feel free to ask.",
+     990
+    ]
+   ],
+   "scan": {
+    "dropped_docs": 704,
+    "kept_docs": 111704,
+    "kept_bytes": 290550744,
+    "sha256": "ac1bb0c3ee613adc81b08524faf46f1b22dd582b0e21ddfe6eb2db71992345c3"
+   },
+   "source_details": [
+    {
+     "name": "glaive_v2_clean",
+     "domain": "agent",
+     "repo": "glaiveai/glaive-function-calling-v2",
+     "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+     "files": [
+      "glaive-function-calling-v2.json"
+     ],
+     "licence": "Apache-2.0",
+     "docs": 34363,
+     "bytes": 70000804,
+     "sha256": "75f8d635dca32f2bd4c512dc00dc17d0bd083bb36237f7cde88948dd1d99d3d0",
+     "seconds": 16
+    },
+    {
+     "name": "glaive_v2_pl_clean",
+     "domain": "agent",
+     "repo": "mpieck/glaive-function-calling-v2-pl",
+     "revision": "2bccc9aed9",
+     "files": [
+      "data/train-00000-of-00001.parquet"
+     ],
+     "licence": "Apache-2.0",
+     "docs": 4993,
+     "bytes": 6158269,
+     "sha256": "39edb0a4ad6cc881cc3ff8e691aa07194e4e3bbb4b0bf410f59609f572b06425",
+     "seconds": 2
+    },
+    {
+     "name": "xlam_60k_clean",
+     "domain": "agent",
+     "repo": "lockon/xlam-function-calling-60k",
+     "revision": "26d14ebfe1",
+     "files": [
+      "xlam_function_calling_60k.json"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 30526,
+     "bytes": 55002682,
+     "sha256": "1aef2d3eebe7ababd5ab9fcd48af4f91f5bd4d2de148581ab47182c7d6b1d088",
+     "seconds": 8
+    },
+    {
+     "name": "apigen_distilabel_clean",
+     "domain": "agent",
+     "repo": "argilla/apigen-function-calling",
+     "revision": "170a8a7e08",
+     "files": [
+      "data/train-00000-of-00001.parquet"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 24155,
+     "bytes": 40000013,
+     "sha256": "4660ddf8be13665a542ff6754379eb77628c078f9761d12dc9457d90d7ca15f4",
+     "seconds": 9
+    },
+    {
+     "name": "nemotron_tc_clean",
+     "domain": "agent",
+     "repo": "nvidia/Nemotron-Agentic-v1",
+     "revision": "650d590978ca35c8f1ecea2faf136e5fac421b62",
+     "files": [
+      "data/tool_calling.jsonl"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 3754,
+     "bytes": 45021544,
+     "sha256": "1c5e109ba9476593509cad6d8d5bf8838b62e44a11ed61a3b170ec6e11942334",
+     "seconds": 23
+    },
+    {
+     "name": "nemotron_ia_clean",
+     "domain": "agent",
+     "repo": "nvidia/Nemotron-Agentic-v1",
+     "revision": "650d590978ca35c8f1ecea2faf136e5fac421b62",
+     "files": [
+      "data/interactive_agent.jsonl"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 2105,
+     "bytes": 30002216,
+     "sha256": "be2053a69181bbbaaea3358772df8b9ce706fd9919e49c859a2e29642c3b592a",
+     "seconds": 16
+    },
+    {
+     "name": "toucan_mcp_clean",
+     "domain": "agent",
+     "repo": "Agent-Ark/Toucan-1.5M",
+     "revision": "0df3cf37f2",
+     "files": [
+      "Kimi-K2/train-00000-of-00040.parquet",
+      "Kimi-K2/train-00001-of-00040.parquet",
+      "Kimi-K2/train-00002-of-00040.parquet",
+      "Kimi-K2/train-00004-of-00040.parquet"
+     ],
+     "licence": "Apache-2.0",
+     "docs": 3039,
+     "bytes": 55002361,
+     "sha256": "ecae14fbd8c2ca0fffae3e14e586f1d929525a65a428675c4247403a470144cf",
+     "seconds": 9
+    },
+    {
+     "name": "swegym_issue_patch",
+     "domain": "agent",
+     "repo": "SWE-Gym/SWE-Gym",
+     "revision": "bb94ed9e39",
+     "files": [
+      "data/train-00000-of-00001.parquet"
+     ],
+     "licence": "MIT",
+     "docs": 2263,
+     "bytes": 25010656,
+     "sha256": "e3322392af8a1c73120e5caed858c41ceedd7639df14280540c63ab949c770f1",
+     "seconds": 4
+    },
+    {
+     "name": "swegym_openhands",
+     "domain": "agent",
+     "repo": "SWE-Gym/OpenHands-SFT-Trajectories",
+     "revision": "4aaa5a4a4b",
+     "files": [
+      "data/train.success.oss-00000-of-00001.parquet"
+     ],
+     "licence": "MIT",
+     "docs": 303,
+     "bytes": 20131033,
+     "sha256": "626126a5293915f715fb7124a063cae8006a1803d1a76c9352d6a057cab4c207",
+     "seconds": 3
+    },
+    {
+     "name": "cpft_diff_c",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/c/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2086,
+     "bytes": 1750326,
+     "sha256": "1092365abba33b81238888b18337458073acec67be73469f83d5cfa3e3d920be",
+     "seconds": 4
+    },
+    {
+     "name": "cpft_diff_c#",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/c#/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 1734,
+     "bytes": 1750132,
+     "sha256": "437f12bad063a58811791f3e044e9cfaed114ea6618facbb3eb2a96d124dbcc8",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_php",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/php/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2124,
+     "bytes": 1750307,
+     "sha256": "cd7751c31ee092d6ae6f4c1fc358aa12f2e2a6a8301351db6d8b5b6e09610067",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_ruby",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/ruby/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2245,
+     "bytes": 1751145,
+     "sha256": "6a1cad11a607751a494d06447ec393afed72f079cb672d81876cfd5a634b6288",
+     "seconds": 3
+    },
+    {
+     "name": "cpft_diff_kotlin",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/kotlin/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 1591,
+     "bytes": 1750388,
+     "sha256": "7414dc0adf26bf100a2820911e61b4b8a21686d4d7dc2da9a2a5993d0f65a0e0",
+     "seconds": 1
+    },
+    {
+     "name": "cpft_diff_swift",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/swift/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2025,
+     "bytes": 1751928,
+     "sha256": "1737b7b43ca3bf8c1d91562560f06bf1a44ea792b8acc815723d54a249918204",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_markdown",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/markdown/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2310,
+     "bytes": 1750508,
+     "sha256": "c23a6adf806f3905178f496f2189b58b879f0255b9c1bd61bf5f7202c9afb8c0",
+     "seconds": 3
+    },
+    {
+     "name": "cpft_diff_html",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/html/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2102,
+     "bytes": 1750490,
+     "sha256": "4da12fc1265215dd8ac31cd4c146901252873fc836423a18e7bbd26f616fafb3",
+     "seconds": 3
+    },
+    {
+     "name": "cpft_diff_css",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/css/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 3113,
+     "bytes": 1750888,
+     "sha256": "6a0cf5f1a05de6f39f7277b715180234c62dd57f384829d1417bb28f94a740e8",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_json",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/json/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 3272,
+     "bytes": 1750165,
+     "sha256": "18f4953b71dd5ef15aa7b3da22d22463140e281e90981ac1548b88ea1d9972fb",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_makefile",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/makefile/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 960,
+     "bytes": 729106,
+     "sha256": "94dab6f659611540e276e9ccb83b817d7c474440820a3ccdac138a630bd90b96",
+     "seconds": 1
+    },
+    {
+     "name": "cpft_diff_dockerfile",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/dockerfile/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 39,
+     "bytes": 26610,
+     "sha256": "8b19c18a3c072d6fe84e2c1904198fb39913347112519ff012e076d564938b00",
+     "seconds": 0
+    },
+    {
+     "name": "cpft_diff_lua",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/lua/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 920,
+     "bytes": 835823,
+     "sha256": "e130620b06fcd44858bf1d6b9532eb62fe00c94a90d1ba3e7c68d334399a308f",
+     "seconds": 1
+    },
+    {
+     "name": "cpft_diff_scala",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/scala/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2278,
+     "bytes": 1750011,
+     "sha256": "d2be5be87edee18adae9daddebfa7146db1d5095ee9db62eb1d57bc7e14f962d",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_perl",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/perl/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 1773,
+     "bytes": 1750580,
+     "sha256": "c6178b0046d8efbd219fcdc9af6ab6176bfb388da711cb5b0392d30bdde6889a",
+     "seconds": 1
+    },
+    {
+     "name": "cpft_diff_powershell",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/powershell/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 991,
+     "bytes": 929492,
+     "sha256": "569e5a3a3ee78098fb865871353efdab7a07ff6d601b2699226578a1c67fa856",
+     "seconds": 1
+    },
+    {
+     "name": "cpft_diff_xml",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/xml/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 2150,
+     "bytes": 1751824,
+     "sha256": "d7bb4b2ef9eedfc97019956431de273afadaca6a0284f4ad9389ab26ed94beec",
+     "seconds": 2
+    },
+    {
+     "name": "cpft_diff_toml",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/toml/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 3424,
+     "bytes": 1734110,
+     "sha256": "c772a56ae2bbb585907e0b2c7771005ba146d79c1ff196f53cc1ca73e057aa34",
+     "seconds": 1
+    },
+    {
+     "name": "cpft_diff_haskell",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/haskell/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 1389,
+     "bytes": 1193257,
+     "sha256": "1ce0b4f1b98e98863ab5a52159097dad01f2400ba66561a809b309a44f80bbc4",
+     "seconds": 0
+    },
+    {
+     "name": "cpft_diff_dart",
+     "domain": "agent",
+     "repo": "bigcode/commitpackft",
+     "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+     "files": [
+      "data/dart/data.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 765,
+     "bytes": 793748,
+     "sha256": "1b45b5ccc9d7ec777f4d62d628effa2f4ea2c38dee26be1c9854acbd23d29217",
+     "seconds": 1
+    },
+    {
+     "name": "openthoughts_114k",
+     "domain": "agent",
+     "repo": "open-thoughts/OpenThoughts-114k",
+     "revision": "bd093c3994fd54d2390985b66988ddf282a55eb6",
+     "files": [
+      "data/train-00001-of-00006.parquet",
+      "data/train-00002-of-00006.parquet"
+     ],
+     "licence": "Apache-2.0",
+     "docs": 1300,
+     "bytes": 25001811,
+     "sha256": "51bf7a55ca1f27290f19daedcdc3058c2bc9d160352860dcdd4acfa3d5a6aea0",
+     "seconds": 6
+    },
+    {
+     "name": "pl_medical_cot",
+     "domain": "agent",
+     "repo": "Gregniuki/polish-medical-cot-PES",
+     "revision": "bf5d634911",
+     "files": [
+      "QA_cleaned.jsonl"
+     ],
+     "licence": "CC-BY-4.0",
+     "docs": 3171,
+     "bytes": 25005414,
+     "sha256": "e1465c49fd5aa8cd6309de694dbb53289f3bd6f085032b63fb23bdf189368d53",
+     "seconds": 12
+    },
+    {
+     "name": "pl_thinking_r1",
+     "domain": "agent",
+     "repo": "mag-pl/pl-thinking-r1",
+     "revision": "509651828d",
+     "files": [
+      "pl-thinking-r1-answers-1.jsonl"
+     ],
+     "licence": "MIT",
+     "docs": 1029,
+     "bytes": 4632044,
+     "sha256": "0cbde2897d46f5deb6cacec0c6bf6d9bd9516e60101c28c05a4fbd1c7b81c5e1",
+     "seconds": 1
+    }
+   ]
+  }
+ }
+}
