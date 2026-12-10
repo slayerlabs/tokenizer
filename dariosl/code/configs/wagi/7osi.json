@@ -1,0 +1,156 @@
+{
+  "nazwa": "7osi",
+  "status": "wlasny zestaw do mierzenia NASZYCH wersji miedzy soba (nie do porownan z cudzymi tokenizerami)",
+  "opis": "Wynik = srednia arytmetyczna z 7 rownowaznych osi bajtow na token. Os = srednia harmoniczna B/tok domen z wagami (to samo co pooled bajty/tokeny, gdy bajty dev sa proporcjonalne do wag). Przedzialy: bootstrap po dokumentach, sparowany (te same losowania dla kazdego tokenizera).",
+  "agregacja": {
+    "os": "harmoniczna_wazona",
+    "wynik": "srednia_arytmetyczna_osi"
+  },
+  "katalogi_dev": [
+    "data/raw/test",
+    "data/raw/dev7"
+  ],
+  "osie": {
+    "PL": {
+      "pl_finepdfs_edu": 0.25,
+      "pl_fineweb2_late": 0.25,
+      "pl_wolne_lektury": 0.25,
+      "pl_dziennik_ustaw": 0.25
+    },
+    "EN": {
+      "en_fineweb_edu": 1.0
+    },
+    "CODE": {
+      "code_python": 1.0
+    },
+    "EU": {
+      "eu_deu": 0.125,
+      "eu_fra": 0.125,
+      "eu_spa": 0.125,
+      "eu_ita": 0.125,
+      "eu_ces": 0.125,
+      "eu_nld": 0.125,
+      "eu_por": 0.125,
+      "eu_slk": 0.125
+    },
+    "MATH": {
+      "math_finemath": 1.0
+    },
+    "CHAT": {
+      "chat_ultrachat": 0.6,
+      "chat_oasst2": 0.4
+    },
+    "NOTATION": {
+      "notation_latex": 0.24,
+      "notation_json": 0.17,
+      "notation_yaml": 0.11,
+      "notation_toml": 0.03,
+      "notation_xml": 0.09,
+      "notation_ini": 0.05,
+      "notation_makefile": 0.015,
+      "notation_dockerfile": 0.005,
+      "notation_csv": 0.01,
+      "notation_pgn": 0.1,
+      "notation_smiles": 0.04,
+      "notation_ipa": 0.03,
+      "notation_synth": 0.1,
+      "notation_regex": 0.01
+    }
+  },
+  "zrodla": {
+    "PL": "data/manifest.json (test: pl_*)",
+    "EN": "data/manifest.json (test: en_fineweb_edu)",
+    "CODE": "data/manifest.json (test: code_python; tylko Python)",
+    "MATH": "data/manifest.json (test: math_finemath)",
+    "EU": "data/manifest_v02.json (fineweb-2, split test)",
+    "CHAT": "data/manifest_v02.json (ultrachat test_sft, oasst2 validation)",
+    "NOTATION": "data/manifest_v02.json (komponenty notation_*)"
+  },
+  "pominiete_notacje": {
+    "gcode": "brak czystego zrodla (commitpackft g-code to 35 KB plikow Genyris)",
+    "emoji": "brak zbioru z jasna licencja i naturalnym tekstem",
+    "tex_dokumenty": "0,5 MB w commitpackft, za malo; LaTeX z NuminaMath"
+  },
+  "wagi": {
+    "pl_finepdfs_edu": 3.571429,
+    "pl_fineweb2_late": 3.571429,
+    "pl_wolne_lektury": 3.571429,
+    "pl_dziennik_ustaw": 3.571429,
+    "en_fineweb_edu": 14.285714,
+    "code_python": 14.285714,
+    "eu_deu": 1.785714,
+    "eu_fra": 1.785714,
+    "eu_spa": 1.785714,
+    "eu_ita": 1.785714,
+    "eu_ces": 1.785714,
+    "eu_nld": 1.785714,
+    "eu_por": 1.785714,
+    "eu_slk": 1.785714,
+    "math_finemath": 14.285714,
+    "chat_ultrachat": 8.571429,
+    "chat_oasst2": 5.714286,
+    "notation_latex": 3.428571,
+    "notation_json": 2.428571,
+    "notation_yaml": 1.571429,
+    "notation_toml": 0.428571,
+    "notation_xml": 1.285714,
+    "notation_ini": 0.714286,
+    "notation_makefile": 0.214286,
+    "notation_dockerfile": 0.071429,
+    "notation_csv": 0.142857,
+    "notation_pgn": 1.428571,
+    "notation_smiles": 0.571429,
+    "notation_ipa": 0.428571,
+    "notation_synth": 1.428571,
+    "notation_regex": 0.142857
+  },
+  "grupy": {
+    "pl": [
+      "pl_finepdfs_edu",
+      "pl_fineweb2_late",
+      "pl_wolne_lektury",
+      "pl_dziennik_ustaw"
+    ],
+    "en": [
+      "en_fineweb_edu"
+    ],
+    "code": [
+      "code_python"
+    ],
+    "eu": [
+      "eu_deu",
+      "eu_fra",
+      "eu_spa",
+      "eu_ita",
+      "eu_ces",
+      "eu_nld",
+      "eu_por",
+      "eu_slk"
+    ],
+    "math": [
+      "math_finemath"
+    ],
+    "chat": [
+      "chat_ultrachat",
+      "chat_oasst2"
+    ],
+    "notation": [
+      "notation_latex",
+      "notation_json",
+      "notation_yaml",
+      "notation_toml",
+      "notation_xml",
+      "notation_ini",
+      "notation_makefile",
+      "notation_dockerfile",
+      "notation_csv",
+      "notation_pgn",
+      "notation_smiles",
+      "notation_ipa",
+      "notation_synth",
+      "notation_regex"
+    ]
+  },
+  "uwaga_wagi": "Pola `wagi` i `grupy` to ten sam uklad w formacie tokenizer-weighted (wagi w % bajtow; kazda os 1/7). Wynik v0.2 liczy tokenizer-eval7 (srednia arytmetyczna osi), nie (a)/(b) z weighted.",
+  "pochodzenie": "v0.2 (2026-12-07): wytyczne zespolu, 7 rownowaznych osi; nasz zestaw, nie decyzja o cudzych tokenizerach."
+}

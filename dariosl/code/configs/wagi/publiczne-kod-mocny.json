@@ -1,0 +1,32 @@
+{
+  "nazwa": "publiczne-kod-mocny",
+  "status": "przyklad",
+  "opis": "Odpowiednik kod-mocny bez agenta: kod 40, pl 25, en 20, matematyka 5 (suma 90, normalizowane do 100; udzialy po normalizacji: kod 44,4%, pl 27,8%, en 22,2%, matematyka 5,6%). Brak grupy agent (nie mamy publicznego zestawu testowego agenta); kod to wylacznie Python, wiec grupa kod jest jednym jezykiem.",
+  "pochodzenie": "Wariant roboczy E-002 (2026-12-07) na 7 publicznych zestawach testowych; udzialy nie sa decyzja zespolu. Proporcje z configs/wagi/kod-mocny.json bez grupy agent.",
+  "wagi": {
+    "pl_finepdfs_edu": 6.25,
+    "pl_fineweb2_late": 6.25,
+    "pl_wolne_lektury": 6.25,
+    "pl_dziennik_ustaw": 6.25,
+    "en_fineweb_edu": 20.0,
+    "math_finemath": 5.0,
+    "code_python": 40.0
+  },
+  "grupy": {
+    "pl": [
+      "pl_finepdfs_edu",
+      "pl_fineweb2_late",
+      "pl_wolne_lektury",
+      "pl_dziennik_ustaw"
+    ],
+    "en": [
+      "en_fineweb_edu"
+    ],
+    "math": [
+      "math_finemath"
+    ],
+    "kod": [
+      "code_python"
+    ]
+  }
+}

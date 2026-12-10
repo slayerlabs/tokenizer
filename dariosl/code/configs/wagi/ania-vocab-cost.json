@@ -1,0 +1,32 @@
+{
+  "nazwa": "ania-vocab-cost",
+  "status": "przyklad",
+  "opis": "Mieszanka z vocab_cost.py autorki Ani (PL 35, EN 30, kod 18, agent 10, matematyka 7) bez grupy agent: nasze 7 zestawow nie ma domeny agent, wiec waga agenta (10) jest POMINIETA, a pozostale (suma 90) sa normalizowane do 100 przez tokenizer-weighted (udzialy po normalizacji: pl 38,9%, en 33,3%, kod 20,0%, matematyka 7,8%). Kod to wylacznie Python. Wewnatrz grupy pl cztery zestawy po rowno.",
+  "pochodzenie": "https://github.com/slayerlabs/tokenizer/blob/main/Ania/tok64k/code/vocab_cost.py (linia 14, slownik DOMAINS, komentarz 'weights = assumed pretraining mix'). Status: przyklad, zalozona mieszanka autorki, nie decyzja zespolu ani nasza. Wariant roboczy E-003 (2026-12-07).",
+  "wagi": {
+    "pl_finepdfs_edu": 8.75,
+    "pl_fineweb2_late": 8.75,
+    "pl_wolne_lektury": 8.75,
+    "pl_dziennik_ustaw": 8.75,
+    "en_fineweb_edu": 30.0,
+    "math_finemath": 7.0,
+    "code_python": 18.0
+  },
+  "grupy": {
+    "pl": [
+      "pl_finepdfs_edu",
+      "pl_fineweb2_late",
+      "pl_wolne_lektury",
+      "pl_dziennik_ustaw"
+    ],
+    "en": [
+      "en_fineweb_edu"
+    ],
+    "math": [
+      "math_finemath"
+    ],
+    "kod": [
+      "code_python"
+    ]
+  }
+}

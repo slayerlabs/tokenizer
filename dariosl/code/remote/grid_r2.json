@@ -1,0 +1,178 @@
+{
+  "round": "r2",
+  "opis": "Runda 2: siatka mieszanki eu{10,15,17} x chat{5,10} x notation{5,10} z limitem superwordu 8 tokenow (P8 z r1 byl bez kosztu), powtorka V1 na innej probce (prog szumu), wariant scisly (strict_ws), wiecej superwordow (ok. 3/8), mniej (1/8) i 128k zagniezdzone. Odniesienie: v0.1 i R (= V1 + limit 8). Pule: EU 8x22 MB (max ok. 17%), chat 46+69 MB (max ok. 11%), wiec E20 i C15 dalyby niedobor. R_s2: okno probki przesuniete, ale pule tylko 1,3-2x wieksze od kwot, wiec probki sie w duzej czesci pokrywaja (prog szumu zanizony).",
+  "reference": {
+    "name": "v01",
+    "tokenizer": "ref/v01/tokenizer.json",
+    "sha256_prefix": "7681a765"
+  },
+  "compare_to": [
+    "v01",
+    "R"
+  ],
+  "defaults": {
+    "mb": 1000,
+    "total_vocab": 65536,
+    "base_vocab": 49152,
+    "scope": "line",
+    "digits": "single",
+    "pretokenizer": "o200k-nl",
+    "nfd_frac": 0.2,
+    "stage2_sample_every": 1,
+    "max_token_bytes": 32,
+    "max_super_parts": 8
+  },
+  "base_mix": {
+    "eu": 10,
+    "chat": 5,
+    "notation": 10
+  },
+  "variants": [
+    {
+      "name": "R",
+      "note": "V1 + limit 8 (eu10 chat5 not10); odniesienie rundy"
+    },
+    {
+      "name": "R_s2",
+      "sample_seed": 2,
+      "note": "jak R, inna probka treningowa: prog szumu"
+    },
+    {
+      "name": "E10C5N5",
+      "mix": {
+        "eu": 10,
+        "chat": 5,
+        "notation": 5
+      }
+    },
+    {
+      "name": "E10C10N5",
+      "mix": {
+        "eu": 10,
+        "chat": 10,
+        "notation": 5
+      }
+    },
+    {
+      "name": "E10C10N10",
+      "mix": {
+        "eu": 10,
+        "chat": 10,
+        "notation": 10
+      }
+    },
+    {
+      "name": "E15C5N5",
+      "mix": {
+        "eu": 15,
+        "chat": 5,
+        "notation": 5
+      }
+    },
+    {
+      "name": "E15C5N10",
+      "mix": {
+        "eu": 15,
+        "chat": 5,
+        "notation": 10
+      }
+    },
+    {
+      "name": "E15C10N5",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 5
+      }
+    },
+    {
+      "name": "E15C10N10",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      }
+    },
+    {
+      "name": "E17C5N5",
+      "mix": {
+        "eu": 17,
+        "chat": 5,
+        "notation": 5
+      }
+    },
+    {
+      "name": "E17C5N10",
+      "mix": {
+        "eu": 17,
+        "chat": 5,
+        "notation": 10
+      }
+    },
+    {
+      "name": "E17C10N5",
+      "mix": {
+        "eu": 17,
+        "chat": 10,
+        "notation": 5
+      }
+    },
+    {
+      "name": "E17C10N10",
+      "mix": {
+        "eu": 17,
+        "chat": 10,
+        "notation": 10
+      }
+    },
+    {
+      "name": "R_strict",
+      "strict_ws": true,
+      "note": "R z filtrem litery zasady (bez nowej linii, wciecia, 2+ spacji w superwordzie)"
+    },
+    {
+      "name": "L_strict",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": true
+    },
+    {
+      "name": "L_S38",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "base_vocab": 40960,
+      "note": "superwordy ok. 3/8 slownika (kompresja)"
+    },
+    {
+      "name": "L_S12",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "base_vocab": 57344,
+      "note": "superwordy ok. 1/8 (E-005: jakosc modelu)"
+    },
+    {
+      "name": "R_128k",
+      "nest_from": "R",
+      "total_vocab": 131072
+    },
+    {
+      "name": "E15C10N10_128k",
+      "nest_from": "E15C10N10",
+      "total_vocab": 131072
+    },
+    {
+      "name": "L_strict_128k",
+      "nest_from": "L_strict",
+      "total_vocab": 131072
+    }
+  ]
+}

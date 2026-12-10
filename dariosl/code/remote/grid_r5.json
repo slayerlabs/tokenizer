@@ -1,0 +1,212 @@
+{
+  "round": "r5",
+  "opis": "Runda 5: priorytet PL. Udzial PL 35/42/50% mieszanki z rozszerzona pula PL (pl_pool ext), potem EU, NFD i notacja przy PL 42%. Kazdy rodzic 64k ma dziecko 128k.",
+  "reference": {
+    "name": "v01",
+    "tokenizer": "ref/v01/tokenizer.json",
+    "sha256_prefix": "7681a765"
+  },
+  "compare_to": [
+    "v01",
+    "L_nl"
+  ],
+  "defaults": {
+    "mb": 1000,
+    "total_vocab": 65536,
+    "base_vocab": 49152,
+    "scope": "line",
+    "digits": "single",
+    "pretokenizer": "o200k-nl",
+    "nfd_frac": 0.2,
+    "stage2_sample_every": 1,
+    "max_token_bytes": 32,
+    "max_super_parts": 8
+  },
+  "base_mix": {
+    "eu": 10,
+    "chat": 5,
+    "notation": 10
+  },
+  "variants": [
+    {
+      "name": "L_nl",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "note": "referencja r4 (domyslne pule, PL 22,75%)"
+    },
+    {
+      "name": "L_nl_128k",
+      "nest_from": "L_nl",
+      "total_vocab": 131072
+    },
+    {
+      "name": "P35",
+      "mix": {
+        "eu": 5,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 35,
+        "en": 17.2308,
+        "code": 15.3846,
+        "agent": 4.3077,
+        "math": 3.0769
+      },
+      "note": "PL 35% mieszanki, pula ext"
+    },
+    {
+      "name": "P35_128k",
+      "nest_from": "P35",
+      "total_vocab": 131072
+    },
+    {
+      "name": "P42",
+      "mix": {
+        "eu": 5,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 42,
+        "en": 14.2154,
+        "code": 12.6923,
+        "agent": 3.5538,
+        "math": 2.5385
+      },
+      "note": "PL 42%, pula ext"
+    },
+    {
+      "name": "P42_128k",
+      "nest_from": "P42",
+      "total_vocab": 131072
+    },
+    {
+      "name": "P50",
+      "mix": {
+        "eu": 5,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 50,
+        "en": 10.7692,
+        "code": 9.6154,
+        "agent": 2.6923,
+        "math": 1.9231
+      },
+      "note": "PL 50%, pula ext"
+    },
+    {
+      "name": "P50_128k",
+      "nest_from": "P50",
+      "total_vocab": 131072
+    },
+    {
+      "name": "P42_E10",
+      "mix": {
+        "eu": 10,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 42,
+        "en": 12.0615,
+        "code": 10.7692,
+        "agent": 3.0154,
+        "math": 2.1538
+      },
+      "note": "PL 42%, EU 10%"
+    },
+    {
+      "name": "P42_E10_128k",
+      "nest_from": "P42_E10",
+      "total_vocab": 131072
+    },
+    {
+      "name": "P42_nfd0",
+      "mix": {
+        "eu": 5,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 42,
+        "en": 14.2154,
+        "code": 12.6923,
+        "agent": 3.5538,
+        "math": 2.5385
+      },
+      "nfd_frac": 0.0,
+      "note": "PL 42%, bez NFD"
+    },
+    {
+      "name": "P42_nfd0_128k",
+      "nest_from": "P42_nfd0",
+      "total_vocab": 131072,
+      "nfd_frac": 0.0
+    },
+    {
+      "name": "P42_nfd10",
+      "mix": {
+        "eu": 5,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 42,
+        "en": 14.2154,
+        "code": 12.6923,
+        "agent": 3.5538,
+        "math": 2.5385
+      },
+      "nfd_frac": 0.1,
+      "note": "PL 42%, NFD 0,1"
+    },
+    {
+      "name": "P42_nfd10_128k",
+      "nest_from": "P42_nfd10",
+      "total_vocab": 131072,
+      "nfd_frac": 0.1
+    },
+    {
+      "name": "P42_N5",
+      "mix": {
+        "eu": 5,
+        "chat": 10,
+        "notation": 5
+      },
+      "strict_ws": "nlruns",
+      "pl_pool": "ext",
+      "base_ratio": {
+        "pl": 42,
+        "en": 16.3692,
+        "code": 14.6154,
+        "agent": 4.0923,
+        "math": 2.9231
+      },
+      "note": "PL 42%, notation 5%"
+    },
+    {
+      "name": "P42_N5_128k",
+      "nest_from": "P42_N5",
+      "total_vocab": 131072
+    }
+  ]
+}
