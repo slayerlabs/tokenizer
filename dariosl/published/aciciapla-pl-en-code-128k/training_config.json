@@ -1,0 +1,40 @@
+{
+ "tool": "tokenizer-train-super",
+ "arxiv_method": "https://arxiv.org/abs/2503.13423",
+ "scope": "line",
+ "digits": "single",
+ "nl_indent": false,
+ "max_token_bytes": 32,
+ "base_vocab_requested": null,
+ "total_vocab": 131072,
+ "id_space": 131072,
+ "special_block_start": 65280,
+ "special_block_size": 256,
+ "n_base_merges": 48896,
+ "n_stage2_merges_done": 65536,
+ "n_merges_total": 130560,
+ "max_super_parts": 8,
+ "strict_ws": true,
+ "strict_ws_mode": "nlruns",
+ "nfd_frac": 0.2,
+ "actual_regular_tokens": 130816,
+ "variant": "P42_128k",
+ "base_mix_shares_pct": {
+  "pl": 42.0,
+  "en": 14.215,
+  "code": 12.692,
+  "agent": 3.554,
+  "math": 2.538,
+  "eu": 5.0,
+  "chat": 10.0,
+  "notation": 10.0
+ },
+ "pl_pool": "ext",
+ "nested_from": {
+  "vocab": "64k P42 (tokenizer.json sha256 8faa6ea469aea1b43eef6a58b990baf7cb9c6b37a04782585ca18837a811a2ea)",
+  "parent_id_space": 65536
+ },
+ "pretokenizer_training": "o200k-nl",
+ "pretokenizer_shipped": "llama.cpp preset superbpe (Digits + digit-triple lookahead Split + ByteLevel); swapped after training, vocab and merges unchanged",
+ "tokenizer_json_sha256_original_prerelease": "a47c674c1fb850df5e073059f85b097f41b6ec5a8efc396520df15f08d914396"
+}

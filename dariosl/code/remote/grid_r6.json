@@ -1,0 +1,94 @@
+{
+ "round": "r6",
+ "opis": "Twiny bez superwordow na presecie seed-coder (regex 1:1 z llama.cpp, scope none, bez zmian w C++) i blizniak P42_ns na 128k. Te same mieszanka, pule i nfd 0,2 co P42_ns w r5n.",
+ "reference": {
+  "name": "v01",
+  "tokenizer": "ref/v01/tokenizer.json",
+  "sha256_prefix": "7681a765"
+ },
+ "compare_to": [
+  "v01"
+ ],
+ "defaults": {
+  "mb": 1000,
+  "total_vocab": 65536,
+  "base_vocab": 49152,
+  "scope": "line",
+  "digits": "single",
+  "pretokenizer": "o200k-nl",
+  "nfd_frac": 0.2,
+  "stage2_sample_every": 1,
+  "max_token_bytes": 32,
+  "max_super_parts": 8
+ },
+ "base_mix": {
+  "eu": 10,
+  "chat": 5,
+  "notation": 10
+ },
+ "variants": [
+  {
+   "name": "P42_sc",
+   "mix": {
+    "eu": 5,
+    "chat": 10,
+    "notation": 10
+   },
+   "pl_pool": "ext",
+   "base_ratio": {
+    "pl": 42,
+    "en": 14.2154,
+    "code": 12.6923,
+    "agent": 3.5538,
+    "math": 2.5385
+   },
+   "note": "P42 mieszanka, regex seed-coder doslownie (cyfry pojedyncze, nowa linia osobno), scope none, 64k",
+   "scope": "none",
+   "total_vocab": 65536,
+   "pretokenizer": "seed-coder",
+   "digits": "single"
+  },
+  {
+   "name": "P42_sc_128k",
+   "mix": {
+    "eu": 5,
+    "chat": 10,
+    "notation": 10
+   },
+   "pl_pool": "ext",
+   "base_ratio": {
+    "pl": 42,
+    "en": 14.2154,
+    "code": 12.6923,
+    "agent": 3.5538,
+    "math": 2.5385
+   },
+   "note": "Jak P42_sc, 128k",
+   "scope": "none",
+   "total_vocab": 131072,
+   "pretokenizer": "seed-coder",
+   "digits": "single"
+  },
+  {
+   "name": "P42_ns_128k",
+   "mix": {
+    "eu": 5,
+    "chat": 10,
+    "notation": 10
+   },
+   "pl_pool": "ext",
+   "base_ratio": {
+    "pl": 42,
+    "en": 14.2154,
+    "code": 12.6923,
+    "agent": 3.5538,
+    "math": 2.5385
+   },
+   "note": "Dokladnie P42_ns (o200k-nl, scope none), ale 128k; samodzielny blizniak",
+   "scope": "none",
+   "total_vocab": 131072,
+   "pretokenizer": "o200k-nl",
+   "digits": "single"
+  }
+ ]
+}

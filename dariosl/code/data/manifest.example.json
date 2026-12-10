@@ -1,0 +1,51 @@
+{
+  "_opis": "PRZYKLAD formatu. Wartosci sa wymyslone. Prawdziwy manifest: data/manifest.json (osobny plik, bez danych).",
+  "version": 1,
+  "sources": [
+    {
+      "name": "przyklad-pl",
+      "repo_id": "organizacja/nazwa-zbioru",
+      "revision": "0123456789abcdef0123456789abcdef01234567",
+      "language": "pl",
+      "license": "ODC-By-1.0",
+      "share_pct": 40.0,
+      "files": [
+        {
+          "path": "data/train-00000-of-00004.parquet",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "przyklad-en",
+      "repo_id": "organizacja/inny-zbior",
+      "revision": "fedcba9876543210fedcba9876543210fedcba98",
+      "language": "en",
+      "license": "ODC-By-1.0",
+      "share_pct": 40.0,
+      "files": [
+        {
+          "path": "data/train-00000-of-00010.parquet",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ]
+    },
+    {
+      "name": "przyklad-kod",
+      "repo_id": "organizacja/zbior-kodu",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "language": "code",
+      "license": "do sprawdzenia",
+      "share_pct": 20.0,
+      "files": [
+        {
+          "path": "data/python-00000.parquet",
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ]
+    }
+  ],
+  "excluded_from_training": [
+    "zestawy testowe, np. FLORES-200 (dekontaminacja)"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+ "round": "r5n128",
+ "opis": "Bliźniak P42_128k bez superwordow: P42_ns (kontrola odtworzenia, oczekiwany sha 20ca11a6) i P42_ns_128k zagniezdzony z P42_ns. Na czwartek: para 64k/128k bez superwordow.",
+ "reference": {
+  "name": "v01",
+  "tokenizer": "ref/v01/tokenizer.json",
+  "sha256_prefix": "7681a765"
+ },
+ "compare_to": [
+  "v01"
+ ],
+ "defaults": {
+  "mb": 1000,
+  "total_vocab": 65536,
+  "base_vocab": 49152,
+  "scope": "line",
+  "digits": "single",
+  "pretokenizer": "o200k-nl",
+  "nfd_frac": 0.2,
+  "stage2_sample_every": 1,
+  "max_token_bytes": 32,
+  "max_super_parts": 8
+ },
+ "base_mix": {
+  "eu": 10,
+  "chat": 5,
+  "notation": 10
+ },
+ "variants": [
+  {
+   "name": "P42_ns",
+   "mix": {
+    "eu": 5,
+    "chat": 10,
+    "notation": 10
+   },
+   "pl_pool": "ext",
+   "base_ratio": {
+    "pl": 42,
+    "en": 14.2154,
+    "code": 12.6923,
+    "agent": 3.5538,
+    "math": 2.5385
+   },
+   "note": "P42 (nfd 0,2 domyslne) bez superwordow (scope none), do E-007",
+   "scope": "none"
+  },
+  {
+   "name": "P42_ns_128k",
+   "nest_from": "P42_ns",
+   "total_vocab": 131072,
+   "scope": "none"
+  }
+ ]
+}

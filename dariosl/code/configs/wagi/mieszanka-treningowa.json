@@ -1,0 +1,57 @@
+{
+  "nazwa": "mieszanka-treningowa",
+  "status": "przyklad",
+  "TODO": "ZESPOL: wpisz prawdziwe udzialy domen w planowanych danych treningowych (udzial BAJTOW, nie dokumentow) i zmien 'status' na 'zatwierdzone'. Ponizsze wartosci to TYLKO PRZYKLAD.",
+  "opis": "Wagi = udzial domeny w planowanych danych treningowych. Wtedy wynik wazony (b) mowi wprost: ile tokenow potrzeba na bajt tej mieszanki.",
+  "pochodzenie": "PRZYKLAD (zmyslony podzial). Docelowo: plan mieszanki danych zespolu, z data i autorem decyzji.",
+  "wagi": {
+    "flores-pl": 0.02,
+    "flores-en": 0.02,
+    "pl-dziennik-ustaw": 0.02,
+    "pl-fineweb2": 0.25,
+    "pl-pdf-edu": 0.05,
+    "pl-wolne-lektury": 0.02,
+    "matematyka": 0.07,
+    "agent-json": 0.05,
+    "kod-python": 0.05,
+    "kod-javascript": 0.05,
+    "kod-typescript": 0.05,
+    "kod-java": 0.05,
+    "kod-c": 0.05,
+    "kod-cpp": 0.05,
+    "kod-go": 0.05,
+    "kod-rust": 0.05,
+    "kod-sql": 0.05,
+    "kod-shell": 0.05
+  },
+  "grupy": {
+    "pl": [
+      "flores-pl",
+      "pl-dziennik-ustaw",
+      "pl-fineweb2",
+      "pl-pdf-edu",
+      "pl-wolne-lektury"
+    ],
+    "en": [
+      "flores-en"
+    ],
+    "math": [
+      "matematyka"
+    ],
+    "agent": [
+      "agent-json"
+    ],
+    "kod": [
+      "kod-python",
+      "kod-javascript",
+      "kod-typescript",
+      "kod-java",
+      "kod-c",
+      "kod-cpp",
+      "kod-go",
+      "kod-rust",
+      "kod-sql",
+      "kod-shell"
+    ]
+  }
+}

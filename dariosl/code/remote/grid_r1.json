@@ -1,0 +1,107 @@
+{
+  "round": "r1",
+  "opis": "Runda 1 v0.2: kazdy wariant mierzony wzgledem v0.1 i wzgledem V1. Jedna zmiana na wariant wzgledem V1 (EU 10, CHAT 5, NOTATION 10, udzial superwordow ok. 1/4). 128k zagniezdzony tylko dla najlepszego 64k, w osobnej rundzie (grid_r2.json, pole nest_from).",
+  "reference": {
+    "name": "v01",
+    "tokenizer": "ref/v01/tokenizer.json",
+    "sha256_prefix": "7681a765"
+  },
+  "compare_to": [
+    "v01",
+    "V1"
+  ],
+  "defaults": {
+    "mb": 1000,
+    "total_vocab": 65536,
+    "base_vocab": 49152,
+    "scope": "line",
+    "digits": "single",
+    "pretokenizer": "o200k-nl",
+    "nfd_frac": 0.2,
+    "stage2_sample_every": 1,
+    "max_token_bytes": 32,
+    "max_super_parts": null
+  },
+  "base_mix": {
+    "eu": 10,
+    "chat": 5,
+    "notation": 10
+  },
+  "variants": [
+    {
+      "name": "V1",
+      "note": "mieszanka v0.2: EU 10, CHAT 5, NOTATION 10 (reszta w proporcjach v0.1)"
+    },
+    {
+      "name": "K0",
+      "data": "v01",
+      "expect_sha256_prefix": "7681a765",
+      "note": "kontrola platformy: przebudowa v0.1 na danych v0.1; sha ma sie zgadzac"
+    },
+    {
+      "name": "N0",
+      "mix": {
+        "notation": 0
+      },
+      "note": "bez notacji"
+    },
+    {
+      "name": "N5",
+      "mix": {
+        "notation": 5
+      }
+    },
+    {
+      "name": "N15",
+      "mix": {
+        "notation": 15
+      },
+      "note": "dawne V3"
+    },
+    {
+      "name": "N20",
+      "mix": {
+        "notation": 20
+      }
+    },
+    {
+      "name": "E5",
+      "mix": {
+        "eu": 5
+      }
+    },
+    {
+      "name": "E15",
+      "mix": {
+        "eu": 15
+      }
+    },
+    {
+      "name": "C0",
+      "mix": {
+        "chat": 0
+      }
+    },
+    {
+      "name": "C10",
+      "mix": {
+        "chat": 10
+      }
+    },
+    {
+      "name": "S12",
+      "base_vocab": 57344,
+      "note": "superwordy ok. 1/8 slownika (E-005: mniej superwordow = lepszy model)"
+    },
+    {
+      "name": "S0",
+      "scope": "none",
+      "note": "bez superwordow, zwykle BPE na mieszance V1 (E-005: nosuper64 o 4% lepszy BPB niz def64)"
+    },
+    {
+      "name": "P8",
+      "max_super_parts": 8,
+      "note": "dawne V2: superword najwyzej 8 tokenow bazy"
+    }
+  ]
+}

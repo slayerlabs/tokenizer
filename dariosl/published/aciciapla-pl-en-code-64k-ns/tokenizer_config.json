@@ -1,0 +1,7 @@
+{
+  "split_special_tokens": true,
+  "tokenizer_class": "PreTrainedTokenizerFast",
+  "bos_token": "<|bos|>",
+  "eos_token": "<|eot|>",
+  "pad_token": "<|pad|>"
+}
