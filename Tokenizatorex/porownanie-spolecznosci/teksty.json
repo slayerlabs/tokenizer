@@ -1,0 +1,175 @@
+{
+ "PL_dynaword_dziennik_ustaw": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "materiały urzędowe (karta: public-domain, official documents)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena dziennik_ustaw; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 13,
+  "bajty": 127363,
+  "sha256_korpusu": "cdc6cf84ce4d22cdcb6b29d5a08c4fff754c5cd6270609f57509f75a6dae214a"
+ },
+ "PL_dynaword_eurlex": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "LicenseRef-EU-Reuse-Policy (decyzja KE 2011/833/UE o ponownym wykorzystaniu)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena eurlex; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 31,
+  "bajty": 128581,
+  "sha256_korpusu": "a5785f1bc8159de2e63bca7b255f7d2c6859d77c28b07d3599999824aeadb4f7"
+ },
+ "PL_dynaword_global_voices": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "CC-BY-3.0",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena global_voices; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 24,
+  "bajty": 133638,
+  "sha256_korpusu": "edbdd6d5a59f547e194f713b8399a0c1535cfed3e3e05015f10993bff80ef1d3"
+ },
+ "PL_dynaword_govpl": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "CC-BY-SA-4.0",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena govpl; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 48,
+  "bajty": 128414,
+  "sha256_korpusu": "b93265dc900c624af274ea5963618296c960f5da3f00aad463a743f80952aae5"
+ },
+ "PL_dynaword_parliamentary": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "materiały urzędowe (karta: public-domain, official documents)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena parliamentary; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 7,
+  "bajty": 136685,
+  "sha256_korpusu": "d1291d23996665d9a13aee6c39a6a7d5e5fca6d2dda7ede9dd3384c5c21980db"
+ },
+ "PL_dynaword_plwiki_talk": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "CC BY-SA 3.0/4.0 (per rekord)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena plwiki_talk; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 22,
+  "bajty": 130806,
+  "sha256_korpusu": "e9fbd4ee7b5afc1229bb3bc3cb65be2793f1f916f2e3d051f8e5176cfabec480"
+ },
+ "PL_dynaword_sejm_committee_transcripts": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "materiały urzędowe (karta: public-domain, official documents)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena sejm_committee_transcripts; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 204,
+  "bajty": 128663,
+  "sha256_korpusu": "ab52ca4420abcd2bd97580bbf729200d0d02e1c642c10a5f2ffeb1d48c5eef4a"
+ },
+ "PL_dynaword_wikinews": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "CC BY 2.5/4.0 (per rekord)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena wikinews; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 87,
+  "bajty": 127843,
+  "sha256_korpusu": "8c63a9ea7c32e2fa69bae441d234ec13dbaa765d11b434a037d9679083df2aa4"
+ },
+ "PL_dynaword_wikipedia": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "CC BY-SA 3.0/4.0 (per rekord)",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena wikipedia; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 129,
+  "bajty": 128213,
+  "sha256_korpusu": "868fd287fdee4cfa9da91e7a1ffdaf5cb92d4fc7412d833e86e0326fb778c04d"
+ },
+ "PL_dynaword_biblioteka_nauki": {
+  "jezyk": "pl",
+  "zestaw": "dodatkowy",
+  "licencja": "licencja per rekord (pole license zbioru); w próbce nie zapisana - do potwierdzenia",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena biblioteka_nauki; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 6,
+  "bajty": 127386,
+  "sha256_korpusu": "f1ece1644751e4f45ee4b78192d7935cce23b2dc1c3b09bafd6c6788eabe7154"
+ },
+ "PL_dynaword_wolne_lektury": {
+  "jezyk": "pl",
+  "zestaw": "dodatkowy",
+  "licencja": "per rekord: domena publiczna / LAL 1.3 / CC BY-SA; w próbce nie zapisana - do potwierdzenia",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena wolne_lektury; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 35,
+  "bajty": 149480,
+  "sha256_korpusu": "90afcac50e61e0a73bcd9a7f3c92bbead2a5d78f84fc806b6e84fa7ad23edfea"
+ },
+ "PL_dynaword_ted_pl": {
+  "jezyk": "pl",
+  "zestaw": "dodatkowy",
+  "licencja": "ogłoszenia TED: status ogłoszenia urzędowego, karta: 'no licence granted'",
+  "zrodlo": "SlayerLab/polish-dynaword @49a1df6ead40ccad3972310be63f0eb4c37a57a3, domena ted_pl; ID dokumentów i SHA: PR #45 Tokenizatorex/probki/dynaword_probki.tsv (zgodne 1:1); z dokumentu najwyżej pierwsze 20 000 znaków",
+  "dokumenty": 38,
+  "bajty": 134703,
+  "sha256_korpusu": "2383ed619714b57d79d85c945246d06b5dd24fd3dc094991063e1afa8430b6f7"
+ },
+ "PL_sib200": {
+  "jezyk": "pl",
+  "zestaw": "glowny",
+  "licencja": "CC-BY-SA-4.0 (SIB-200 / FLORES-200)",
+  "zrodlo": "Davlan/sib200 @38977a667f6fc264d5c26ec57a01e16db040b358, pol_Latn, train+dev+test, posortowane po index_id (te same 1004 zdania po polsku i po angielsku)",
+  "dokumenty": 1004,
+  "bajty": 146914,
+  "sha256_korpusu": "ed567045903eee029d13c80dd052e11aebf722193c4b424aed9973c0068fce09"
+ },
+ "EN_sib200": {
+  "jezyk": "en",
+  "zestaw": "glowny",
+  "licencja": "CC-BY-SA-4.0 (SIB-200 / FLORES-200)",
+  "zrodlo": "Davlan/sib200 @38977a667f6fc264d5c26ec57a01e16db040b358, eng_Latn, train+dev+test, posortowane po index_id (te same 1004 zdania po polsku i po angielsku)",
+  "dokumenty": 1004,
+  "bajty": 129813,
+  "sha256_korpusu": "c9e20c52d9bba76455ed6ba82129c2ed8bdca0f8c5c0f0738e34fc12b68bf34d"
+ },
+ "KOD_python": {
+  "jezyk": "kod",
+  "zestaw": "glowny",
+  "licencja": "PSF-2.0 (Python Software Foundation License)",
+  "zrodlo": "python/cpython tag v3.12.10 (Python): Lib/json/decoder.py, Lib/json/encoder.py, Lib/heapq.py, Lib/bisect.py, Lib/textwrap.py, Lib/fnmatch.py, Lib/glob.py, Lib/shlex.py, Lib/string.py, Lib/csv.py, Lib/queue.py, Lib/statistics.py",
+  "pliki_sha256": {
+   "Lib/json/decoder.py": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+   "Lib/json/encoder.py": "52bfb1b66029cc70fa3bd7fe11df9f2e03922d413407a341b387a22c987f24f8",
+   "Lib/heapq.py": "6d43277e5c76fc0f073cd388fcff852d14d068f6bb6d4886c340f8b75a1229a9",
+   "Lib/bisect.py": "f1cf7b85fc36b5da249813fc5ab97d9464f8cc1bc817f7146206fa2713e35999",
+   "Lib/textwrap.py": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+   "Lib/fnmatch.py": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+   "Lib/glob.py": "c9e5f9ae0752660ede63328a456f58f87c29500b31f58c1b813458b00fceb6d5",
+   "Lib/shlex.py": "f927227de5ba5b1b2bdd75e3d9c8cb72b602b3bba3cc8edbf8fb554de0dc1fd7",
+   "Lib/string.py": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+   "Lib/csv.py": "46004923196e98a67f87d30da64d070027c81f144f5ac91242fbfae33507dda8",
+   "Lib/queue.py": "f6c37fc37cd7440979f7d22d40ee818fa3b714c573610c08fa52911d541193f0",
+   "Lib/statistics.py": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+  },
+  "dokumenty": 12,
+  "bajty": 192744,
+  "sha256_korpusu": "d2a20ed9db3e96ca05ab7fae5ca9ea1df9465d92abf87d14c4a87452ebabd15f"
+ },
+ "KOD_c": {
+  "jezyk": "kod",
+  "zestaw": "glowny",
+  "licencja": "PSF-2.0 (Python Software Foundation License)",
+  "zrodlo": "python/cpython tag v3.12.10 (C): Objects/tupleobject.c, Objects/boolobject.c, Modules/_bisectmodule.c, Modules/_heapqmodule.c",
+  "pliki_sha256": {
+   "Objects/tupleobject.c": "924295e1827f08034877cf0f61c475a4f9abdb8f333581726e6610366735c833",
+   "Objects/boolobject.c": "ded3b39286fe1f8cb016e039d940cdbf1d327f7ad1803cd47d5f13d50fb22393",
+   "Modules/_bisectmodule.c": "c6f61c0978530a6db49f38614738345e0f6a8991960989cc87f88e7399c6c559",
+   "Modules/_heapqmodule.c": "ba923303396232f2dc4fb111bc35fd82dcff98885046133e266c243f74cd25b3"
+  },
+  "dokumenty": 4,
+  "bajty": 79269,
+  "sha256_korpusu": "c102f8f9072f81a0c780728c5548349f3b430366a02b97f994d9d38f41cf9f99"
+ },
+ "BZP_800": {
+  "jezyk": "pl",
+  "zestaw": "dodatkowy (nasza dziedzina, treści nie publikujemy)",
+  "licencja": "ogłoszenia BZP są publiczne (e-Zamówienia); nasz plik to tekst po własnej ekstrakcji i anonimizacji - używany wyłącznie do liczenia, w tym repozytorium go nie ma",
+  "zrodlo": "800 ogłoszeń o zamówieniu BZP 2024-2025; numery i SHA: PR #45 Tokenizatorex/probki/bzp_800.tsv (zgodne 1:1)",
+  "dokumenty": 800,
+  "bajty": 17529669,
+  "sha256_korpusu": "976d588fe0bfa18e71e565a97e6c95c5f82267a2644486e51e6ef93de6d760dc"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "opis": "liczba tokenów i bajtów: wyniki.json vs PR #45 pomiar.json (te same pliki tokenizerów wg SHA-256)",
+ "zgodne": 104,
+ "wszystkie": 104,
+ "roznice": []
+}
