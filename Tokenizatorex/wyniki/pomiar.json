@@ -1,0 +1,3777 @@
+{
+  "tokenizers": {
+    "tokenizatorex-2.2-32k": {
+      "sha256": "8b5282f413e0fbef69303dddd1c9d07098da82adb100ee2d033deb34b8e7a5fa",
+      "vocab_size": 32000
+    },
+    "tokenizatorex-2.2-24k": {
+      "sha256": "2bd5df7afefdc53a8a286b4a2c05535eb35d32958368ad76d0ce3edd358ba3e4",
+      "vocab_size": 24000
+    },
+    "tokenizatorex-2.2-16k": {
+      "sha256": "0398d9917fd1eebc2c9b931d6021573178c4090f15642fec93c5b7b2c840ba05",
+      "vocab_size": 16000
+    },
+    "V0-32k": {
+      "sha256": "2660069af1c0a994f4bd91f03d7960385ab2ab0f95c381091b63fb25903ee093",
+      "vocab_size": 32063
+    },
+    "slayer-v9.1-64k": {
+      "sha256": "1088a8609d6b16e5399ab99ae79c907c8408db9958558ef7c11200c90ade224d",
+      "vocab_size": 65536
+    },
+    "slayer-v9.2-64k": {
+      "sha256": "d5dd92cf592ed26e9cc16a6a707077d010bde59e5164460c7a6adca909f7699e",
+      "vocab_size": 65536
+    },
+    "slayer-v11.1-64k-bpe": {
+      "sha256": "049e7419dc0fe659f3ec17de77cead247bbe1e13bc54387bef792b15d14d3bc8",
+      "vocab_size": 65536
+    },
+    "slayer-v10-128k-pathpiece": {
+      "sha256": "d111d5afc2ca6510da3718a81d98a83f50113a64d8fa0f0c61e6beabdfa17431",
+      "vocab_size": 131072
+    },
+    "ponczek-v4-128k": {
+      "sha256": "357d2ea394c9d94b481e610dd793fcb56a43a3aa7c786e3782a3024ed7fcd264",
+      "vocab_size": 131072
+    }
+  },
+  "corpora": {
+    "BZP": {
+      "docs": 800,
+      "bytes": 17529669,
+      "words": 2195202,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 3503083,
+        "bytes_per_token": 5.0041,
+        "tokens_per_word": 1.5958,
+        "mb_per_s": 1.465,
+        "used_tokens": 20099
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 3741590,
+        "bytes_per_token": 4.6851,
+        "tokens_per_word": 1.7044,
+        "mb_per_s": 1.514,
+        "used_tokens": 16791
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 4078282,
+        "bytes_per_token": 4.2983,
+        "tokens_per_word": 1.8578,
+        "mb_per_s": 1.467,
+        "used_tokens": 12675
+      },
+      "V0-32k": {
+        "tokens": 3277281,
+        "bytes_per_token": 5.3488,
+        "tokens_per_word": 1.4929,
+        "mb_per_s": 2.928,
+        "used_tokens": 19453
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 3498175,
+        "bytes_per_token": 5.0111,
+        "tokens_per_word": 1.5936,
+        "mb_per_s": 2.884,
+        "used_tokens": 20799
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 3451370,
+        "bytes_per_token": 5.079,
+        "tokens_per_word": 1.5722,
+        "mb_per_s": 2.325,
+        "used_tokens": 21225
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 3842327,
+        "bytes_per_token": 4.5623,
+        "tokens_per_word": 1.7503,
+        "mb_per_s": 2.46,
+        "used_tokens": 19103
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 3062762,
+        "bytes_per_token": 5.7235,
+        "tokens_per_word": 1.3952,
+        "mb_per_s": 1.225,
+        "used_tokens": 30948
+      },
+      "ponczek-v4-128k": {
+        "tokens": 3039607,
+        "bytes_per_token": 5.7671,
+        "tokens_per_word": 1.3847,
+        "mb_per_s": 2.707,
+        "used_tokens": 31749
+      }
+    },
+    "PL:biblioteka_nauki": {
+      "docs": 6,
+      "bytes": 127386,
+      "words": 17671,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 34433,
+        "bytes_per_token": 3.6995,
+        "tokens_per_word": 1.9486,
+        "mb_per_s": 1.394,
+        "used_tokens": 7542
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 35696,
+        "bytes_per_token": 3.5686,
+        "tokens_per_word": 2.02,
+        "mb_per_s": 1.425,
+        "used_tokens": 6997
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 38802,
+        "bytes_per_token": 3.283,
+        "tokens_per_word": 2.1958,
+        "mb_per_s": 1.392,
+        "used_tokens": 6099
+      },
+      "V0-32k": {
+        "tokens": 32312,
+        "bytes_per_token": 3.9424,
+        "tokens_per_word": 1.8285,
+        "mb_per_s": 2.253,
+        "used_tokens": 7537
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 29660,
+        "bytes_per_token": 4.2949,
+        "tokens_per_word": 1.6785,
+        "mb_per_s": 1.917,
+        "used_tokens": 7732
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 29369,
+        "bytes_per_token": 4.3374,
+        "tokens_per_word": 1.662,
+        "mb_per_s": 1.565,
+        "used_tokens": 7783
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 30881,
+        "bytes_per_token": 4.1251,
+        "tokens_per_word": 1.7476,
+        "mb_per_s": 1.872,
+        "used_tokens": 7480
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 26203,
+        "bytes_per_token": 4.8615,
+        "tokens_per_word": 1.4828,
+        "mb_per_s": 0.769,
+        "used_tokens": 8752
+      },
+      "ponczek-v4-128k": {
+        "tokens": 25908,
+        "bytes_per_token": 4.9169,
+        "tokens_per_word": 1.4661,
+        "mb_per_s": 1.958,
+        "used_tokens": 8836
+      }
+    },
+    "PL:dziennik_ustaw": {
+      "docs": 13,
+      "bytes": 127363,
+      "words": 17892,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 30724,
+        "bytes_per_token": 4.1454,
+        "tokens_per_word": 1.7172,
+        "mb_per_s": 0.925,
+        "used_tokens": 4921
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 31955,
+        "bytes_per_token": 3.9857,
+        "tokens_per_word": 1.786,
+        "mb_per_s": 1.169,
+        "used_tokens": 4745
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 34123,
+        "bytes_per_token": 3.7325,
+        "tokens_per_word": 1.9072,
+        "mb_per_s": 1.094,
+        "used_tokens": 4392
+      },
+      "V0-32k": {
+        "tokens": 31586,
+        "bytes_per_token": 4.0323,
+        "tokens_per_word": 1.7654,
+        "mb_per_s": 2.043,
+        "used_tokens": 4223
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 31572,
+        "bytes_per_token": 4.034,
+        "tokens_per_word": 1.7646,
+        "mb_per_s": 2.455,
+        "used_tokens": 4755
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 31236,
+        "bytes_per_token": 4.0774,
+        "tokens_per_word": 1.7458,
+        "mb_per_s": 1.389,
+        "used_tokens": 4794
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 32967,
+        "bytes_per_token": 3.8633,
+        "tokens_per_word": 1.8426,
+        "mb_per_s": 1.855,
+        "used_tokens": 4353
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 28494,
+        "bytes_per_token": 4.4698,
+        "tokens_per_word": 1.5926,
+        "mb_per_s": 0.942,
+        "used_tokens": 5039
+      },
+      "ponczek-v4-128k": {
+        "tokens": 26953,
+        "bytes_per_token": 4.7254,
+        "tokens_per_word": 1.5064,
+        "mb_per_s": 2.066,
+        "used_tokens": 5160
+      }
+    },
+    "PL:eurlex": {
+      "docs": 31,
+      "bytes": 128581,
+      "words": 18044,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 34453,
+        "bytes_per_token": 3.7321,
+        "tokens_per_word": 1.9094,
+        "mb_per_s": 1.179,
+        "used_tokens": 1745
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 35738,
+        "bytes_per_token": 3.5979,
+        "tokens_per_word": 1.9806,
+        "mb_per_s": 1.135,
+        "used_tokens": 1746
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 38432,
+        "bytes_per_token": 3.3457,
+        "tokens_per_word": 2.1299,
+        "mb_per_s": 1.236,
+        "used_tokens": 1716
+      },
+      "V0-32k": {
+        "tokens": 33636,
+        "bytes_per_token": 3.8227,
+        "tokens_per_word": 1.8641,
+        "mb_per_s": 2.982,
+        "used_tokens": 1603
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 34868,
+        "bytes_per_token": 3.6877,
+        "tokens_per_word": 1.9324,
+        "mb_per_s": 1.928,
+        "used_tokens": 1789
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 33722,
+        "bytes_per_token": 3.813,
+        "tokens_per_word": 1.8689,
+        "mb_per_s": 1.766,
+        "used_tokens": 1785
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 36122,
+        "bytes_per_token": 3.5596,
+        "tokens_per_word": 2.0019,
+        "mb_per_s": 1.399,
+        "used_tokens": 1675
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 30684,
+        "bytes_per_token": 4.1905,
+        "tokens_per_word": 1.7005,
+        "mb_per_s": 0.952,
+        "used_tokens": 1724
+      },
+      "ponczek-v4-128k": {
+        "tokens": 29159,
+        "bytes_per_token": 4.4097,
+        "tokens_per_word": 1.616,
+        "mb_per_s": 2.048,
+        "used_tokens": 1773
+      }
+    },
+    "PL:global_voices": {
+      "docs": 24,
+      "bytes": 133638,
+      "words": 16955,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 31264,
+        "bytes_per_token": 4.2745,
+        "tokens_per_word": 1.8439,
+        "mb_per_s": 1.951,
+        "used_tokens": 8767
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 32791,
+        "bytes_per_token": 4.0754,
+        "tokens_per_word": 1.934,
+        "mb_per_s": 1.624,
+        "used_tokens": 8076
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 35315,
+        "bytes_per_token": 3.7842,
+        "tokens_per_word": 2.0829,
+        "mb_per_s": 1.866,
+        "used_tokens": 6953
+      },
+      "V0-32k": {
+        "tokens": 30907,
+        "bytes_per_token": 4.3239,
+        "tokens_per_word": 1.8229,
+        "mb_per_s": 3.02,
+        "used_tokens": 8891
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 29185,
+        "bytes_per_token": 4.579,
+        "tokens_per_word": 1.7213,
+        "mb_per_s": 2.007,
+        "used_tokens": 9200
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 28892,
+        "bytes_per_token": 4.6254,
+        "tokens_per_word": 1.704,
+        "mb_per_s": 1.607,
+        "used_tokens": 9274
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 30070,
+        "bytes_per_token": 4.4442,
+        "tokens_per_word": 1.7735,
+        "mb_per_s": 1.698,
+        "used_tokens": 8955
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 24419,
+        "bytes_per_token": 5.4727,
+        "tokens_per_word": 1.4402,
+        "mb_per_s": 0.933,
+        "used_tokens": 10568
+      },
+      "ponczek-v4-128k": {
+        "tokens": 25221,
+        "bytes_per_token": 5.2987,
+        "tokens_per_word": 1.4875,
+        "mb_per_s": 2.095,
+        "used_tokens": 10397
+      }
+    },
+    "PL:govpl": {
+      "docs": 48,
+      "bytes": 128414,
+      "words": 15883,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 22494,
+        "bytes_per_token": 5.7088,
+        "tokens_per_word": 1.4162,
+        "mb_per_s": 1.727,
+        "used_tokens": 6901
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 23875,
+        "bytes_per_token": 5.3786,
+        "tokens_per_word": 1.5032,
+        "mb_per_s": 1.667,
+        "used_tokens": 6474
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 26747,
+        "bytes_per_token": 4.8011,
+        "tokens_per_word": 1.684,
+        "mb_per_s": 1.818,
+        "used_tokens": 5680
+      },
+      "V0-32k": {
+        "tokens": 22145,
+        "bytes_per_token": 5.7988,
+        "tokens_per_word": 1.3943,
+        "mb_per_s": 3.324,
+        "used_tokens": 7009
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 23405,
+        "bytes_per_token": 5.4866,
+        "tokens_per_word": 1.4736,
+        "mb_per_s": 1.963,
+        "used_tokens": 6785
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 23156,
+        "bytes_per_token": 5.5456,
+        "tokens_per_word": 1.4579,
+        "mb_per_s": 2.312,
+        "used_tokens": 6827
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 24244,
+        "bytes_per_token": 5.2967,
+        "tokens_per_word": 1.5264,
+        "mb_per_s": 1.546,
+        "used_tokens": 6549
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 19758,
+        "bytes_per_token": 6.4993,
+        "tokens_per_word": 1.244,
+        "mb_per_s": 0.59,
+        "used_tokens": 7324
+      },
+      "ponczek-v4-128k": {
+        "tokens": 19994,
+        "bytes_per_token": 6.4226,
+        "tokens_per_word": 1.2588,
+        "mb_per_s": 2.778,
+        "used_tokens": 7385
+      }
+    },
+    "PL:parliamentary": {
+      "docs": 7,
+      "bytes": 136685,
+      "words": 18223,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 26901,
+        "bytes_per_token": 5.081,
+        "tokens_per_word": 1.4762,
+        "mb_per_s": 1.624,
+        "used_tokens": 7011
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 28345,
+        "bytes_per_token": 4.8222,
+        "tokens_per_word": 1.5555,
+        "mb_per_s": 1.505,
+        "used_tokens": 6496
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 31003,
+        "bytes_per_token": 4.4088,
+        "tokens_per_word": 1.7013,
+        "mb_per_s": 1.509,
+        "used_tokens": 5568
+      },
+      "V0-32k": {
+        "tokens": 26697,
+        "bytes_per_token": 5.1199,
+        "tokens_per_word": 1.465,
+        "mb_per_s": 2.449,
+        "used_tokens": 7114
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 27624,
+        "bytes_per_token": 4.9481,
+        "tokens_per_word": 1.5159,
+        "mb_per_s": 2.252,
+        "used_tokens": 6815
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 27338,
+        "bytes_per_token": 4.9998,
+        "tokens_per_word": 1.5002,
+        "mb_per_s": 1.679,
+        "used_tokens": 6904
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 28857,
+        "bytes_per_token": 4.7366,
+        "tokens_per_word": 1.5835,
+        "mb_per_s": 1.915,
+        "used_tokens": 6514
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 23682,
+        "bytes_per_token": 5.7717,
+        "tokens_per_word": 1.2996,
+        "mb_per_s": 0.974,
+        "used_tokens": 7945
+      },
+      "ponczek-v4-128k": {
+        "tokens": 23832,
+        "bytes_per_token": 5.7354,
+        "tokens_per_word": 1.3078,
+        "mb_per_s": 2.71,
+        "used_tokens": 7843
+      }
+    },
+    "PL:plwiki_talk": {
+      "docs": 22,
+      "bytes": 130806,
+      "words": 17766,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 30708,
+        "bytes_per_token": 4.2597,
+        "tokens_per_word": 1.7285,
+        "mb_per_s": 1.487,
+        "used_tokens": 7966
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 32167,
+        "bytes_per_token": 4.0665,
+        "tokens_per_word": 1.8106,
+        "mb_per_s": 1.17,
+        "used_tokens": 7390
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 34879,
+        "bytes_per_token": 3.7503,
+        "tokens_per_word": 1.9632,
+        "mb_per_s": 1.578,
+        "used_tokens": 6406
+      },
+      "V0-32k": {
+        "tokens": 29983,
+        "bytes_per_token": 4.3627,
+        "tokens_per_word": 1.6877,
+        "mb_per_s": 3.017,
+        "used_tokens": 8091
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 29348,
+        "bytes_per_token": 4.4571,
+        "tokens_per_word": 1.6519,
+        "mb_per_s": 3.345,
+        "used_tokens": 8249
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 28963,
+        "bytes_per_token": 4.5163,
+        "tokens_per_word": 1.6302,
+        "mb_per_s": 2.118,
+        "used_tokens": 8317
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 30466,
+        "bytes_per_token": 4.2935,
+        "tokens_per_word": 1.7148,
+        "mb_per_s": 2.307,
+        "used_tokens": 7974
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 25410,
+        "bytes_per_token": 5.1478,
+        "tokens_per_word": 1.4303,
+        "mb_per_s": 1.159,
+        "used_tokens": 9383
+      },
+      "ponczek-v4-128k": {
+        "tokens": 25104,
+        "bytes_per_token": 5.2106,
+        "tokens_per_word": 1.413,
+        "mb_per_s": 1.966,
+        "used_tokens": 9406
+      }
+    },
+    "PL:sejm_committee_transcripts": {
+      "docs": 204,
+      "bytes": 128663,
+      "words": 17480,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 22829,
+        "bytes_per_token": 5.6359,
+        "tokens_per_word": 1.306,
+        "mb_per_s": 1.383,
+        "used_tokens": 6068
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 23906,
+        "bytes_per_token": 5.382,
+        "tokens_per_word": 1.3676,
+        "mb_per_s": 1.262,
+        "used_tokens": 5759
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 26019,
+        "bytes_per_token": 4.945,
+        "tokens_per_word": 1.4885,
+        "mb_per_s": 1.459,
+        "used_tokens": 5165
+      },
+      "V0-32k": {
+        "tokens": 22612,
+        "bytes_per_token": 5.69,
+        "tokens_per_word": 1.2936,
+        "mb_per_s": 2.814,
+        "used_tokens": 6072
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 23796,
+        "bytes_per_token": 5.4069,
+        "tokens_per_word": 1.3613,
+        "mb_per_s": 2.721,
+        "used_tokens": 5896
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 23296,
+        "bytes_per_token": 5.523,
+        "tokens_per_word": 1.3327,
+        "mb_per_s": 2.49,
+        "used_tokens": 5925
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 24814,
+        "bytes_per_token": 5.1851,
+        "tokens_per_word": 1.4196,
+        "mb_per_s": 2.109,
+        "used_tokens": 5643
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 20707,
+        "bytes_per_token": 6.2135,
+        "tokens_per_word": 1.1846,
+        "mb_per_s": 1.009,
+        "used_tokens": 6391
+      },
+      "ponczek-v4-128k": {
+        "tokens": 20891,
+        "bytes_per_token": 6.1588,
+        "tokens_per_word": 1.1951,
+        "mb_per_s": 2.651,
+        "used_tokens": 6420
+      }
+    },
+    "PL:ted_pl": {
+      "docs": 38,
+      "bytes": 134703,
+      "words": 17532,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 26584,
+        "bytes_per_token": 5.0671,
+        "tokens_per_word": 1.5163,
+        "mb_per_s": 1.723,
+        "used_tokens": 4636
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 28268,
+        "bytes_per_token": 4.7652,
+        "tokens_per_word": 1.6124,
+        "mb_per_s": 1.74,
+        "used_tokens": 4409
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 31229,
+        "bytes_per_token": 4.3134,
+        "tokens_per_word": 1.7813,
+        "mb_per_s": 1.774,
+        "used_tokens": 3976
+      },
+      "V0-32k": {
+        "tokens": 25866,
+        "bytes_per_token": 5.2077,
+        "tokens_per_word": 1.4754,
+        "mb_per_s": 3.991,
+        "used_tokens": 4719
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 26715,
+        "bytes_per_token": 5.0422,
+        "tokens_per_word": 1.5238,
+        "mb_per_s": 2.795,
+        "used_tokens": 4770
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 26281,
+        "bytes_per_token": 5.1255,
+        "tokens_per_word": 1.499,
+        "mb_per_s": 2.447,
+        "used_tokens": 4804
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 28523,
+        "bytes_per_token": 4.7226,
+        "tokens_per_word": 1.6269,
+        "mb_per_s": 2.043,
+        "used_tokens": 4561
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 22676,
+        "bytes_per_token": 5.9403,
+        "tokens_per_word": 1.2934,
+        "mb_per_s": 0.996,
+        "used_tokens": 5105
+      },
+      "ponczek-v4-128k": {
+        "tokens": 22707,
+        "bytes_per_token": 5.9322,
+        "tokens_per_word": 1.2952,
+        "mb_per_s": 3.387,
+        "used_tokens": 5233
+      }
+    },
+    "PL:wikinews": {
+      "docs": 87,
+      "bytes": 127843,
+      "words": 15877,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 24304,
+        "bytes_per_token": 5.2602,
+        "tokens_per_word": 1.5308,
+        "mb_per_s": 1.709,
+        "used_tokens": 7993
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 25829,
+        "bytes_per_token": 4.9496,
+        "tokens_per_word": 1.6268,
+        "mb_per_s": 1.43,
+        "used_tokens": 7442
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 28735,
+        "bytes_per_token": 4.449,
+        "tokens_per_word": 1.8099,
+        "mb_per_s": 1.568,
+        "used_tokens": 6460
+      },
+      "V0-32k": {
+        "tokens": 23854,
+        "bytes_per_token": 5.3594,
+        "tokens_per_word": 1.5024,
+        "mb_per_s": 3.055,
+        "used_tokens": 8084
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 25079,
+        "bytes_per_token": 5.0976,
+        "tokens_per_word": 1.5796,
+        "mb_per_s": 2.6,
+        "used_tokens": 7776
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 24537,
+        "bytes_per_token": 5.2102,
+        "tokens_per_word": 1.5454,
+        "mb_per_s": 2.295,
+        "used_tokens": 7818
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 25724,
+        "bytes_per_token": 4.9698,
+        "tokens_per_word": 1.6202,
+        "mb_per_s": 2.076,
+        "used_tokens": 7595
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 20909,
+        "bytes_per_token": 6.1143,
+        "tokens_per_word": 1.3169,
+        "mb_per_s": 0.93,
+        "used_tokens": 8591
+      },
+      "ponczek-v4-128k": {
+        "tokens": 21032,
+        "bytes_per_token": 6.0785,
+        "tokens_per_word": 1.3247,
+        "mb_per_s": 2.827,
+        "used_tokens": 8667
+      }
+    },
+    "PL:wikipedia": {
+      "docs": 129,
+      "bytes": 128213,
+      "words": 16117,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 31667,
+        "bytes_per_token": 4.0488,
+        "tokens_per_word": 1.9648,
+        "mb_per_s": 1.27,
+        "used_tokens": 7340
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 33344,
+        "bytes_per_token": 3.8452,
+        "tokens_per_word": 2.0689,
+        "mb_per_s": 1.282,
+        "used_tokens": 6844
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 36354,
+        "bytes_per_token": 3.5268,
+        "tokens_per_word": 2.2556,
+        "mb_per_s": 1.613,
+        "used_tokens": 5938
+      },
+      "V0-32k": {
+        "tokens": 31525,
+        "bytes_per_token": 4.067,
+        "tokens_per_word": 1.956,
+        "mb_per_s": 2.383,
+        "used_tokens": 7354
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 31252,
+        "bytes_per_token": 4.1026,
+        "tokens_per_word": 1.9391,
+        "mb_per_s": 2.778,
+        "used_tokens": 7694
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 30872,
+        "bytes_per_token": 4.1531,
+        "tokens_per_word": 1.9155,
+        "mb_per_s": 2.007,
+        "used_tokens": 7748
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 31782,
+        "bytes_per_token": 4.0341,
+        "tokens_per_word": 1.972,
+        "mb_per_s": 2.115,
+        "used_tokens": 7478
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 26008,
+        "bytes_per_token": 4.9298,
+        "tokens_per_word": 1.6137,
+        "mb_per_s": 0.96,
+        "used_tokens": 8822
+      },
+      "ponczek-v4-128k": {
+        "tokens": 25153,
+        "bytes_per_token": 5.0973,
+        "tokens_per_word": 1.5607,
+        "mb_per_s": 2.602,
+        "used_tokens": 8825
+      }
+    },
+    "PL:wolne_lektury": {
+      "docs": 35,
+      "bytes": 149480,
+      "words": 21192,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 35494,
+        "bytes_per_token": 4.2114,
+        "tokens_per_word": 1.6749,
+        "mb_per_s": 1.811,
+        "used_tokens": 7573
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 37058,
+        "bytes_per_token": 4.0337,
+        "tokens_per_word": 1.7487,
+        "mb_per_s": 1.525,
+        "used_tokens": 6780
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 40084,
+        "bytes_per_token": 3.7292,
+        "tokens_per_word": 1.8915,
+        "mb_per_s": 1.617,
+        "used_tokens": 5669
+      },
+      "V0-32k": {
+        "tokens": 34960,
+        "bytes_per_token": 4.2757,
+        "tokens_per_word": 1.6497,
+        "mb_per_s": 2.529,
+        "used_tokens": 7696
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 35262,
+        "bytes_per_token": 4.2391,
+        "tokens_per_word": 1.6639,
+        "mb_per_s": 2.698,
+        "used_tokens": 7630
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 35081,
+        "bytes_per_token": 4.261,
+        "tokens_per_word": 1.6554,
+        "mb_per_s": 2.329,
+        "used_tokens": 7718
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 36263,
+        "bytes_per_token": 4.1221,
+        "tokens_per_word": 1.7112,
+        "mb_per_s": 2.372,
+        "used_tokens": 7240
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 30805,
+        "bytes_per_token": 4.8525,
+        "tokens_per_word": 1.4536,
+        "mb_per_s": 0.897,
+        "used_tokens": 9383
+      },
+      "ponczek-v4-128k": {
+        "tokens": 30912,
+        "bytes_per_token": 4.8357,
+        "tokens_per_word": 1.4587,
+        "mb_per_s": 2.245,
+        "used_tokens": 9344
+      }
+    },
+    "PL:sib200": {
+      "docs": 204,
+      "bytes": 30059,
+      "words": 3975,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 5442,
+        "bytes_per_token": 5.5235,
+        "tokens_per_word": 1.3691,
+        "mb_per_s": 0.904,
+        "used_tokens": 3449
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 5813,
+        "bytes_per_token": 5.171,
+        "tokens_per_word": 1.4624,
+        "mb_per_s": 0.958,
+        "used_tokens": 3397
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 6416,
+        "bytes_per_token": 4.685,
+        "tokens_per_word": 1.6141,
+        "mb_per_s": 1.464,
+        "used_tokens": 3252
+      },
+      "V0-32k": {
+        "tokens": 5377,
+        "bytes_per_token": 5.5903,
+        "tokens_per_word": 1.3527,
+        "mb_per_s": 2.733,
+        "used_tokens": 3461
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 5622,
+        "bytes_per_token": 5.3467,
+        "tokens_per_word": 1.4143,
+        "mb_per_s": 8.163,
+        "used_tokens": 3432
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 5554,
+        "bytes_per_token": 5.4121,
+        "tokens_per_word": 1.3972,
+        "mb_per_s": 1.279,
+        "used_tokens": 3440
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 5807,
+        "bytes_per_token": 5.1763,
+        "tokens_per_word": 1.4609,
+        "mb_per_s": 2.039,
+        "used_tokens": 3454
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 4699,
+        "bytes_per_token": 6.3969,
+        "tokens_per_word": 1.1821,
+        "mb_per_s": 0.821,
+        "used_tokens": 3307
+      },
+      "ponczek-v4-128k": {
+        "tokens": 4731,
+        "bytes_per_token": 6.3536,
+        "tokens_per_word": 1.1902,
+        "mb_per_s": null,
+        "used_tokens": 3339
+      }
+    },
+    "EN:sib200": {
+      "docs": 204,
+      "bytes": 26614,
+      "words": 4387,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 9791,
+        "bytes_per_token": 2.7182,
+        "tokens_per_word": 2.2318,
+        "mb_per_s": 0.851,
+        "used_tokens": 1579
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 10124,
+        "bytes_per_token": 2.6288,
+        "tokens_per_word": 2.3077,
+        "mb_per_s": 1.703,
+        "used_tokens": 1466
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 10926,
+        "bytes_per_token": 2.4358,
+        "tokens_per_word": 2.4905,
+        "mb_per_s": 1.703,
+        "used_tokens": 1287
+      },
+      "V0-32k": {
+        "tokens": 9756,
+        "bytes_per_token": 2.728,
+        "tokens_per_word": 2.2238,
+        "mb_per_s": 1.621,
+        "used_tokens": 1603
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 4739,
+        "bytes_per_token": 5.616,
+        "tokens_per_word": 1.0802,
+        "mb_per_s": 1.507,
+        "used_tokens": 2809
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 4722,
+        "bytes_per_token": 5.6362,
+        "tokens_per_word": 1.0764,
+        "mb_per_s": 1.698,
+        "used_tokens": 2808
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 4989,
+        "bytes_per_token": 5.3345,
+        "tokens_per_word": 1.1372,
+        "mb_per_s": 1.704,
+        "used_tokens": 2783
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 4285,
+        "bytes_per_token": 6.211,
+        "tokens_per_word": 0.9767,
+        "mb_per_s": 0.852,
+        "used_tokens": 2748
+      },
+      "ponczek-v4-128k": {
+        "tokens": 4338,
+        "bytes_per_token": 6.1351,
+        "tokens_per_word": 0.9888,
+        "mb_per_s": 1.707,
+        "used_tokens": 2775
+      }
+    },
+    "CODE:repo_py": {
+      "docs": 7,
+      "bytes": 48001,
+      "words": 4902,
+      "tokenizatorex-2.2-32k": {
+        "tokens": 26643,
+        "bytes_per_token": 1.8016,
+        "tokens_per_word": 5.4351,
+        "mb_per_s": 1.03,
+        "used_tokens": 1662
+      },
+      "tokenizatorex-2.2-24k": {
+        "tokens": 27274,
+        "bytes_per_token": 1.76,
+        "tokens_per_word": 5.5639,
+        "mb_per_s": 1.015,
+        "used_tokens": 1599
+      },
+      "tokenizatorex-2.2-16k": {
+        "tokens": 28185,
+        "bytes_per_token": 1.7031,
+        "tokens_per_word": 5.7497,
+        "mb_per_s": 1.024,
+        "used_tokens": 1503
+      },
+      "V0-32k": {
+        "tokens": 24011,
+        "bytes_per_token": 1.9991,
+        "tokens_per_word": 4.8982,
+        "mb_per_s": 1.536,
+        "used_tokens": 1706
+      },
+      "slayer-v9.1-64k": {
+        "tokens": 13953,
+        "bytes_per_token": 3.4402,
+        "tokens_per_word": 2.8464,
+        "mb_per_s": 1.074,
+        "used_tokens": 2398
+      },
+      "slayer-v9.2-64k": {
+        "tokens": 13922,
+        "bytes_per_token": 3.4479,
+        "tokens_per_word": 2.8401,
+        "mb_per_s": 1.595,
+        "used_tokens": 2398
+      },
+      "slayer-v11.1-64k-bpe": {
+        "tokens": 13823,
+        "bytes_per_token": 3.4725,
+        "tokens_per_word": 2.8199,
+        "mb_per_s": 1.625,
+        "used_tokens": 2346
+      },
+      "slayer-v10-128k-pathpiece": {
+        "tokens": 12853,
+        "bytes_per_token": 3.7346,
+        "tokens_per_word": 2.622,
+        "mb_per_s": 0.835,
+        "used_tokens": 2495
+      },
+      "ponczek-v4-128k": {
+        "tokens": 11706,
+        "bytes_per_token": 4.1005,
+        "tokens_per_word": 2.388,
+        "mb_per_s": 3.138,
+        "used_tokens": 2620
+      }
+    }
+  },
+  "unused_union": {
+    "tokenizatorex-2.2-32k": {
+      "unused": 3818,
+      "unused_pct": 11.93
+    },
+    "tokenizatorex-2.2-24k": {
+      "unused": 1791,
+      "unused_pct": 7.46
+    },
+    "tokenizatorex-2.2-16k": {
+      "unused": 615,
+      "unused_pct": 3.84
+    },
+    "V0-32k": {
+      "unused": 4269,
+      "unused_pct": 13.31
+    },
+    "slayer-v9.1-64k": {
+      "unused": 34015,
+      "unused_pct": 51.9
+    },
+    "slayer-v9.2-64k": {
+      "unused": 33246,
+      "unused_pct": 50.73
+    },
+    "slayer-v11.1-64k-bpe": {
+      "unused": 36464,
+      "unused_pct": 55.64
+    },
+    "slayer-v10-128k-pathpiece": {
+      "unused": 79759,
+      "unused_pct": 60.85
+    },
+    "ponczek-v4-128k": {
+      "unused": 78326,
+      "unused_pct": 59.76
+    }
+  },
+  "probes": {
+    "kwota_1": {
+      "text": "1 234 567,89 zł",
+      "tokenizatorex-2.2-32k": {
+        "n": 6,
+        "pieces": [
+          "1",
+          " 234",
+          " 567",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 6,
+        "pieces": [
+          "1",
+          " 234",
+          " 567",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 6,
+        "pieces": [
+          "1",
+          " 234",
+          " 567",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "V0-32k": {
+        "n": 7,
+        "pieces": [
+          "1",
+          " 23",
+          "4",
+          " 56",
+          "7,",
+          "89",
+          " zł"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 8,
+        "pieces": [
+          "1",
+          " ",
+          "234",
+          " ",
+          "567",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 8,
+        "pieces": [
+          "1",
+          " ",
+          "234",
+          " ",
+          "567",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 8,
+        "pieces": [
+          "1",
+          " 23",
+          "4",
+          " 5",
+          "67",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 8,
+        "pieces": [
+          "1",
+          " 23",
+          "4",
+          " 56",
+          "7",
+          ",",
+          "89",
+          " zł"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 8,
+        "pieces": [
+          "1",
+          " ",
+          "234",
+          " ",
+          "567",
+          ",",
+          "89",
+          " zł"
+        ]
+      }
+    },
+    "kwota_2": {
+      "text": "Kwota zamówienia: 1 234 567,89 zł netto",
+      "tokenizatorex-2.2-32k": {
+        "n": 10,
+        "pieces": [
+          "K",
+          "wota",
+          " zamówienia:",
+          " 1",
+          " 234",
+          " 567",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 12,
+        "pieces": [
+          "K",
+          "wo",
+          "ta",
+          " zamówienia",
+          ":",
+          " 1",
+          " 234",
+          " 567",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 12,
+        "pieces": [
+          "K",
+          "wo",
+          "ta",
+          " zamówienia",
+          ":",
+          " 1",
+          " 234",
+          " 567",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "V0-32k": {
+        "n": 11,
+        "pieces": [
+          "K",
+          "wota",
+          " zamówienia:",
+          " 1",
+          " 23",
+          "4",
+          " 56",
+          "7,",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 12,
+        "pieces": [
+          "Kw",
+          "ota",
+          " zamówienia",
+          ": 1",
+          " ",
+          "234",
+          " ",
+          "567",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 12,
+        "pieces": [
+          "Kw",
+          "ota",
+          " zamówienia",
+          ": 1",
+          " ",
+          "234",
+          " ",
+          "567",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 14,
+        "pieces": [
+          "K",
+          "w",
+          "ota",
+          " zamówienia",
+          ":",
+          " 1",
+          " 23",
+          "4",
+          " 5",
+          "67",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 11,
+        "pieces": [
+          "Kw",
+          "ota",
+          " zamówienia",
+          ":",
+          " 1 2",
+          "34",
+          " 56",
+          "7",
+          ",",
+          "89",
+          " zł netto"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 12,
+        "pieces": [
+          "Kw",
+          "ota",
+          " zamówienia",
+          ": 1",
+          " ",
+          "234",
+          " ",
+          "567",
+          ",",
+          "89",
+          " zł",
+          " netto"
+        ]
+      }
+    },
+    "nip_z_myslnikami": {
+      "text": "526-104-08-28",
+      "tokenizatorex-2.2-32k": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      },
+      "V0-32k": {
+        "n": 6,
+        "pieces": [
+          "5",
+          "26",
+          "-10",
+          "4",
+          "-08",
+          "-28"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 8,
+        "pieces": [
+          "5",
+          "26",
+          "-",
+          "104",
+          "-",
+          "08",
+          "-",
+          "28"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 5,
+        "pieces": [
+          "526",
+          "-",
+          "104",
+          "-08",
+          "-28"
+        ]
+      }
+    },
+    "nip_bez": {
+      "text": "5261040828",
+      "tokenizatorex-2.2-32k": {
+        "n": 4,
+        "pieces": [
+          "5",
+          "261",
+          "040",
+          "828"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 4,
+        "pieces": [
+          "5",
+          "261",
+          "040",
+          "828"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 4,
+        "pieces": [
+          "5",
+          "261",
+          "040",
+          "828"
+        ]
+      },
+      "V0-32k": {
+        "n": 6,
+        "pieces": [
+          "5",
+          "26",
+          "10",
+          "40",
+          "8",
+          "28"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 4,
+        "pieces": [
+          "5",
+          "261",
+          "040",
+          "828"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 4,
+        "pieces": [
+          "5",
+          "261",
+          "040",
+          "828"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 6,
+        "pieces": [
+          "5",
+          "26",
+          "1",
+          "040",
+          "8",
+          "28"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 4,
+        "pieces": [
+          "5",
+          "261",
+          "040",
+          "828"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 4,
+        "pieces": [
+          "526",
+          "10",
+          "40",
+          "828"
+        ]
+      }
+    },
+    "regon9": {
+      "text": "351555980",
+      "tokenizatorex-2.2-32k": {
+        "n": 3,
+        "pieces": [
+          "351",
+          "555",
+          "980"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 3,
+        "pieces": [
+          "351",
+          "555",
+          "980"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 3,
+        "pieces": [
+          "351",
+          "555",
+          "980"
+        ]
+      },
+      "V0-32k": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "15",
+          "55",
+          "9",
+          "80"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 3,
+        "pieces": [
+          "351",
+          "555",
+          "980"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 3,
+        "pieces": [
+          "351",
+          "555",
+          "980"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 4,
+        "pieces": [
+          "35",
+          "1",
+          "555",
+          "980"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 3,
+        "pieces": [
+          "351",
+          "555",
+          "980"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 4,
+        "pieces": [
+          "35",
+          "15",
+          "55",
+          "980"
+        ]
+      }
+    },
+    "regon14": {
+      "text": "35155598000012",
+      "tokenizatorex-2.2-32k": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "155",
+          "598",
+          "000",
+          "012"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "155",
+          "598",
+          "000",
+          "012"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "155",
+          "598",
+          "000",
+          "012"
+        ]
+      },
+      "V0-32k": {
+        "n": 7,
+        "pieces": [
+          "35",
+          "15",
+          "55",
+          "9",
+          "800",
+          "00",
+          "12"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "155",
+          "598",
+          "000",
+          "012"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "155",
+          "598",
+          "000",
+          "012"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 6,
+        "pieces": [
+          "35",
+          "155",
+          "5",
+          "98",
+          "000",
+          "012"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 5,
+        "pieces": [
+          "35",
+          "155",
+          "598",
+          "000",
+          "012"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 6,
+        "pieces": [
+          "35",
+          "15",
+          "55",
+          "98",
+          "0000",
+          "12"
+        ]
+      }
+    },
+    "data_iso": {
+      "text": "2024-01-19",
+      "tokenizatorex-2.2-32k": {
+        "n": 4,
+        "pieces": [
+          "2",
+          "024",
+          "-01",
+          "-19"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 4,
+        "pieces": [
+          "2",
+          "024",
+          "-01",
+          "-19"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 4,
+        "pieces": [
+          "2",
+          "024",
+          "-01",
+          "-19"
+        ]
+      },
+      "V0-32k": {
+        "n": 4,
+        "pieces": [
+          "202",
+          "4",
+          "-01",
+          "-19"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 4,
+        "pieces": [
+          "2",
+          "024",
+          "-01",
+          "-19"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 4,
+        "pieces": [
+          "2",
+          "024",
+          "-01",
+          "-19"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 6,
+        "pieces": [
+          "2",
+          "024",
+          "-",
+          "01",
+          "-",
+          "19"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 4,
+        "pieces": [
+          "2",
+          "024",
+          "-01",
+          "-19"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 3,
+        "pieces": [
+          "2024",
+          "-01",
+          "-19"
+        ]
+      }
+    },
+    "data_pl": {
+      "text": "19.01.2024",
+      "tokenizatorex-2.2-32k": {
+        "n": 4,
+        "pieces": [
+          "19.",
+          "01.",
+          "2",
+          "024"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 4,
+        "pieces": [
+          "19.",
+          "01.",
+          "2",
+          "024"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 4,
+        "pieces": [
+          "19.",
+          "01.",
+          "2",
+          "024"
+        ]
+      },
+      "V0-32k": {
+        "n": 4,
+        "pieces": [
+          "19.",
+          "01.",
+          "202",
+          "4"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 4,
+        "pieces": [
+          "19",
+          ".01.",
+          "2",
+          "024"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 4,
+        "pieces": [
+          "19",
+          ".01.",
+          "2",
+          "024"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 6,
+        "pieces": [
+          "19",
+          ".",
+          "01",
+          ".",
+          "2",
+          "024"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 4,
+        "pieces": [
+          "19",
+          ".01.",
+          "2",
+          "024"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 4,
+        "pieces": [
+          "19",
+          ".01",
+          ".2",
+          "024"
+        ]
+      }
+    },
+    "cpv": {
+      "text": "45233140-2",
+      "tokenizatorex-2.2-32k": {
+        "n": 5,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-",
+          "2"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 5,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-",
+          "2"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 5,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-",
+          "2"
+        ]
+      },
+      "V0-32k": {
+        "n": 5,
+        "pieces": [
+          "45",
+          "23",
+          "3",
+          "140",
+          "-2"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 4,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-2"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 4,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-2"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 5,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-",
+          "2"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 4,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-2"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 4,
+        "pieces": [
+          "45",
+          "233",
+          "140",
+          "-2"
+        ]
+      }
+    },
+    "rok_2024": {
+      "text": "w roku 2024 r.",
+      "tokenizatorex-2.2-32k": {
+        "n": 5,
+        "pieces": [
+          "w",
+          " roku",
+          " 2",
+          "024",
+          " r."
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 5,
+        "pieces": [
+          "w",
+          " roku",
+          " 2",
+          "024",
+          " r."
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 5,
+        "pieces": [
+          "w",
+          " roku",
+          " 2",
+          "024",
+          " r."
+        ]
+      },
+      "V0-32k": {
+        "n": 4,
+        "pieces": [
+          "w",
+          " roku",
+          " 202",
+          "4 r."
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 6,
+        "pieces": [
+          "w",
+          " roku",
+          " ",
+          "2",
+          "024",
+          " r."
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 5,
+        "pieces": [
+          "w",
+          " roku",
+          " 2",
+          "024",
+          " r."
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 5,
+        "pieces": [
+          "w",
+          " roku",
+          " 2",
+          "024",
+          " r."
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 5,
+        "pieces": [
+          "w",
+          " roku",
+          " 2",
+          "024",
+          " r."
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 4,
+        "pieces": [
+          "w",
+          " roku",
+          " 2024",
+          " r."
+        ]
+      }
+    },
+    "liczba_7cyfr": {
+      "text": "1234567",
+      "tokenizatorex-2.2-32k": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "V0-32k": {
+        "n": 3,
+        "pieces": [
+          "123",
+          "45",
+          "67"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 3,
+        "pieces": [
+          "1",
+          "234",
+          "567"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 2,
+        "pieces": [
+          "12345",
+          "67"
+        ]
+      }
+    },
+    "liczba_10cyfr": {
+      "text": "1234567890",
+      "tokenizatorex-2.2-32k": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "V0-32k": {
+        "n": 5,
+        "pieces": [
+          "123",
+          "45",
+          "67",
+          "8",
+          "90"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 4,
+        "pieces": [
+          "1",
+          "234",
+          "567",
+          "890"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 1,
+        "pieces": [
+          "1234567890"
+        ]
+      }
+    },
+    "znak_sprawy": {
+      "text": "ZP.271.12.2026",
+      "tokenizatorex-2.2-32k": {
+        "n": 7,
+        "pieces": [
+          "Z",
+          "P.",
+          "271",
+          ".",
+          "12.",
+          "2",
+          "026"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 7,
+        "pieces": [
+          "Z",
+          "P.",
+          "271",
+          ".",
+          "12.",
+          "2",
+          "026"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 7,
+        "pieces": [
+          "Z",
+          "P.",
+          "271",
+          ".",
+          "12.",
+          "2",
+          "026"
+        ]
+      },
+      "V0-32k": {
+        "n": 7,
+        "pieces": [
+          "Z",
+          "P.",
+          "27",
+          "1.",
+          "12.",
+          "202",
+          "6"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 7,
+        "pieces": [
+          "Z",
+          "P.",
+          "271",
+          ".12",
+          ".",
+          "2",
+          "026"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 7,
+        "pieces": [
+          "Z",
+          "P.",
+          "271",
+          ".12",
+          ".",
+          "2",
+          "026"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 8,
+        "pieces": [
+          "Z",
+          "P.",
+          "271",
+          ".",
+          "12",
+          ".",
+          "2",
+          "026"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 7,
+        "pieces": [
+          "ZP",
+          ".",
+          "271",
+          ".12",
+          ".",
+          "2",
+          "026"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 6,
+        "pieces": [
+          "ZP",
+          ".",
+          "271",
+          ".",
+          "12.",
+          "2026"
+        ]
+      }
+    },
+    "skrot_dzu": {
+      "text": "Dz.U. z 2024 r. poz. 1320",
+      "tokenizatorex-2.2-32k": {
+        "n": 10,
+        "pieces": [
+          "Dz",
+          ".",
+          "U.",
+          " z",
+          " 2",
+          "024",
+          " r.",
+          " poz.",
+          " 1",
+          "320"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 10,
+        "pieces": [
+          "Dz",
+          ".",
+          "U.",
+          " z",
+          " 2",
+          "024",
+          " r.",
+          " poz.",
+          " 1",
+          "320"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 10,
+        "pieces": [
+          "Dz",
+          ".",
+          "U.",
+          " z",
+          " 2",
+          "024",
+          " r.",
+          " poz.",
+          " 1",
+          "320"
+        ]
+      },
+      "V0-32k": {
+        "n": 9,
+        "pieces": [
+          "Dz",
+          ".",
+          "U.",
+          " z",
+          " 202",
+          "4 r.",
+          " poz.",
+          " 13",
+          "20"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 11,
+        "pieces": [
+          "Dz",
+          ".U",
+          ". z",
+          " ",
+          "2",
+          "024",
+          " r.",
+          " poz.",
+          " ",
+          "1",
+          "320"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 9,
+        "pieces": [
+          "Dz",
+          ".U",
+          ". z",
+          " 2",
+          "024",
+          " r.",
+          " poz.",
+          " 1",
+          "320"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 9,
+        "pieces": [
+          "Dz",
+          ".U",
+          ". z",
+          " 2",
+          "024",
+          " r.",
+          " poz.",
+          " 1",
+          "320"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 9,
+        "pieces": [
+          "Dz",
+          ".U",
+          ". z",
+          " 2",
+          "024",
+          " r.",
+          " poz.",
+          " 1",
+          "320"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 8,
+        "pieces": [
+          "Dz",
+          ".U",
+          ". z",
+          " 2024",
+          " r.",
+          " poz. ",
+          "13",
+          "20"
+        ]
+      }
+    },
+    "skrot_art": {
+      "text": "art. 5 ust. 1 pkt 2",
+      "tokenizatorex-2.2-32k": {
+        "n": 6,
+        "pieces": [
+          "art.",
+          " 5",
+          " ust.",
+          " 1",
+          " pkt",
+          " 2"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 6,
+        "pieces": [
+          "art.",
+          " 5",
+          " ust.",
+          " 1",
+          " pkt",
+          " 2"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 7,
+        "pieces": [
+          "art",
+          ".",
+          " 5",
+          " ust.",
+          " 1",
+          " pkt",
+          " 2"
+        ]
+      },
+      "V0-32k": {
+        "n": 5,
+        "pieces": [
+          "art.",
+          " 5",
+          " ust.",
+          " 1 pkt",
+          " 2"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 5,
+        "pieces": [
+          "art",
+          ". 5",
+          " ust. 1",
+          " pkt",
+          " 2"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 5,
+        "pieces": [
+          "art",
+          ". 5",
+          " ust. 1",
+          " pkt",
+          " 2"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 7,
+        "pieces": [
+          "art",
+          ".",
+          " 5",
+          " ust.",
+          " 1",
+          " pkt",
+          " 2"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 4,
+        "pieces": [
+          "art",
+          ". 5",
+          " ust. 1 pkt",
+          " 2"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 4,
+        "pieces": [
+          "art",
+          ". 5",
+          " ust. 1 pkt",
+          " 2"
+        ]
+      }
+    },
+    "skrot_tj": {
+      "text": "z późn. zm. t.j. m.in. np.",
+      "tokenizatorex-2.2-32k": {
+        "n": 9,
+        "pieces": [
+          "z",
+          " póź",
+          "n.",
+          " zm.",
+          " t.",
+          "j.",
+          " m.",
+          "in.",
+          " np."
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 11,
+        "pieces": [
+          "z",
+          " póź",
+          "n.",
+          " zm",
+          ".",
+          " t",
+          ".",
+          "j.",
+          " m.",
+          "in.",
+          " np."
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 11,
+        "pieces": [
+          "z",
+          " póź",
+          "n.",
+          " z",
+          "m.",
+          " t",
+          ".",
+          "j.",
+          " m.",
+          "in.",
+          " np."
+        ]
+      },
+      "V0-32k": {
+        "n": 9,
+        "pieces": [
+          "z",
+          " póź",
+          "n.",
+          " zm.",
+          " t.",
+          "j.",
+          " m.",
+          "in.",
+          " np."
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 9,
+        "pieces": [
+          "z",
+          " póź",
+          "n.",
+          " zm",
+          ".",
+          " t.",
+          "j.",
+          " m.in.",
+          " np."
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 9,
+        "pieces": [
+          "z",
+          " późn",
+          ".",
+          " zm",
+          ".",
+          " t.",
+          "j.",
+          " m.in.",
+          " np."
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 9,
+        "pieces": [
+          "z",
+          " póź",
+          "n.",
+          " zm",
+          ".",
+          " t.",
+          "j.",
+          " m.in.",
+          " np."
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 7,
+        "pieces": [
+          "z",
+          " późn. zm",
+          ".",
+          " t.",
+          "j.",
+          " m.in.",
+          " np."
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 7,
+        "pieces": [
+          "z",
+          " późn. zm",
+          ".",
+          " t.",
+          "j.",
+          " m.in.",
+          " np."
+        ]
+      }
+    },
+    "pangram": {
+      "text": "Zażółć gęślą jaźń",
+      "tokenizatorex-2.2-32k": {
+        "n": 9,
+        "pieces": [
+          "Za",
+          "ż",
+          "ół",
+          "ć",
+          " gę",
+          "ślą",
+          " ja",
+          "ź",
+          "ń"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 9,
+        "pieces": [
+          "Za",
+          "ż",
+          "ół",
+          "ć",
+          " gę",
+          "ślą",
+          " ja",
+          "ź",
+          "ń"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 9,
+        "pieces": [
+          "Za",
+          "ż",
+          "ół",
+          "ć",
+          " gę",
+          "ślą",
+          " ja",
+          "ź",
+          "ń"
+        ]
+      },
+      "V0-32k": {
+        "n": 9,
+        "pieces": [
+          "Za",
+          "ż",
+          "ół",
+          "ć",
+          " gę",
+          "ślą",
+          " ja",
+          "ź",
+          "ń"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 10,
+        "pieces": [
+          "Z",
+          "aż",
+          "ół",
+          "ć",
+          " gę",
+          "śl",
+          "ą",
+          " ja",
+          "ź",
+          "ń"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 9,
+        "pieces": [
+          "Z",
+          "aż",
+          "ół",
+          "ć",
+          " gę",
+          "śl",
+          "ą",
+          " ja",
+          "źń"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 10,
+        "pieces": [
+          "Z",
+          "aż",
+          "ół",
+          "ć",
+          " gę",
+          "śl",
+          "ą",
+          " ja",
+          "ź",
+          "ń"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 8,
+        "pieces": [
+          "Za",
+          "żół",
+          "ć",
+          " gę",
+          "śl",
+          "ą",
+          " ja",
+          "źń"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 8,
+        "pieces": [
+          "Z",
+          "aż",
+          "ół",
+          "ć",
+          " gę",
+          "ślą",
+          " ja",
+          "źń"
+        ]
+      }
+    },
+    "lata": {
+      "text": "2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035",
+      "tokenizatorex-2.2-32k": {
+        "n": 42,
+        "pieces": [
+          "2",
+          "015",
+          " 2",
+          "016",
+          " 2",
+          "017",
+          " 2",
+          "018",
+          " 2",
+          "019",
+          " 2",
+          "020",
+          " 2",
+          "021",
+          " 2",
+          "022",
+          " 2",
+          "023",
+          " 2",
+          "024",
+          " 2",
+          "025",
+          " 2",
+          "026",
+          " 2",
+          "027",
+          " 2",
+          "028",
+          " 2",
+          "029",
+          " 2",
+          "030",
+          " 2",
+          "031",
+          " 2",
+          "032",
+          " 2",
+          "033",
+          " 2",
+          "034",
+          " 2",
+          "035"
+        ]
+      },
+      "tokenizatorex-2.2-24k": {
+        "n": 42,
+        "pieces": [
+          "2",
+          "015",
+          " 2",
+          "016",
+          " 2",
+          "017",
+          " 2",
+          "018",
+          " 2",
+          "019",
+          " 2",
+          "020",
+          " 2",
+          "021",
+          " 2",
+          "022",
+          " 2",
+          "023",
+          " 2",
+          "024",
+          " 2",
+          "025",
+          " 2",
+          "026",
+          " 2",
+          "027",
+          " 2",
+          "028",
+          " 2",
+          "029",
+          " 2",
+          "030",
+          " 2",
+          "031",
+          " 2",
+          "032",
+          " 2",
+          "033",
+          " 2",
+          "034",
+          " 2",
+          "035"
+        ]
+      },
+      "tokenizatorex-2.2-16k": {
+        "n": 42,
+        "pieces": [
+          "2",
+          "015",
+          " 2",
+          "016",
+          " 2",
+          "017",
+          " 2",
+          "018",
+          " 2",
+          "019",
+          " 2",
+          "020",
+          " 2",
+          "021",
+          " 2",
+          "022",
+          " 2",
+          "023",
+          " 2",
+          "024",
+          " 2",
+          "025",
+          " 2",
+          "026",
+          " 2",
+          "027",
+          " 2",
+          "028",
+          " 2",
+          "029",
+          " 2",
+          "030",
+          " 2",
+          "031",
+          " 2",
+          "032",
+          " 2",
+          "033",
+          " 2",
+          "034",
+          " 2",
+          "035"
+        ]
+      },
+      "V0-32k": {
+        "n": 33,
+        "pieces": [
+          "2015",
+          " 2016",
+          " 2017",
+          " 2018",
+          " 2019",
+          " 20",
+          "20",
+          " 2021",
+          " 2022",
+          " 2023",
+          " 2024",
+          " 202",
+          "5",
+          " 202",
+          "6",
+          " 202",
+          "7",
+          " 202",
+          "8",
+          " 202",
+          "9",
+          " 20",
+          "30",
+          " 20",
+          "31",
+          " 20",
+          "32",
+          " 20",
+          "33",
+          " 20",
+          "34",
+          " 20",
+          "35"
+        ]
+      },
+      "slayer-v9.1-64k": {
+        "n": 62,
+        "pieces": [
+          "2",
+          "015",
+          " ",
+          "2",
+          "016",
+          " ",
+          "2",
+          "017",
+          " ",
+          "2",
+          "018",
+          " ",
+          "2",
+          "019",
+          " ",
+          "2",
+          "020",
+          " ",
+          "2",
+          "021",
+          " ",
+          "2",
+          "022",
+          " ",
+          "2",
+          "023",
+          " ",
+          "2",
+          "024",
+          " ",
+          "2",
+          "025",
+          " ",
+          "2",
+          "026",
+          " ",
+          "2",
+          "027",
+          " ",
+          "2",
+          "028",
+          " ",
+          "2",
+          "029",
+          " ",
+          "2",
+          "030",
+          " ",
+          "2",
+          "031",
+          " ",
+          "2",
+          "032",
+          " ",
+          "2",
+          "033",
+          " ",
+          "2",
+          "034",
+          " ",
+          "2",
+          "035"
+        ]
+      },
+      "slayer-v9.2-64k": {
+        "n": 42,
+        "pieces": [
+          "2",
+          "015",
+          " 2",
+          "016",
+          " 2",
+          "017",
+          " 2",
+          "018",
+          " 2",
+          "019",
+          " 2",
+          "020",
+          " 2",
+          "021",
+          " 2",
+          "022",
+          " 2",
+          "023",
+          " 2",
+          "024",
+          " 2",
+          "025",
+          " 2",
+          "026",
+          " 2",
+          "027",
+          " 2",
+          "028",
+          " 2",
+          "029",
+          " 2",
+          "030",
+          " 2",
+          "031",
+          " 2",
+          "032",
+          " 2",
+          "033",
+          " 2",
+          "034",
+          " 2",
+          "035"
+        ]
+      },
+      "slayer-v11.1-64k-bpe": {
+        "n": 42,
+        "pieces": [
+          "2",
+          "015",
+          " 2",
+          "016",
+          " 2",
+          "017",
+          " 2",
+          "018",
+          " 2",
+          "019",
+          " 2",
+          "020",
+          " 2",
+          "021",
+          " 2",
+          "022",
+          " 2",
+          "023",
+          " 2",
+          "024",
+          " 2",
+          "025",
+          " 2",
+          "026",
+          " 2",
+          "027",
+          " 2",
+          "028",
+          " 2",
+          "029",
+          " 2",
+          "030",
+          " 2",
+          "031",
+          " 2",
+          "032",
+          " 2",
+          "033",
+          " 2",
+          "034",
+          " 2",
+          "035"
+        ]
+      },
+      "slayer-v10-128k-pathpiece": {
+        "n": 42,
+        "pieces": [
+          "2",
+          "015",
+          " 2",
+          "016",
+          " 2",
+          "017",
+          " 2",
+          "018",
+          " 2",
+          "019",
+          " 2",
+          "020",
+          " 2",
+          "021",
+          " 2",
+          "022",
+          " 2",
+          "023",
+          " 2",
+          "024",
+          " 2",
+          "025",
+          " 2",
+          "026",
+          " 2",
+          "027",
+          " 2",
+          "028",
+          " 2",
+          "029",
+          " 2",
+          "030",
+          " 2",
+          "031",
+          " 2",
+          "032",
+          " 2",
+          "033",
+          " 2",
+          "034",
+          " 2",
+          "035"
+        ]
+      },
+      "ponczek-v4-128k": {
+        "n": 31,
+        "pieces": [
+          "2015",
+          " 2016",
+          " 2017",
+          " 2018",
+          " 2019",
+          " 2020",
+          " 2021",
+          " 2022",
+          " 2023",
+          " 2024",
+          " 2025",
+          " 2",
+          "026",
+          " 202",
+          "7",
+          " 202",
+          "8",
+          " 202",
+          "9",
+          " 20",
+          "30",
+          " 20",
+          "31",
+          " 20",
+          "32",
+          " 20",
+          "33",
+          " 20",
+          "34",
+          " 20",
+          "35"
+        ]
+      }
+    }
+  },
+  "nfd": {
+    "tokenizatorex-2.2-32k": {
+      "bzp50_tokens": 229520,
+      "bzp50_nfd_tokens": 229520,
+      "ratio_nfd": 1.0,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 9,
+      "pangram_nfd": 9
+    },
+    "tokenizatorex-2.2-24k": {
+      "bzp50_tokens": 245040,
+      "bzp50_nfd_tokens": 245040,
+      "ratio_nfd": 1.0,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 9,
+      "pangram_nfd": 9
+    },
+    "tokenizatorex-2.2-16k": {
+      "bzp50_tokens": 266953,
+      "bzp50_nfd_tokens": 266953,
+      "ratio_nfd": 1.0,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 9,
+      "pangram_nfd": 9
+    },
+    "V0-32k": {
+      "bzp50_tokens": 214629,
+      "bzp50_nfd_tokens": 348187,
+      "ratio_nfd": 1.6223,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 9,
+      "pangram_nfd": 26
+    },
+    "slayer-v9.1-64k": {
+      "bzp50_tokens": 229336,
+      "bzp50_nfd_tokens": 246320,
+      "ratio_nfd": 1.0741,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 10,
+      "pangram_nfd": 12
+    },
+    "slayer-v9.2-64k": {
+      "bzp50_tokens": 226272,
+      "bzp50_nfd_tokens": 226272,
+      "ratio_nfd": 1.0,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 9,
+      "pangram_nfd": 9
+    },
+    "slayer-v11.1-64k-bpe": {
+      "bzp50_tokens": 251673,
+      "bzp50_nfd_tokens": 301686,
+      "ratio_nfd": 1.1987,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 10,
+      "pangram_nfd": 14
+    },
+    "slayer-v10-128k-pathpiece": {
+      "bzp50_tokens": 200684,
+      "bzp50_nfd_tokens": 320728,
+      "ratio_nfd": 1.5982,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 8,
+      "pangram_nfd": 20
+    },
+    "ponczek-v4-128k": {
+      "bzp50_tokens": 199057,
+      "bzp50_nfd_tokens": 215400,
+      "ratio_nfd": 1.0821,
+      "ratio_nfc_of_nfd": 1.0,
+      "pangram_nfc": 8,
+      "pangram_nfd": 9
+    }
+  },
+  "ocr": {
+    "tokenizatorex-2.2-32k": {
+      "ratio": 1.0051,
+      "tokens": 230684
+    },
+    "tokenizatorex-2.2-24k": {
+      "ratio": 1.0046,
+      "tokens": 246168
+    },
+    "tokenizatorex-2.2-16k": {
+      "ratio": 1.0043,
+      "tokens": 268103
+    },
+    "V0-32k": {
+      "ratio": 1.0054,
+      "tokens": 215790
+    },
+    "slayer-v9.1-64k": {
+      "ratio": 1.0027,
+      "tokens": 229953
+    },
+    "slayer-v9.2-64k": {
+      "ratio": 1.0027,
+      "tokens": 226894
+    },
+    "slayer-v11.1-64k-bpe": {
+      "ratio": 1.0023,
+      "tokens": 252260
+    },
+    "slayer-v10-128k-pathpiece": {
+      "ratio": 1.003,
+      "tokens": 201286
+    },
+    "ponczek-v4-128k": {
+      "ratio": 1.0035,
+      "tokens": 199744
+    }
+  },
+  "roundtrip": {
+    "tokenizatorex-2.2-32k": {
+      "exact": 45,
+      "nfc": 45,
+      "of": 50
+    },
+    "tokenizatorex-2.2-24k": {
+      "exact": 45,
+      "nfc": 45,
+      "of": 50
+    },
+    "tokenizatorex-2.2-16k": {
+      "exact": 45,
+      "nfc": 45,
+      "of": 50
+    },
+    "V0-32k": {
+      "exact": 50,
+      "nfc": 49,
+      "of": 50
+    },
+    "slayer-v9.1-64k": {
+      "exact": 50,
+      "nfc": 49,
+      "of": 50
+    },
+    "slayer-v9.2-64k": {
+      "exact": 49,
+      "nfc": 50,
+      "of": 50
+    },
+    "slayer-v11.1-64k-bpe": {
+      "exact": 50,
+      "nfc": 49,
+      "of": 50
+    },
+    "slayer-v10-128k-pathpiece": {
+      "exact": 50,
+      "nfc": 49,
+      "of": 50
+    },
+    "ponczek-v4-128k": {
+      "exact": 50,
+      "nfc": 49,
+      "of": 50
+    }
+  },
+  "speed": {
+    "tokenizatorex-2.2-32k": {
+      "mb_per_s_median_bzp100": 1.288
+    },
+    "tokenizatorex-2.2-24k": {
+      "mb_per_s_median_bzp100": 1.518
+    },
+    "tokenizatorex-2.2-16k": {
+      "mb_per_s_median_bzp100": 1.28
+    },
+    "V0-32k": {
+      "mb_per_s_median_bzp100": 3.488
+    },
+    "slayer-v9.1-64k": {
+      "mb_per_s_median_bzp100": 3.273
+    },
+    "slayer-v9.2-64k": {
+      "mb_per_s_median_bzp100": 3.175
+    },
+    "slayer-v11.1-64k-bpe": {
+      "mb_per_s_median_bzp100": 2.587
+    },
+    "slayer-v10-128k-pathpiece": {
+      "mb_per_s_median_bzp100": 1.701
+    },
+    "ponczek-v4-128k": {
+      "mb_per_s_median_bzp100": 3.721
+    }
+  },
+  "native_nonnfc_bzp": {
+    "docs": 5,
+    "of": 800
+  },
+  "lata_koszt": {
+    "tokenizatorex-2.2-32k": {
+      "min": 6,
+      "max": 6,
+      "all_equal": true,
+      "per_year": {
+        "2015": 6,
+        "2016": 6,
+        "2017": 6,
+        "2018": 6,
+        "2019": 6,
+        "2020": 6,
+        "2021": 6,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "tokenizatorex-2.2-24k": {
+      "min": 6,
+      "max": 6,
+      "all_equal": true,
+      "per_year": {
+        "2015": 6,
+        "2016": 6,
+        "2017": 6,
+        "2018": 6,
+        "2019": 6,
+        "2020": 6,
+        "2021": 6,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "tokenizatorex-2.2-16k": {
+      "min": 6,
+      "max": 6,
+      "all_equal": true,
+      "per_year": {
+        "2015": 6,
+        "2016": 6,
+        "2017": 6,
+        "2018": 6,
+        "2019": 6,
+        "2020": 6,
+        "2021": 6,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "V0-32k": {
+      "min": 4,
+      "max": 6,
+      "all_equal": false,
+      "per_year": {
+        "2015": 4,
+        "2016": 4,
+        "2017": 4,
+        "2018": 4,
+        "2019": 4,
+        "2020": 6,
+        "2021": 4,
+        "2022": 4,
+        "2023": 4,
+        "2024": 5,
+        "2025": 5,
+        "2026": 5,
+        "2027": 5,
+        "2028": 5,
+        "2029": 5,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "slayer-v9.1-64k": {
+      "min": 7,
+      "max": 7,
+      "all_equal": true,
+      "per_year": {
+        "2015": 7,
+        "2016": 7,
+        "2017": 7,
+        "2018": 7,
+        "2019": 7,
+        "2020": 7,
+        "2021": 7,
+        "2022": 7,
+        "2023": 7,
+        "2024": 7,
+        "2025": 7,
+        "2026": 7,
+        "2027": 7,
+        "2028": 7,
+        "2029": 7,
+        "2030": 7,
+        "2031": 7,
+        "2032": 7,
+        "2033": 7,
+        "2034": 7,
+        "2035": 7
+      }
+    },
+    "slayer-v9.2-64k": {
+      "min": 6,
+      "max": 6,
+      "all_equal": true,
+      "per_year": {
+        "2015": 6,
+        "2016": 6,
+        "2017": 6,
+        "2018": 6,
+        "2019": 6,
+        "2020": 6,
+        "2021": 6,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "slayer-v11.1-64k-bpe": {
+      "min": 6,
+      "max": 6,
+      "all_equal": true,
+      "per_year": {
+        "2015": 6,
+        "2016": 6,
+        "2017": 6,
+        "2018": 6,
+        "2019": 6,
+        "2020": 6,
+        "2021": 6,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "slayer-v10-128k-pathpiece": {
+      "min": 6,
+      "max": 6,
+      "all_equal": true,
+      "per_year": {
+        "2015": 6,
+        "2016": 6,
+        "2017": 6,
+        "2018": 6,
+        "2019": 6,
+        "2020": 6,
+        "2021": 6,
+        "2022": 6,
+        "2023": 6,
+        "2024": 6,
+        "2025": 6,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    },
+    "ponczek-v4-128k": {
+      "min": 4,
+      "max": 6,
+      "all_equal": false,
+      "per_year": {
+        "2015": 4,
+        "2016": 4,
+        "2017": 4,
+        "2018": 5,
+        "2019": 5,
+        "2020": 5,
+        "2021": 5,
+        "2022": 5,
+        "2023": 5,
+        "2024": 5,
+        "2025": 5,
+        "2026": 6,
+        "2027": 6,
+        "2028": 6,
+        "2029": 6,
+        "2030": 6,
+        "2031": 6,
+        "2032": 6,
+        "2033": 6,
+        "2034": 6,
+        "2035": 6
+      }
+    }
+  }
+}
