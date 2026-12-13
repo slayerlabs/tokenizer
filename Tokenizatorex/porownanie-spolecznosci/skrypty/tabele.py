@@ -1,8 +1,12 @@
-"""Tabele z wyniki.json (Markdown). Użycie: python -I skrypty/tabele.py > tabele.md
+"""Tabele z wyniki.json + wyniki_hf.json (Markdown). Użycie: python -I skrypty/tabele.py > tabele.md
 
 Grupy po rozmiarze słownika: <=32k (do 33 000), 64k (33 001 - 70 000), 96k i więcej.
 "PL dynaword (9)" = suma bajtów / suma tokenów po 9 domenach zestawu głównego.
 "zestaw główny" (round-trip, utracone bajty, tokeny-bajty) = 9 domen dynaword + PL/EN SIB-200 + kod Python + kod C.
+
+Od TOK-HF-R tabele obejmują też 8 zgłoszeń konkursowych HF PiotrSty z wyniki_hf.json
+(rewizje z leaderboard.json); wiersze starego katalogu PiotrS/Hipek (PR #39, NFKC)
+są oznaczone jako stara wersja z zajęć. Liczby wyłącznie z plików wyników.
 """
 import json
 import os
@@ -12,6 +16,12 @@ sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(R, "wyniki.json"), encoding="utf-8"))
 T = W["tokenizery"]
+_HF_PATH = os.path.join(R, "wyniki_hf.json")
+WHF = json.load(open(_HF_PATH, encoding="utf-8")) if os.path.exists(_HF_PATH) else {"tokenizery": {}}
+HF_T = WHF.get("tokenizery", {})
+HF_IDS = list(HF_T.keys())
+T_ALL = dict(T)
+T_ALL.update(HF_T)
 KORP = W["meta"]["korpusy"]
 DYN9 = [k for k, v in KORP.items() if k.startswith("PL_dynaword_") and v["zestaw"] == "glowny"]
 GLOWNY = DYN9 + ["PL_sib200", "EN_sib200", "KOD_python", "KOD_c"]
@@ -26,7 +36,7 @@ def agg(t, keys, a="bajty", b="tokeny"):
 
 
 def row(tid):
-    t = T[tid]
+    t = T_ALL[tid]
     k = t["korpusy"]
     docs = sum(k[c]["dokumenty"] for c in GLOWNY)
     rt = sum(k[c]["roundtrip_dokladny"] for c in GLOWNY)
@@ -44,10 +54,13 @@ def row(tid):
         "cyf": t["cyfry"]["losowe_3000"]["cyfr_na_token"], "nfd": t["nfd"]["stosunek_nfd"] - 1,
         "parytet": k["PL_sib200"]["tokeny"] / k["EN_sib200"]["tokeny"],
         "rola": t["rola"], "autor": t["autor"], "pr": t["pr"],
+        "zrodlo": t.get("zrodlo"), "sciezka": t.get("sciezka"),
+        "hf": tid in HF_T,
+        "stary_hipek": (t.get("sciezka") or "").startswith("PiotrS/Hipek/"),
     }
 
 
-ROWS = {tid: row(tid) for tid in T}
+ROWS = {tid: row(tid) for tid in T_ALL}
 
 
 def grupa(v):
@@ -55,6 +68,10 @@ def grupa(v):
 
 
 def skad(r):
+    if r.get("hf"):
+        return "PR #%d — zgłoszenie konkursowe (HF, rewizja z leaderboard.json)" % r["pr"]
+    if r.get("stary_hipek"):
+        return "PR #%d — stara wersja z zajęć (NFKC)" % r["pr"]
     if r["pr"]:
         return "PR #%d" % r["pr"]
     return {"oficjalny": "HF SlayerLab", "nasz": "nasz (HF)", "folder w main": "main"}.get(r["rola"], r["rola"])
@@ -107,7 +124,7 @@ def tabela_cyfr(ids):
            "losowe liczby: 4 / 7 / 10 / 12 cyfr (śr. tokenów) |",
            "|---|---|---|---|---|---|---|---|"]
     for tid in ids:
-        t = T[tid]
+        t = T_ALL[tid]
         p = t["cyfry"]["proby"]
         y = t["cyfry"]["lata_1900_2099"]
 
@@ -148,7 +165,7 @@ def main():
         print(tabela_tech(wiersze(g)))
         print()
     print("### Cyfry\n")
-    print(tabela_cyfr([t for t in T if t != "pOnczek-v3-128k-HF"]))
+    print(tabela_cyfr([t for t in T_ALL if t != "pOnczek-v3-128k-HF"]))
     print("\n### Niezmierzone\n")
     print(niezmierzone())
 

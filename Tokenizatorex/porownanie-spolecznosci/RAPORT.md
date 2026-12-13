@@ -1,8 +1,9 @@
 # Tokenizery społeczności Slayera: niezależny pomiar na tych samych tekstach
 
 Data pomiaru: 2026-12-12. Biblioteka `tokenizers` 0.23.3, Python 3.12.10, laptop, sam procesor.
-Zmierzone: **67 plików tokenizerów** (w tym kandydaci z PR #36–#44, oficjalne Slayer v9.1/v9.2/v10/v11.1, pOnczek v4
-i nasz TOKENIZATOREX 2.2.1). Niezmierzone: **30 plików** w formacie własnym autorów (lista na końcu).
+Zmierzone: **75 plików tokenizerów** (w tym kandydaci z PR #36–#44, oficjalne Slayer v9.1/v9.2/v10/v11.1, pOnczek v4,
+nasz TOKENIZATOREX 2.2.1 oraz 8 zgłoszeń konkursowych HF PiotrSty z `wyniki_hf.json`, rewizje z leaderboard.json).
+Niezmierzone: **30 plików** w formacie własnym autorów (lista na końcu).
 
 To jest pomiar **samej kompresji i cech technicznych**. Nie trenowaliśmy żadnego modelu, więc raport nie mówi,
 z którym tokenizerem model będzie lepszy.
@@ -14,14 +15,17 @@ z którym tokenizerem model będzie lepszy.
 - **Większy słownik daje więcej bajtów na token i to jest normalne.** Dlatego porównujemy w trzech grupach:
   do 32k, 64k, 96k i więcej. Porównanie 32k z 128k wprost nie ma sensu.
 - **Grupa 64k (najwięcej kandydatów):** po polsku najwięcej bajtów na token ma `Ania-tokv2-F3-clT` (4,82),
-  potem `pOnczek-v3-64k` (4,74) i oficjalny `Slayer-v9.2-64k` (4,64).
+  potem zgłoszenie konkursowe HF `slayer-tokenizer-superbpe-64k` (4,79) i `pOnczek-v3-64k` (4,74).
+  Oficjalny `Slayer-v9.2-64k` ma 4,64.
   Po angielsku `Ania-tokv2-F2/F1` (6,17 / 6,14), w kodzie oficjalny `Slayer-v11.1-64k`
   (4,45 Python, 4,06 C), a z kandydatów PR `pOnczek-v3-64k` (4,32 Python) i `GregA-v6.0c-64k` (3,60 C).
-- **Grupa 96k+:** z kandydatów PR najlepszy po polsku i angielsku jest `pOnczek-v3-128k` (5,31 / 6,11).
-  Po polsku wyżej są tylko oficjalne `pOnczek-v4-128k`, `Slayer-v10-128k` i `Slayer-v10-256k` (ten ostatni ma dwa razy większy słownik).
-- **Hipek (PR #39) gubi znaki nowej linii** przy wczytaniu biblioteką `tokenizers`: w słowniku nie ma tokenu `\n`.
-  Round-trip 80,1% dokumentów, 0/800 ogłoszeń BZP. Jego liczby kompresji są przez to trochę zawyżone
-  (oznaczone gwiazdką). Zaleta potwierdzona: kara NFD 0%.
+- **Grupa 96k+:** z kandydatów PR (bez zgłoszeń HF) najlepszy po polsku i angielsku jest `pOnczek-v3-128k` (5,31 / 6,11).
+  Po polsku wyżej są oficjalne `pOnczek-v4-128k`, `Slayer-v10-128k` i `Slayer-v10-256k` (ten ostatni ma dwa razy większy słownik)
+  oraz zgłoszenia konkursowe HF PiotrSty, z `HIP-tokenizer` (6,05) na czele.
+- **Stara wersja Hipka z katalogu `PiotrS/Hipek` (PR #39, NFKC) gubi znaki nowej linii** przy wczytaniu biblioteką `tokenizers`: w słowniku nie ma tokenu `\n`.
+  Round-trip 80,1% dokumentów, 0/800 ogłoszeń BZP. Jej liczby kompresji są przez to trochę zawyżone
+  (oznaczone gwiazdką). Zaleta starej wersji potwierdzona: kara NFD 0%.
+  Zgłoszenia konkursowe HF PiotrSty mają token nowej linii i round-trip 100,0% na zestawie głównym (szczegóły niżej, sekcja korekt).
 - **Nasz TOKENIZATOREX 2.2-32k** jest najlepszy po polsku w grupie do 32k (4,58) i po polsku jest na poziomie
   tokenizerów 64k (v9.1: 4,57). Po angielsku i w kodzie przegrywa mniej więcej dwukrotnie z każdym tokenizerem
   mieszanym (2,71 EN, 1,77 Python). Z tokenizerami 128k po polsku też przegrywa i to jest w porządku: ma cztery razy mniejszy słownik.
@@ -40,7 +44,7 @@ Zmierzone (plik wczytuje się przez `tokenizers.Tokenizer.from_file`, bez kodu a
 | #41 | Aleksander O (pOnczek) | v3: 32k, 64k, 128k (plik 128k z repo i z HF `SlayerLab/pOnczek-v3-128k` to ten sam plik, SHA-256 zgodne) |
 | #37 | Arek | Slayer v9-64k |
 | #38 | Kuba | tok64k |
-| #39 | PiotrS | Hipek 128k, 200k, 256k |
+| #39 | PiotrS | Hipek 128k, 200k, 256k (stara wersja z zajęć, NFKC); zgłoszenie konkursowe HF PiotrSty: slayer-tokenizer-superbpe 32k, 64k, 128k, 256k, HIP-tokenizer, HIP-tokenizer-128k, HIP-BEAT, HIP-BEAT-256k (rewizje z leaderboard.json) |
 | #42 | GregA | v6.0c: 64k, 128k |
 | #43 | dariosl | Aciciapla v0.2: 64k, 64k-ns, 128k, 128k-ns |
 | #44 | Ania | tokv2: F0-cl, F1-cl, F2-kur40dr, F3-clT (wszystkie 64k) |
@@ -55,7 +59,7 @@ kodu autorów, więc mają wpis „nie zmierzono: wymaga własnego kodu". Pełna
 Poza zakresem tego raportu: otwarte PR #25–#30 (nie były na liście) i foldery bez pliku tokenizera (piotr).
 
 Pliki pobrane publicznie, bez logowania: z GitHuba ze stałych commitów, z Hugging Face ze stałych rewizji.
-Źródło, rewizja i SHA-256 każdego pliku: `zrodla.json`.
+Źródło, rewizja i SHA-256 każdego pliku: `zrodla.json` i dla zgłoszeń HF `zrodla_hf.json` (rewizje z leaderboard.json).
 
 ## Teksty
 
@@ -114,8 +118,8 @@ Nie liczyliśmy przedziałów ufności; przy próbkach po ok. 130 KB na domenę 
 ## Wyniki
 
 Bajty na token, więcej = mniej tokenów. **Pogrubienie** = najwyższa wartość w tabeli. Wiersze od najlepszego po polsku (dynaword).
-Gwiazdka `*` = tokenizer gubi część bajtów, patrz druga tabela. W tych tabelach są kandydaci z PR, oficjalne i nasze;
-starsze tokenizery z folderów `main` są w osobnej sekcji niżej.
+Gwiazdka `*` = tokenizer gubi część bajtów, patrz druga tabela. W tych tabelach są kandydaci z PR, oficjalne, nasze
+i zgłoszenia konkursowe HF PiotrSty (z adnotacją w kolumnie „skąd”); starsze tokenizery z folderów `main` są w osobnej sekcji niżej.
 
 ### Słownik do 32k
 
@@ -123,7 +127,8 @@ starsze tokenizery z folderów `main` są w osobnej sekcji niżej.
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | TOKENIZATOREX-2.2-32k | nasz (HF) | 32 000 | **4,58** | **5,35** | 2,71 | 1,77 | 1,61 | **5,00** |
 | TOKENIZATOREX-2.2-24k | nasz (HF) | 24 000 | 4,37 | 5,02 | 2,61 | 1,73 | 1,58 | 4,69 |
-| Slayer-v10-32k-PP | HF SlayerLab | 32 768 | 4,20 | 4,77 | **4,90** | 3,90 | **3,37** | 4,46 |
+| slayer-tokenizer-superbpe-32k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 32 732 | 4,27 | 4,87 | **4,99** | 2,50 | 2,11 | 4,68 |
+| Slayer-v10-32k-PP | HF SlayerLab | 32 768 | 4,20 | 4,77 | 4,90 | 3,90 | **3,37** | 4,46 |
 | pOnczek-v3-32k | PR #41 | 32 768 | 4,16 | 4,50 | 4,83 | **3,97** | 3,28 | 4,41 |
 | TOKENIZATOREX-2.2-16k | nasz (HF) | 16 000 | 4,01 | 4,58 | 2,43 | 1,66 | 1,54 | 4,30 |
 
@@ -131,20 +136,22 @@ starsze tokenizery z folderów `main` są w osobnej sekcji niżej.
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | TOKENIZATOREX-2.2-32k | BPE | NFC + zamiana spacji Unicode | 1 | 96,6% | 96,6% | 0,12% | 0,98% | 2,60 | +0,0% | 0,572 |
 | TOKENIZATOREX-2.2-24k | BPE | NFC + zamiana spacji Unicode | 1 | 96,6% | 96,6% | 0,12% | 0,94% | 2,60 | +0,0% | 0,589 |
+| slayer-tokenizer-superbpe-32k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,93% | 1,77 | +65,7% | 1,160 |
 | Slayer-v10-32k-PP | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,46% | 1,70 | +63,5% | 1,161 |
 | pOnczek-v3-32k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,49% | 2,22 | +9,8% | 1,213 |
 | TOKENIZATOREX-2.2-16k | BPE | NFC + zamiana spacji Unicode | 1 | 96,6% | 96,6% | 0,12% | 0,94% | 2,60 | +0,0% | 0,600 |
 
-TOKENIZATOREX jest tu jedynym tokenizerem tylko polskim, pozostałe dwa są mieszane (PL + EN + kod). Stąd obraz:
+TOKENIZATOREX jest tu jedynym tokenizerem tylko polskim, pozostałe są mieszane (PL + EN + kod), w tym nowe zgłoszenie HF superbpe-32k. Stąd obraz:
 u nas najwięcej po polsku, u nich dużo więcej po angielsku i w kodzie. `pOnczek-v3-32k` ma najlepszy wynik w Pythonie w tej grupie.
 
 ### Słownik 64k
 
 | tokenizer | skąd | słownik | PL dynaword (9) | PL FLORES | EN FLORES | kod Python | kod C | BZP |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Ania-tokv2-F3-clT | PR #44 | 65 536 | **4,82** | **5,57** | 5,60 | 4,13 | 3,48 | 4,84 |
+| Ania-tokv2-F3-clT | PR #44 | 65 536 | **4,82** | 5,57 | 5,60 | 4,13 | 3,48 | 4,84 |
+| slayer-tokenizer-superbpe-64k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 63 964 | 4,79 | **5,61** | 5,60 | 3,26 | 2,69 | **5,30** |
 | pOnczek-v3-64k | PR #41 | 65 536 | 4,74 | 5,23 | 5,47 | 4,32 | 3,51 | 5,04 |
-| Slayer-v9.2-64k | HF SlayerLab | 65 536 | 4,64 | 5,32 | 5,51 | 4,27 | 3,64 | **5,08** |
+| Slayer-v9.2-64k | HF SlayerLab | 65 536 | 4,64 | 5,32 | 5,51 | 4,27 | 3,64 | 5,08 |
 | Ania-tokv2-F0-cl | PR #44 | 65 536 | 4,59 | 5,15 | 5,34 | 4,16 | 3,52 | 4,62 |
 | pOnczek-v1-64k | PR #36 | 65 536 | 4,59 | 5,21 | 5,45 | 4,26 | 3,45 | 4,90 |
 | Slayer-v9.1-64k | HF SlayerLab | 65 536 | 4,57 | 5,25 | 5,48 | 4,26 | 3,64 | 5,01 |
@@ -162,6 +169,7 @@ u nas najwięcej po polsku, u nich dużo więcej po angielsku i w kodzie. `pOncz
 | tokenizer | model | normalizacja | tokeny specjalne | round-trip dokładny | round-trip po NFC | bajty zgubione/zmienione | tokeny-bajty | cyfr na token | kara NFD | tokeny PL/EN (FLORES) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Ania-tokv2-F3-clT | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,34% | 2,60 | +77,1% | 1,138 |
+| slayer-tokenizer-superbpe-64k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,88% | 2,04 | +77,2% | 1,130 |
 | pOnczek-v3-64k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,34% | 2,30 | +9,7% | 1,184 |
 | Slayer-v9.2-64k | BPE | NFC | 256 | 100,0% | 100,0% | 0,00% | 0,27% | 2,60 | +0,0% | 1,172 |
 | Ania-tokv2-F0-cl | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,24% | 2,60 | +70,0% | 1,173 |
@@ -184,19 +192,25 @@ W tej grupie są słowniki od 98 tys. do 262 tys. tokenów, więc i tu większy 
 
 | tokenizer | skąd | słownik | PL dynaword (9) | PL FLORES | EN FLORES | kod Python | kod C | BZP |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Slayer-v10-256k-PP | HF SlayerLab | 262 144 | **5,82** | **7,02** | **6,67** | 4,76 | 4,20 | **6,29** |
+| HIP-tokenizer | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 262 089 | **6,05** | **7,26** | 6,82 | 4,22 | 3,57 | – |
+| HIP-BEAT-256k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 262 144 | 6,03 | 7,20 | **6,93** | 4,32 | 3,66 | **6,65** |
+| slayer-tokenizer-superbpe-256k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 262 089 | 5,93 | 7,16 | 6,73 | 4,11 | 3,50 | 6,58 |
+| Slayer-v10-256k-PP | HF SlayerLab | 262 144 | 5,82 | 7,02 | 6,67 | 4,76 | 4,20 | 6,29 |
+| HIP-tokenizer-128k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 131 017 | 5,51 | 6,52 | 6,25 | 3,96 | 3,38 | – |
+| HIP-BEAT | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 131 072 | 5,42 | 6,41 | 6,11 | 3,66 | 3,04 | 5,66 |
+| slayer-tokenizer-superbpe-128k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 131 017 | 5,40 | 6,41 | 6,15 | 3,85 | 3,32 | 6,01 |
 | pOnczek-v4-128k | HF SlayerLab | 131 072 | 5,38 | 6,22 | 6,02 | **4,94** | 3,92 | 5,77 |
 | Slayer-v10-128k-PP | HF SlayerLab | 131 072 | 5,32 | 6,26 | 6,12 | 4,52 | 3,92 | 5,72 |
 | pOnczek-v3-128k | PR #41 | 131 072 | 5,31 | 6,01 | 6,11 | 4,61 | 3,72 | 5,68 |
-| Hipek-256k* | PR #39 | 256 000 | 5,18 | 5,89 | 5,02 | 3,65 | 3,12 | 5,40 |
+| Hipek-256k* | PR #39 — stara wersja z zajęć (NFKC) | 256 000 | 5,18 | 5,89 | 5,02 | 3,65 | 3,12 | 5,40 |
 | pOnczek-v1-128k | PR #36 | 131 072 | 5,16 | 6,01 | 6,10 | 4,54 | 3,63 | 5,51 |
 | Slayer-v9.1-128k | HF SlayerLab | 131 072 | 5,13 | 6,06 | 6,08 | 4,52 | 3,93 | 5,62 |
-| Hipek-200k* | PR #39 | 200 000 | 5,09 | 5,77 | 4,98 | 3,56 | 3,04 | 5,33 |
+| Hipek-200k* | PR #39 — stara wersja z zajęć (NFKC) | 200 000 | 5,09 | 5,77 | 4,98 | 3,56 | 3,04 | 5,33 |
 | Slayer-v11.1-128k-PP | HF SlayerLab | 131 072 | 5,01 | 5,86 | 5,82 | 4,74 | **4,31** | 5,07 |
 | GregA-v6.0c-128k | PR #42 | 131 072 | 4,98 | 5,74 | 5,79 | 4,46 | 3,86 | 5,14 |
 | pOnczek-v1-96k | PR #36 | 98 304 | 4,93 | 5,69 | 5,83 | 4,42 | 3,56 | 5,29 |
 | Slayer-v11.1-128k-BPE | HF SlayerLab | 131 072 | 4,92 | 5,76 | 5,74 | 4,67 | 4,24 | 5,03 |
-| Hipek-128k* | PR #39 | 128 000 | 4,88 | 5,52 | 4,90 | 3,43 | 2,87 | 5,19 |
+| Hipek-128k* | PR #39 — stara wersja z zajęć (NFKC) | 128 000 | 4,88 | 5,52 | 4,90 | 3,43 | 2,87 | 5,19 |
 | Slayer-v11.1-96k-PP | HF SlayerLab | 98 304 | 4,81 | 5,57 | 5,61 | 4,63 | 4,22 | 4,91 |
 | Aciciapla-v0.2-128k | PR #43 | 131 072 | 4,81 | 6,04 | 5,74 | 4,29 | 3,48 | 5,06 |
 | Slayer-v11.1-96k-BPE | HF SlayerLab | 98 304 | 4,72 | 5,47 | 5,53 | 4,55 | 4,15 | 4,87 |
@@ -204,7 +218,13 @@ W tej grupie są słowniki od 98 tys. do 262 tys. tokenów, więc i tu większy 
 
 | tokenizer | model | normalizacja | tokeny specjalne | round-trip dokładny | round-trip po NFC | bajty zgubione/zmienione | tokeny-bajty | cyfr na token | kara NFD | tokeny PL/EN (FLORES) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| HIP-tokenizer | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,35% | 2,42 | +88,3% | 1,063 |
+| HIP-BEAT-256k | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,36% | 2,36 | +99,6% | 1,090 |
+| slayer-tokenizer-superbpe-256k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,35% | 2,32 | +87,9% | 1,063 |
 | Slayer-v10-256k-PP | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,07% | 2,39 | +73,8% | 1,075 |
+| HIP-tokenizer-128k | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,57% | 2,61 | +90,4% | 1,085 |
+| HIP-BEAT | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,72% | 2,42 | +75,2% | 1,078 |
+| slayer-tokenizer-superbpe-128k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,56% | 2,32 | +89,5% | 1,087 |
 | pOnczek-v4-128k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,23% | 2,31 | +8,5% | 1,097 |
 | Slayer-v10-128k-PP | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,16% | 2,33 | +75,5% | 1,107 |
 | pOnczek-v3-128k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,21% | 2,31 | +9,4% | 1,151 |
@@ -266,20 +286,42 @@ Jak tokenizer dzieli liczby (`¦` = granica tokenu, `␣` = spacja).
 | TOKENIZATOREX-2.2-16k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1¦␣234¦␣567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 2 | 2,00 / 3,00 / 4,00 / 4,00 |
 | TOKENIZATOREX-2.2-24k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1¦␣234¦␣567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 2 | 2,00 / 3,00 / 4,00 / 4,00 |
 | TOKENIZATOREX-2.2-32k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1¦␣234¦␣567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 2 | 2,00 / 3,00 / 4,00 / 4,00 |
+| slayer-tokenizer-superbpe-32k | `20¦24` | `12¦3¦45¦67` | `12¦3¦45¦6¦78¦90` | `1¦␣23¦4¦␣56¦7¦,¦89¦␣zł` | `20¦24¦-01¦-19` | 1–2 | 2,25 / 3,93 / 5,56 / 6,64 |
+| slayer-tokenizer-superbpe-64k | `20¦24` | `123¦45¦67` | `123¦45¦6¦78¦90` | `1¦␣¦234¦␣56¦7¦,¦89¦␣zł` | `20¦24¦-01¦-19` | 1–2 | 2,07 / 3,41 / 4,72 / 5,66 |
+| slayer-tokenizer-superbpe-128k | `2¦024` | `123¦45¦67` | `123¦45¦67¦890` | `1␣¦234¦␣¦567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,98 / 3,00 / 4,25 / 5,06 |
+| slayer-tokenizer-superbpe-256k | `2¦024` | `123¦45¦67` | `123¦45¦67¦890` | `1␣¦234¦␣¦567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,97 / 2,99 / 4,23 / 5,05 |
+| HIP-tokenizer | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1␣¦234¦␣5¦67,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,97 / 2,98 / 3,95 / 4,33 |
+| HIP-tokenizer-128k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1␣¦234¦␣56¦7,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,98 / 2,99 / 3,96 / 4,00 |
+| HIP-BEAT | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1␣¦234¦␣5¦67,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,97 / 2,98 / 3,96 / 4,33 |
+| HIP-BEAT-256k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1¦␣234¦␣5¦67,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,98 / 2,98 / 3,95 / 4,40 |
 
 Trzy style: (1) stałe grupy po trzy cyfry od prawej (Slayer v9.x, Arek v9, GregA v6.0c, Ania tokv2, TOKENIZATOREX), rok zawsze 2 tokeny;
-(2) każda cyfra osobno (Kuba, Aciciapla), rok zawsze 4 tokeny; (3) bez reguły dla cyfr, podział wynika ze statystyki BPE (pOnczek):
+(2) każda cyfra osobno (Kuba, Aciciapla), rok zawsze 4 tokeny; (3) bez reguły dla cyfr, podział wynika ze statystyki BPE (pOnczek i zgłoszenia HF PiotrSty):
 częste liczby jak `2024` to jeden token, ale rzadkie rozpadają się nieregularnie (`1234567` → `12345¦67`).
 Hipek grupuje po trzy od lewej (`202¦4`). Kwota `1 234 567,89 zł` to 6 tokenów w TOKENIZATOREX (spacja sklejona z grupą cyfr), 7–8 w oficjalnych Slayer
 i 8 lub więcej u kandydatów z PR, bo spacja między grupami jest osobnym tokenem.
+
+## Korekta po uwagach autorów
+
+- **Hipek (PiotrS, PR #39):** najpierw zmierzono starą wersję z katalogu `PiotrS/Hipek` (NFKC, w tabelach wyżej: „stara wersja z zajęć”):
+  round-trip 80,1% na zestawie głównym, 1,51% bajtów zgubionych/zmienionych i kara NFD +0,0%.
+  Teraz obok niej są zgłoszenia konkursowe HF PiotrSty (8 plików, rewizje z leaderboard.json): wszystkie mają token nowej linii `Ċ`,
+  round-trip 100,0% na zestawie głównym i 0,00% bajtów zgubionych/zmienionych, ale bez normalizatora, więc kara NFD to
+  +65,7%…+99,6% zamiast 0,0% starej wersji. Po polsku (PL dynaword) nowe 128k mają 5,40–5,51
+  wobec starego Hipek-128k 4,88; nowe 256k 5,93–6,05 wobec 5,18.
+  Dla `HIP-tokenizer` i `HIP-tokenizer-128k` kolumna BZP ma kreskę (błąd kodowania 7 dokumentów BZP; szczegóły w `RAPORT_HF_HIPEK.md`).
+- **GregA v6.0c (PR #42):** to analiza „co by było”, nie wynik pliku autora. Plik autora bez normalizatora ma karę NFD
+  +56,4% (64k) i +57,2% (128k); kopia tego pliku z dodanym normalizatorem NFC
+  (tylko w pamięci, plik autora bez zmian) ma karę NFD +0,0% / +0,0%
+  przy tym samym rozmiarze słownika. Na tekstach już w NFC liczby tokenów się nie zmieniają. Szczegóły: `RAPORT_HF_HIPEK.md`.
 
 ## Mocne strony każdego autora
 
 Kolejność według numerów PR. Porównania zawsze w obrębie grupy słownika.
 
 **pOnczek (Aleksander O; PR #36, #40, #41).**
-- `pOnczek-v3-128k` to najlepszy kandydat z PR w grupie 96k+: PL 5,31, EN 6,11, BZP 5,68.
-- `pOnczek-v3-64k`: drugi po polsku w grupie 64k (4,74), drugi na BZP (5,04) i najlepszy z kandydatów PR w Pythonie (4,32).
+- `pOnczek-v3-128k` to najlepszy kandydat z PR (bez zgłoszeń HF) w grupie 96k+: PL 5,31, EN 6,11, BZP 5,68.
+- `pOnczek-v3-64k`: trzeci po polsku w połączonej grupie 64k (4,74; za Anią F3 i HF superbpe-64k), trzeci na BZP (5,04) i najlepszy z kandydatów PR w Pythonie (4,32).
 - `pOnczek-v3-32k`: najlepszy Python w grupie do 32k (3,97) przy dobrym angielskim (4,83).
 - Widać postęp między wersjami 64k: PL 4,59 (v1) → 4,55 (v2) → 4,74 (v3), Python 4,26 → 4,29 → 4,32.
 - Wszystkie wersje: round-trip 100%, niska kara NFD (ok. +9–10%).
@@ -293,14 +335,14 @@ Kolejność według numerów PR. Porównania zawsze w obrębie grupy słownika.
 - Kompresja w środku grupy 64k (PL 4,50); nowsze oficjalne v9.1 i v9.2 są o 1,5–3% wyżej.
 
 **Kuba tok64k (PR #38).**
-- Drugi wynik w grupie 64k na polskim FLORES (5,44), zaraz za `Ania-tokv2-F3-clT`. Nasza liczba jest bliska tej z README autora (5,47 na FLORES dev).
+- Trzeci wynik w połączonej grupie 64k na polskim FLORES (5,44), za zgłoszeniem HF `slayer-tokenizer-superbpe-64k` (5,61) i `Ania-tokv2-F3-clT`. Nasza liczba jest bliska tej z README autora (5,47 na FLORES dev).
 - Jeden z najrówniejszych PL/EN: 1,101 tokenu polskiego na angielski.
 - Cyfry zawsze pojedynczo. To świadomy wybór (arytmetyka, oszczędność słownika), który kosztuje na tekstach z wieloma liczbami: BZP 4,79.
 - Round-trip 100%.
-- Do sprawdzenia przez autora: najwyższy w grupie 64k odsetek tokenów-bajtów (0,76%), czyli znaki spoza słownika (obce alfabety) rozbijane na bajty.
+- Do sprawdzenia przez autora: drugi najwyższy w połączonej grupie 64k odsetek tokenów-bajtów (0,76%; najwyższe ma HF superbpe-64k, 0,88%), czyli znaki spoza słownika (obce alfabety) rozbijane na bajty.
   Przy polskim, angielskim i kodzie nie ma to znaczenia.
 
-**Hipek (PiotrS; PR #39).**
+**Hipek — stara wersja z katalogu `PiotrS/Hipek` (PiotrS; PR #39, NFKC).**
 - Kara NFD 0% potwierdzona: normalizacja NFKC sprawia, że tekst w NFD kosztuje tyle samo tokenów.
 - Bardzo równy PL/EN: 0,965–1,004 tokenu polskiego na angielski (zdania FLORES nie mają nowych linii, więc ten wynik jest czysty).
 - Proste, czytelne grupowanie cyfr (do trzech, od lewej), rok zawsze 2 tokeny.
@@ -309,7 +351,7 @@ Kolejność według numerów PR. Porównania zawsze w obrębie grupy słownika.
   lekko zawyżona. README autora sam podaje round-trip 84% / 90%, więc to zgodne. NFKC dodatkowo zmienia znaki typu `²` → `2`, `…` → `...`.
   Prawdopodobnie wystarczy dodać pełny alfabet bajtów przy treningu.
 - Twierdzeń „PL BPB #1, EN BPB #1" nie sprawdzaliśmy, bo dotyczą sondy modelowej, a nie kompresji. W samej kompresji, na zdaniach FLORES (bez nowych linii, więc bez zawyżenia),
-  Hipek-128k ma 5,52 po polsku i 4,90 po angielsku; pozostałe tokenizery 128k mają 5,37–6,26 i 4,72–6,12.
+  Hipek-128k ma 5,52 po polsku i 4,90 po angielsku; pozostałe tokenizery 128k z pierwotnego zestawu mają 5,37–6,26 i 4,72–6,12.
 
 **GregA v6.0c (PR #42).**
 - Najlepszy kod C wśród kandydatów PR w obu grupach: 3,60 (64k) i 3,86 (128k); Python 4,21 / 4,46.
@@ -325,7 +367,7 @@ Kolejność według numerów PR. Porównania zawsze w obrębie grupy słownika.
 - Na tekstach z wieloma liczbami (prawo, BZP) pojedyncze cyfry kosztują: PL dynaword 4,39 przy FLORES 5,34.
 
 **Ania tokv2 (PR #44).**
-- `F3-clT` ma najwyższą polską kompresję w całej grupie 64k: 4,82 na dynaword i 5,57 na FLORES. Wobec jej własnej kontroli `F0-cl` (zwykłe BPE, te same dane i regex) to +4,9% po polsku
+- `F3-clT` ma najwyższą polską kompresję na dynaword w całej połączonej grupie 64k: 4,82 (na FLORES 5,57, za HF superbpe-64k 5,61). Wobec jej własnej kontroli `F0-cl` (zwykłe BPE, te same dane i regex) to +4,9% po polsku
   i +4,9% po angielsku przy prawie tym samym kodzie. Przycinanie z liczeniem użyć na korpusie z większym udziałem polskiego pomaga więc kompresji w obu językach.
 - `F1-cl` i `F2-kur40dr` mają najwyższą angielską kompresję w grupie 64k (6,14 i 6,17), wyższą niż większość tokenizerów 128k.
   Ceną jest polski (4,19); stosunek tokenów PL/EN 1,50.
@@ -334,21 +376,21 @@ Kolejność według numerów PR. Porównania zawsze w obrębie grupy słownika.
 - Autorka pisze, że w kodzie model wypada lepiej niż z v9.2; my mierzymy tylko kompresję i na naszej próbce kodu tokv2 (4,09–4,20 Python) nie jest powyżej v9.2 (4,27). To nie przeczy jej wynikowi, bo to inna miara.
 
 **Oficjalne Slayer i pOnczek v4 (punkt odniesienia).**
-- `Slayer-v9.2-64k`: najlepszy na BZP w grupie 64k (5,08), kara NFD 0% (NFC), round-trip po NFC 100%.
+- `Slayer-v9.2-64k`: najlepszy na BZP w grupie 64k wśród plików z pierwotnego zestawu (5,08; po włączeniu zgłoszeń HF wyżej jest `slayer-tokenizer-superbpe-64k` 5,30), kara NFD 0% (NFC), round-trip po NFC 100%.
 - `Slayer-v11.1` (BPE i PathPiece): najlepszy kod C w obu grupach i najlepszy Python w grupie 64k (Python 4,45, C 4,06); po polsku niżej niż v9.x.
-- `Slayer-v10-256k`: najwyższa kompresja ze wszystkich, przy największym słowniku. `pOnczek-v4-128k`: najlepszy polski (dynaword) i Python wśród słowników 128k.
+- `Slayer-v10-256k`: najwyższa kompresja wśród oficjalnych, przy największym słowniku; w połączonych tabelach po polsku wyżej są zgłoszenia HF `HIP-tokenizer` (6,05) i `HIP-BEAT-256k` (6,03). `pOnczek-v4-128k`: najlepszy Python wśród słowników 128k (4,94), a po polsku (5,38) wyżej są m.in. zgłoszenia HF 128k.
 
 ## Nasz TOKENIZATOREX 2.2.1 na tym tle
 
 - Słownik 16k–32k jest celowo mały (model ok. 150M do polskich ogłoszeń). Porównanie ma sens tylko w grupie do 32k.
 - W grupie do 32k po polsku jest pierwszy: 4,58 dynaword, 5,35 FLORES, 5,00 BZP. Wersja 24k (4,37) też jest przed tokenizerami mieszanymi 32k,
   wersja 16k (4,01) jest za nimi.
-- Po polsku wersja 32k jest na poziomie tokenizerów 64k (v9.1: 4,57 / 5,25), ale poniżej najlepszych 64k (4,82, 4,74) i wyraźnie poniżej najlepszych 128k (5,3–5,4).
+- Po polsku wersja 32k jest na poziomie tokenizerów 64k (v9.1: 4,57 / 5,25), ale poniżej najlepszych 64k (4,82, 4,74) i wyraźnie poniżej najlepszych w grupie 96k+ (6,05).
   **Nie wygrywa z tokenizerami 128k i nie udajemy, że wygrywa.**
 - Po angielsku (2,71) i w kodzie (1,77 Python, 1,61 C) przegrywa mniej więcej dwukrotnie z każdym tokenizerem mieszanym, także z tymi o tym samym rozmiarze
   (`pOnczek-v3-32k`: 4,83 / 3,97). Słownik był uczony tylko na polskim.
 - Round-trip 96,6% na zestawie głównym i 711/800 na BZP: zamienia twarde spacje i inne spacje Unicode na zwykłą spację oraz normalizuje NFC.
-  Każdy kandydat poza Hipkiem ma tu 100%. To nasza znana wada, opisana w karcie modelu.
+  Każdy kandydat poza starym Hipkiem ma tu 100%. To nasza znana wada, opisana w karcie modelu.
 - Ma jeden token specjalny (większość kandydatów 256) i najwyższy w tabeli do 32k odsetek tokenów-bajtów (0,98%): obce alfabety rozbija na bajty.
 - BZP jest naszą dziedziną i tokenizer był pod nią strojony (słownik uczony na HPLT, nie na BZP). Mimo to oficjalny v9.2-64k ma na BZP więcej (5,08).
 
@@ -504,7 +546,7 @@ i 13 wspólnych korpusów (BZP + 12 domen dynaword) liczby tokenów są identycz
 - Angielski to tylko zdania FLORES (styl encyklopedyczny).
 - Nie wiemy, które teksty testowe były w danych treningowych kandydatów (dynaword jest zbiorem publicznym).
 - Tokeny specjalne: nie ustawialiśmy `encode_special_tokens` / `split_special_tokens`, które zalecają Kuba, Ania i dariosl. W naszych tekstach nie ma napisów w rodzaju `<|im_start|>`, więc na liczby to nie wpływa.
-- Hipek: liczby z gwiazdką są zawyżone przez zgubione nowe linie; nie korygowaliśmy ich.
+- Stary Hipek (`PiotrS/Hipek`, NFKC): liczby z gwiazdką są zawyżone przez zgubione nowe linie; nie korygowaliśmy ich.
 - Zgodności z llama.cpp nie sprawdzaliśmy.
 
 ## Jak odtworzyć
@@ -513,11 +555,13 @@ i 13 wspólnych korpusów (BZP + 12 domen dynaword) liczby tokenów są identycz
 python -I skrypty/pobierz.py          # pliki tokenizerów -> tokenizery/, zrodla.json
 python -I skrypty/zbuduj_teksty.py    # teksty -> teksty/, teksty.json (wymaga próbki dynaword i, opcjonalnie, pliku BZP)
 python -I skrypty/pomiar.py           # wyniki.json (ok. 60 min na laptopie; --bez-bzp skraca do kilku minut)
+python -I skrypty/pobierz_hf.py       # zrodla_hf.json + pliki HF (rewizje z leaderboard.json)
+python -I skrypty/pomiar_hf.py        # wyniki_hf.json (8 zgłoszeń konkursowych HF PiotrSty)
 python -I skrypty/kontrola.py         # kontrola.json
 python -I skrypty/kontrola_pr45.py    # kontrola_pr45.json
 python -I skrypty/tabele.py > tabele.md
 python -I skrypty/raport.py           # RAPORT.md, RAPORT_EN.md
 ```
 
-Pliki: `wyniki.json` (wszystkie liczby, także per domena i zestaw dodatkowy), `zrodla.json`, `teksty.json`, `kontrola.json`,
-`kontrola_pr45.json`, `tabele.md` (pełne tabele ze wszystkimi tokenizerami).
+Pliki: `wyniki.json` (wszystkie liczby, także per domena i zestaw dodatkowy), `wyniki_hf.json` (8 zgłoszeń HF PiotrSty), `zrodla.json`, `zrodla_hf.json`, `teksty.json`, `kontrola.json`,
+`kontrola_pr45.json`, `tabele.md` (pełne tabele ze wszystkimi tokenizerami), `SZKICE_ODPOWIEDZI.md` (szkice komentarzy do PR, nieopublikowane).

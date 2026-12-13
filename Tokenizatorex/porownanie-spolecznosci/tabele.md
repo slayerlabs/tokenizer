@@ -6,8 +6,9 @@
 | TOKENIZATOREX-2.2-24k | nasz (HF) | 24 000 | 4,37 | 5,02 | 2,61 | 1,73 | 1,58 | 4,69 |
 | ppuzio/tokenizers/dynaword-32k-220mb | main | 32 000 | 4,37 | 4,82 | 2,68 | 2,53 | 2,29 | 4,44 |
 | ppuzio/tokenizers/dynaword-32k | main | 32 000 | 4,31 | 4,70 | 2,63 | 2,53 | 2,27 | 4,18 |
+| slayer-tokenizer-superbpe-32k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 32 732 | 4,27 | 4,87 | **4,99** | 2,50 | 2,11 | 4,68 |
 | KasiaMP/wyniki/tokenizer32k | main | 32 768 | 4,25 | 4,83 | 3,01 | 2,56 | 2,28 | 4,61 |
-| Slayer-v10-32k-PP | HF SlayerLab | 32 768 | 4,20 | 4,77 | **4,90** | 3,90 | **3,37** | 4,46 |
+| Slayer-v10-32k-PP | HF SlayerLab | 32 768 | 4,20 | 4,77 | 4,90 | 3,90 | **3,37** | 4,46 |
 | pOnczek-v3-32k | PR #41 | 32 768 | 4,16 | 4,50 | 4,83 | **3,97** | 3,28 | 4,41 |
 | TOKENIZATOREX-2.2-16k | nasz (HF) | 16 000 | 4,01 | 4,58 | 2,43 | 1,66 | 1,54 | 4,30 |
 | dawidm/vocabs/wikinews_16000 | main | 16 000 | 3,96 | 4,17 | 2,36 | 2,24 | 2,04 | 3,91 |
@@ -31,6 +32,7 @@
 | TOKENIZATOREX-2.2-24k | BPE | NFC + zamiana spacji Unicode | 1 | 96,6% | 96,6% | 0,12% | 0,94% | 2,60 | +0,0% | 0,589 |
 | ppuzio/tokenizers/dynaword-32k-220mb | BPE | brak | 1 | 100,0% | 100,0% | 0,00% | 0,76% | 1,87 | +64,6% | 0,630 |
 | ppuzio/tokenizers/dynaword-32k | BPE | brak | 1 | 100,0% | 100,0% | 0,00% | 0,94% | 1,82 | +62,8% | 0,634 |
+| slayer-tokenizer-superbpe-32k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,93% | 1,77 | +65,7% | 1,160 |
 | KasiaMP/wyniki/tokenizer32k | BPE | brak | 200 | 100,0% | 100,0% | 0,00% | 0,97% | 1,72 | +62,2% | 0,706 |
 | Slayer-v10-32k-PP | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,46% | 1,70 | +63,5% | 1,161 |
 | pOnczek-v3-32k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,49% | 2,22 | +9,8% | 1,213 |
@@ -54,10 +56,11 @@
 
 | tokenizer | skąd | słownik | PL dynaword (9) | PL FLORES | EN FLORES | kod Python | kod C | BZP |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Ania-tokv2-F3-clT | PR #44 | 65 536 | **4,82** | **5,57** | 5,60 | 4,13 | 3,48 | 4,84 |
+| Ania-tokv2-F3-clT | PR #44 | 65 536 | **4,82** | 5,57 | 5,60 | 4,13 | 3,48 | 4,84 |
+| slayer-tokenizer-superbpe-64k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 63 964 | 4,79 | **5,61** | 5,60 | 3,26 | 2,69 | **5,30** |
 | pOnczek-v3-64k | PR #41 | 65 536 | 4,74 | 5,23 | 5,47 | 4,32 | 3,51 | 5,04 |
 | ppuzio/tokenizers/dynaword-64k-220mb | main | 64 000 | 4,72 | 5,33 | 3,01 | 2,78 | 2,51 | 4,78 |
-| Slayer-v9.2-64k | HF SlayerLab | 65 536 | 4,64 | 5,32 | 5,51 | 4,27 | 3,64 | **5,08** |
+| Slayer-v9.2-64k | HF SlayerLab | 65 536 | 4,64 | 5,32 | 5,51 | 4,27 | 3,64 | 5,08 |
 | GregA/published/v5.2/GregA-v5.2-64k | main | 65 536 | 4,63 | 5,29 | 5,36 | 4,04 | 3,32 | 4,83 |
 | Ania-tokv2-F0-cl | PR #44 | 65 536 | 4,59 | 5,15 | 5,34 | 4,16 | 3,52 | 4,62 |
 | pOnczek-v1-64k | PR #36 | 65 536 | 4,59 | 5,21 | 5,45 | 4,26 | 3,45 | 4,90 |
@@ -78,6 +81,7 @@
 | tokenizer | model | normalizacja | tokeny specjalne | round-trip dokładny | round-trip po NFC | bajty zgubione/zmienione | tokeny-bajty | cyfr na token | kara NFD | tokeny PL/EN (FLORES) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Ania-tokv2-F3-clT | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,34% | 2,60 | +77,1% | 1,138 |
+| slayer-tokenizer-superbpe-64k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,88% | 2,04 | +77,2% | 1,130 |
 | pOnczek-v3-64k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,34% | 2,30 | +9,7% | 1,184 |
 | ppuzio/tokenizers/dynaword-64k-220mb | BPE | brak | 1 | 100,0% | 100,0% | 0,00% | 0,70% | 2,22 | +73,1% | 0,639 |
 | Slayer-v9.2-64k | BPE | NFC | 256 | 100,0% | 100,0% | 0,00% | 0,27% | 2,60 | +0,0% | 1,172 |
@@ -102,16 +106,22 @@
 
 | tokenizer | skąd | słownik | PL dynaword (9) | PL FLORES | EN FLORES | kod Python | kod C | BZP |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Slayer-v10-256k-PP | HF SlayerLab | 262 144 | **5,82** | **7,02** | **6,67** | 4,76 | 4,20 | **6,29** |
+| HIP-tokenizer | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 262 089 | **6,05** | **7,26** | 6,82 | 4,22 | 3,57 | – |
+| HIP-BEAT-256k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 262 144 | 6,03 | 7,20 | **6,93** | 4,32 | 3,66 | **6,65** |
+| slayer-tokenizer-superbpe-256k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 262 089 | 5,93 | 7,16 | 6,73 | 4,11 | 3,50 | 6,58 |
+| Slayer-v10-256k-PP | HF SlayerLab | 262 144 | 5,82 | 7,02 | 6,67 | 4,76 | 4,20 | 6,29 |
+| HIP-tokenizer-128k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 131 017 | 5,51 | 6,52 | 6,25 | 3,96 | 3,38 | – |
+| HIP-BEAT | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 131 072 | 5,42 | 6,41 | 6,11 | 3,66 | 3,04 | 5,66 |
+| slayer-tokenizer-superbpe-128k | PR #39 — zgłoszenie konkursowe (HF, rewizja z leaderboard.json) | 131 017 | 5,40 | 6,41 | 6,15 | 3,85 | 3,32 | 6,01 |
 | pOnczek-v4-128k | HF SlayerLab | 131 072 | 5,38 | 6,22 | 6,02 | **4,94** | 3,92 | 5,77 |
 | Slayer-v10-128k-PP | HF SlayerLab | 131 072 | 5,32 | 6,26 | 6,12 | 4,52 | 3,92 | 5,72 |
 | pOnczek-v3-128k | PR #41 | 131 072 | 5,31 | 6,01 | 6,11 | 4,61 | 3,72 | 5,68 |
 | Ania/tok64k/tokenizer-200k | main | 200 704 | 5,21 | 6,50 | 6,07 | 4,37 | 3,73 | 5,44 |
 | GregA/published/v5.2/GregA-v5.2-128k | main | 131 072 | 5,20 | 6,09 | 5,98 | 4,30 | 3,48 | 5,36 |
-| Hipek-256k* | PR #39 | 256 000 | 5,18 | 5,89 | 5,02 | 3,65 | 3,12 | 5,40 |
+| Hipek-256k* | PR #39 — stara wersja z zajęć (NFKC) | 256 000 | 5,18 | 5,89 | 5,02 | 3,65 | 3,12 | 5,40 |
 | pOnczek-v1-128k | PR #36 | 131 072 | 5,16 | 6,01 | 6,10 | 4,54 | 3,63 | 5,51 |
 | Slayer-v9.1-128k | HF SlayerLab | 131 072 | 5,13 | 6,06 | 6,08 | 4,52 | 3,93 | 5,62 |
-| Hipek-200k* | PR #39 | 200 000 | 5,09 | 5,77 | 4,98 | 3,56 | 3,04 | 5,33 |
+| Hipek-200k* | PR #39 — stara wersja z zajęć (NFKC) | 200 000 | 5,09 | 5,77 | 4,98 | 3,56 | 3,04 | 5,33 |
 | Ania/tok64k/tokenizer-160k | main | 163 840 | 5,08 | 6,30 | 5,94 | 4,32 | 3,69 | 5,31 |
 | Slayer-v11.1-128k-PP | HF SlayerLab | 131 072 | 5,01 | 5,86 | 5,82 | 4,74 | **4,31** | 5,07 |
 | GregA-v6.0c-128k | PR #42 | 131 072 | 4,98 | 5,74 | 5,79 | 4,46 | 3,86 | 5,14 |
@@ -121,7 +131,7 @@
 | pOnczek-v1-96k | PR #36 | 98 304 | 4,93 | 5,69 | 5,83 | 4,42 | 3,56 | 5,29 |
 | Slayer-v11.1-128k-BPE | HF SlayerLab | 131 072 | 4,92 | 5,76 | 5,74 | 4,67 | 4,24 | 5,03 |
 | ppuzio/tokenizers/dynaword-128k-gfull-l50mb | main | 128 000 | 4,89 | 5,76 | 3,28 | 2,94 | 2,60 | 4,77 |
-| Hipek-128k* | PR #39 | 128 000 | 4,88 | 5,52 | 4,90 | 3,43 | 2,87 | 5,19 |
+| Hipek-128k* | PR #39 — stara wersja z zajęć (NFKC) | 128 000 | 4,88 | 5,52 | 4,90 | 3,43 | 2,87 | 5,19 |
 | Slayer-v11.1-96k-PP | HF SlayerLab | 98 304 | 4,81 | 5,57 | 5,61 | 4,63 | 4,22 | 4,91 |
 | Aciciapla-v0.2-128k | PR #43 | 131 072 | 4,81 | 6,04 | 5,74 | 4,29 | 3,48 | 5,06 |
 | Slayer-v11.1-96k-BPE | HF SlayerLab | 98 304 | 4,72 | 5,47 | 5,53 | 4,55 | 4,15 | 4,87 |
@@ -129,7 +139,13 @@
 
 | tokenizer | model | normalizacja | tokeny specjalne | round-trip dokładny | round-trip po NFC | bajty zgubione/zmienione | tokeny-bajty | cyfr na token | kara NFD | tokeny PL/EN (FLORES) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| HIP-tokenizer | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,35% | 2,42 | +88,3% | 1,063 |
+| HIP-BEAT-256k | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,36% | 2,36 | +99,6% | 1,090 |
+| slayer-tokenizer-superbpe-256k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,35% | 2,32 | +87,9% | 1,063 |
 | Slayer-v10-256k-PP | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,07% | 2,39 | +73,8% | 1,075 |
+| HIP-tokenizer-128k | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,57% | 2,61 | +90,4% | 1,085 |
+| HIP-BEAT | Unigram/PathPiece | brak | 0 | 100,0% | 100,0% | 0,00% | 0,72% | 2,42 | +75,2% | 1,078 |
+| slayer-tokenizer-superbpe-128k | BPE | brak | 0 | 100,0% | 100,0% | 0,00% | 0,56% | 2,32 | +89,5% | 1,087 |
 | pOnczek-v4-128k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,23% | 2,31 | +8,5% | 1,097 |
 | Slayer-v10-128k-PP | Unigram/PathPiece | brak | 256 | 100,0% | 100,0% | 0,00% | 0,16% | 2,33 | +75,5% | 1,107 |
 | pOnczek-v3-128k | BPE | brak | 256 | 100,0% | 100,0% | 0,00% | 0,21% | 2,31 | +9,4% | 1,151 |
@@ -224,6 +240,14 @@
 | ppuzio/tokenizers/dynaword-128k-g220mb-l50mb | `2024` | `12¦345¦67` | `12¦345¦678¦90` | `1¦␣234¦␣567¦,¦89¦␣zł` | `2024¦-¦01¦-¦19` | 1–2 | 1,91 / 2,95 / 4,18 / 4,95 |
 | ppuzio/tokenizers/dynaword-128k-g500mb-l50mb | `2024` | `123¦45¦67` | `123¦45¦67¦890` | `1¦␣234¦␣567¦,¦89¦␣zł` | `2024¦-¦01¦-¦19` | 1–2 | 1,90 / 2,98 / 4,17 / 4,98 |
 | ppuzio/tokenizers/dynaword-128k-gfull-l50mb | `2024` | `123¦45¦67` | `123¦45¦678¦90` | `1¦␣234¦␣567¦,¦89¦␣zł` | `2024¦-¦01¦-¦19` | 1–2 | 1,94 / 3,11 / 4,45 / 5,24 |
+| slayer-tokenizer-superbpe-32k | `20¦24` | `12¦3¦45¦67` | `12¦3¦45¦6¦78¦90` | `1¦␣23¦4¦␣56¦7¦,¦89¦␣zł` | `20¦24¦-01¦-19` | 1–2 | 2,25 / 3,93 / 5,56 / 6,64 |
+| slayer-tokenizer-superbpe-64k | `20¦24` | `123¦45¦67` | `123¦45¦6¦78¦90` | `1¦␣¦234¦␣56¦7¦,¦89¦␣zł` | `20¦24¦-01¦-19` | 1–2 | 2,07 / 3,41 / 4,72 / 5,66 |
+| slayer-tokenizer-superbpe-128k | `2¦024` | `123¦45¦67` | `123¦45¦67¦890` | `1␣¦234¦␣¦567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,98 / 3,00 / 4,25 / 5,06 |
+| slayer-tokenizer-superbpe-256k | `2¦024` | `123¦45¦67` | `123¦45¦67¦890` | `1␣¦234¦␣¦567¦,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,97 / 2,99 / 4,23 / 5,05 |
+| HIP-tokenizer | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1␣¦234¦␣5¦67,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,97 / 2,98 / 3,95 / 4,33 |
+| HIP-tokenizer-128k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1␣¦234¦␣56¦7,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,98 / 2,99 / 3,96 / 4,00 |
+| HIP-BEAT | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1␣¦234¦␣5¦67,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,97 / 2,98 / 3,96 / 4,33 |
+| HIP-BEAT-256k | `2¦024` | `1¦234¦567` | `1¦234¦567¦890` | `1¦␣234¦␣5¦67,¦89¦␣zł` | `2¦024¦-01¦-19` | 1–2 | 1,98 / 2,98 / 3,95 / 4,40 |
 
 ### Niezmierzone
 
