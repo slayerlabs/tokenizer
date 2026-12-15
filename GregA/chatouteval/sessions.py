@@ -1,4 +1,4 @@
-"""Session sets of ChatOutEval: public agent sessions, none of them in the training data of GregA tokenizers.
+"""Session sets of ChatOutEval: public agent sessions; neither set is a source of the GregA training data.
 
 Each set is pinned to a Hugging Face dataset at a fixed revision and converted to one session format: a JSONL row per
 session with `id`, `benchmark` (the group a result column is reported for), `harness`, `messages` (JSON string: role /
@@ -17,17 +17,12 @@ count of each session (`words.session_words`), so a measurement run needs no NLT
   (OpenAI chat format; tool calls may be a Python-literal string), the task's tools `tool_calls.tools`; an MCP content
   block `{"type": "text", "text": ..}` in a tool result is unwrapped to its text. Sample: at most 3 runs per task
   (different models), picked by blake2b of model and task.
-- `agentic-swe`: the `agentic-swe` corpus of huggingface/tokbench-corpora (MIT; an excerpt of
-  SWE-bench/SWE-smith-trajectories @ 08e109b4): 57 whole SWE-agent sessions as text, `[role]` header lines, the tool
-  calls of an assistant turn as one JSON list on its last line. All sessions are taken; the parse is accepted only if
-  writing the sessions back gives the file byte for byte. No tool definitions, so `tools` is empty.
 """
 import ast
 import collections
 import hashlib
 import json
 import os
-import re
 from pathlib import Path
 
 from formats import sha256
@@ -39,15 +34,10 @@ SETS = {
                  "550ddb57ee0e87aa0f1cca01fec141ddd6ed52948ec9c616435c53070dae30ae", "CDLA-Permissive-2.0"),
     "toolathlon": ("hkust-nlp/Toolathlon-Trajectories", "6194034105bc27fa438447172be0e7b4e35396e4", ["*_1.jsonl"],
                    "82e89150b4e959f0fd0f68348db8773cecdd16bcb610b50605d8d0e276fa3394", "CC-BY-4.0"),
-    "agentic-swe": ("huggingface/tokbench-corpora", "bafa2fb4795b3bff1ae0c883c9abcb016fdc5964",
-                    ["fixtures/agentic-swe.txt"],
-                    "1d81b096c16e38371e6ef006300615493d9c2975035969ae4ed332dab8f6734a", "MIT"),
 }
 EXGENTIC_PER_CELL = 10
 EXGENTIC_SKIP_HARNESS = {"smolagents_code"}
 TOOLATHLON_PER_TASK = 3
-SWE_FILE_SHA256 = "a87d64294615569a06a0badc1440b57c55f3d69fa823cf8274ee95c1ba3ff11a"
-SWE_HEADER = re.compile(r"^\[(system|user|assistant|tool)\]\n", re.MULTILINE)
 
 
 # --- shared helpers ---
@@ -257,49 +247,7 @@ def convert_toolathlon(src, w):
     return stats
 
 
-# --- agentic-swe ---
-
-def agentic_swe_turns(text):
-    """[(role, body)] of the fixture text; joining `[role]\\n` + body gives the text back."""
-    parts = SWE_HEADER.split(text)
-    assert parts[0] == "", "text before the first role header"
-    turns = list(zip(parts[1::2], parts[2::2]))
-    assert "".join(f"[{r}]\n{b}" for r, b in turns) == text
-    return turns
-
-
-def agentic_swe_sessions(text):
-    """Session messages of the fixture; a `[system]` header starts a session."""
-    out = []
-    for role, body in agentic_swe_turns(text):
-        body = body.rstrip("\n")  # the separator between turns
-        if role == "system":
-            out.append([])
-        d = {"role": role, "content": body}
-        if role == "assistant":
-            head, _, last = body.rpartition("\n")
-            if last.startswith('[{"') and '"function"' in last:
-                calls = json.loads(last)
-                d = {"role": role, "content": head,
-                     "tool_calls": [{"name": c["function"]["name"],
-                                     "arguments": json.dumps(_arguments(c["function"]["arguments"]),
-                                                             ensure_ascii=False)} for c in calls]}
-        out[-1].append(d)
-    return out
-
-
-def convert_agentic_swe(src, w):
-    path = Path(src) / "fixtures" / "agentic-swe.txt"
-    if not path.exists():
-        path = Path(src) / "agentic-swe.txt"
-    assert sha256(path) == SWE_FILE_SHA256, f"{path}: not the pinned file"
-    sessions = agentic_swe_sessions(path.read_bytes().decode("utf-8"))
-    for i, msgs in enumerate(sessions):
-        w.write(_row(f"agentic-swe/{i}", "agentic-swe", "swe-agent", msgs, []))
-    return collections.Counter(sessions=len(sessions))
-
-
-CONVERT = {"exgentic": convert_exgentic, "toolathlon": convert_toolathlon, "agentic-swe": convert_agentic_swe}
+CONVERT = {"exgentic": convert_exgentic, "toolathlon": convert_toolathlon}
 
 
 # --- prepare and read ---
@@ -318,6 +266,7 @@ def prepare(name, cache, src=None, check=True):
     repo, rev, _, pinned, licence = SETS[name]
     out = Path(cache) / "sessions" / name
     out.mkdir(parents=True, exist_ok=True)
+    (out / "meta.json").unlink(missing_ok=True)  # written last: the set counts as prepared only when all is done
     src = src or download(name)
     tmp = out / "sessions.jsonl.tmp"
     with open(tmp, "w", encoding="utf-8") as w:

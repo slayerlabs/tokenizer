@@ -134,19 +134,6 @@ def test_toolathlon_conversion():
     assert tools == [{"name": "date", "description": "d", "parameters": {"type": "object"}}]
 
 
-def test_agentic_swe_conversion():
-    call = [{"index": 1, "function": {"arguments": json.dumps({"command": "ls"}), "name": "bash"}, "id": "t1",
-             "type": "function"}]
-    text = ("[system]\nBe brief.\n\n[user]\nfix it\n\n[assistant]\nLook:\n" + json.dumps(call)
-            + "\n\n[tool]\nOBSERVATION:\n[x]\n\n[assistant]\ndone\n\n[system]\nBe brief.\n\n[user]\nagain\n")
-    a, b = S.agentic_swe_sessions(text)
-    assert a == [{"role": "system", "content": "Be brief."}, {"role": "user", "content": "fix it"},
-                 {"role": "assistant", "content": "Look:", "tool_calls": [{"name": "bash",
-                                                                           "arguments": '{"command": "ls"}'}]},
-                 {"role": "tool", "content": "OBSERVATION:\n[x]"}, {"role": "assistant", "content": "done"}]
-    assert b == [{"role": "system", "content": "Be brief."}, {"role": "user", "content": "again"}]
-
-
 # --- counting and scores, offline: a word-level tokenizer and two stand-in formats ---
 
 class Plain:
@@ -212,10 +199,12 @@ def test_evaluate_one_result_per_format(tmp_path):
     assert counts["b"]["x"]["formats"]["plain"] == {"chars": 4, "bytes": 7, "tokens": {"w": 1}, "lossy": {"w": 1}}
     sc = C.scores(counts)["w"]
     assert set(sc) == {"plain", "loud"}  # one result per format
-    # set a: 7 / 3; set b: (4 + 7) / (1 + 4); the format's value: the plain mean of the two sets
+    # set a: 7 / 3; set b: (4 + 7) / (1 + 4); the format's value: the sums over both sets, each set weighing as
+    # much as its text
     assert sc["plain"]["sets"]["a"]["cpt"] == pytest.approx(7 / 3)
     assert sc["plain"]["sets"]["b"]["cpt"] == pytest.approx(11 / 5)
-    assert sc["plain"]["cpt"] == pytest.approx((7 / 3 + 11 / 5) / 2)
+    assert sc["plain"]["cpt"] == pytest.approx((7 + 11) / (3 + 5))
+    assert sc["plain"]["fertility"] == pytest.approx((3 + 5) / (20 + 20))
     assert sc["plain"]["sets"]["b"]["bpt"] == pytest.approx((7 + 7) / 5)
     assert sc["plain"]["sets"]["b"]["groups"]["x"]["fertility"] == pytest.approx(1 / 10)
     assert sc["loud"]["sets"]["a"]["cpt"] == pytest.approx(15 / 5)
@@ -275,7 +264,7 @@ def test_report_has_a_column_per_format(tmp_path):
                                       [Plain("plain"), Plain("loud", "X ")], log=_quiet)
     md = C.report("t", counts, sc, mn, lossy, {})
     assert "| tokenizer | plain | loud | mean of formats |" in md
-    assert "| tokenizer | mean of sets | a | a/g | a/h |" in md
+    assert "| tokenizer | all sets | a | a/g | a/h |" in md
     assert "## Format `loud`" in md and "## 95% confidence intervals" in md and "## Lossless check" in md
 
 
@@ -305,12 +294,16 @@ def test_leaderboard_sources(tmp_path):
         {"id": "m", "repo": "o/m", "repo_type": "model", "revision": "r1", "measured_revision": "r2"},
         {"id": "tokenizers:x", "repo": "o/d", "repo_type": "dataset", "revision": "r3"},
         {"id": "g", "repo": "github.com/o/r", "repo_type": "github", "revision": "c",
-         "source_url": "https://github.com/o/r/blob/c/a/tokenizer.json"}]}
+         "source_url": "https://github.com/o/r/blob/main/a%20b/tokenizer.json"},
+        {"id": "s", "repo": "o/s", "repo_type": "space", "revision": "r4"}]}
     p = tmp_path / "leaderboard.json"
     p.write_text(json.dumps(data))
-    assert T.leaderboard_sources(p) == {"m": "model:o/m@r2", "tokenizers:x": "dataset:o/d@r3",
-                                        "g": "https://github.com/o/r/blob/c/a/tokenizer.json"}
-    assert T.leaderboard_sources(p, ["g"]) == {"g": "https://github.com/o/r/blob/c/a/tokenizer.json"}
+    sources, skipped = T.leaderboard_sources(p)
+    # every row at its pinned revision, a GitHub row too, whatever ref its source_url names
+    assert sources == {"m": "model:o/m@r2", "tokenizers:x": "dataset:o/d@r3",
+                       "g": "https://github.com/o/r/blob/c/a%20b/tokenizer.json"}
+    assert skipped == {"s": "repo_type 'space' is not supported"}  # reported, not fatal
+    assert T.leaderboard_sources(p, ["g"]) == ({"g": "https://github.com/o/r/blob/c/a%20b/tokenizer.json"}, {})
     with pytest.raises(ValueError, match="nope"):
         T.leaderboard_sources(p, ["nope"])
 

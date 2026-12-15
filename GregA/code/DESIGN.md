@@ -99,13 +99,6 @@ code/py.sh code/download_bench_v6.py bench                # benchmark @ 74fa5907
 A language row is the sum over its `standard` rows (`total_chars / total_tokens`, `total_tokens / total_words`);
 parity is the `parity` row's tokens over the tokenizer's own English `parity` tokens.
 
-## Chat-format measurement in the README
-
-The chat-format tables of the v6.0c README were measured by `code/chatouteval_v6.py` and `code/ext_sessions_v6.py`
-as of commit `41b38f6` (with dataset04 `test_ood` / `test_id`). The measurement now lives on its own, runnable by
-anyone and without dataset04, in [`../chatouteval/`](../chatouteval/README.md): the same three external session sets
-(byte-identical after conversion), the same formats and rendering, one result per chat format.
-
 ## How the trainer works
 
 - **Stage 1**: byte-level BPE inside pieces of the stage-1 regex (no piece crosses whitespace), up to

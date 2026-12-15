@@ -57,7 +57,7 @@ def fetch(source, cache):
     if source.startswith(("https://", "http://")):
         url = raw_url(source)
         p = Path(cache) / "tokenizers" / hashlib.sha256(url.encode()).hexdigest()[:16] / "tokenizer.json"
-        if not p.exists():
+        if not (p.exists() and COMMIT_IN_URL.search(url)):  # a branch URL can change: fetch it again
             p.parent.mkdir(parents=True, exist_ok=True)
             tmp = p.with_suffix(".tmp")
             with urllib.request.urlopen(url, timeout=120) as r, open(tmp, "wb") as w:  # noqa: S310 (https only)
@@ -76,6 +76,9 @@ def fetch(source, cache):
                "path": str(p)}
 
 
+COMMIT_IN_URL = re.compile(r"/[0-9a-f]{40}/")
+
+
 def load(source, cache):
     """(tokenizers.Tokenizer, provenance); special tokens in the text are encoded as plain text."""
     from tokenizers import Tokenizer
@@ -88,21 +91,26 @@ def load(source, cache):
 
 
 def leaderboard_sources(path, only=None):
-    """{leaderboard id: source} of the tokenizers of a leaderboard.json (spec v0.4), at their measured revision."""
+    """({leaderboard id: source}, {id: why skipped}) of the tokenizers of a leaderboard.json (spec v0.4), each at
+    the revision the leaderboard measured (`measured_revision`, else `revision`)."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    out = {}
+    out, skipped = {}, {}
     for t in data["tokenizers"]:
         if only and t["id"] not in only:
             continue
         rev = t.get("measured_revision") or t["revision"]
         if t["repo_type"] == "github":
-            out[t["id"]] = t["source_url"]
+            m = GITHUB_BLOB.match(t["source_url"])
+            if not m:
+                skipped[t["id"]] = f"source_url {t['source_url']!r} is not a GitHub blob URL"
+                continue
+            out[t["id"]] = f"https://github.com/{m[1]}/{m[2]}/blob/{rev}/{m[4]}"  # the pinned commit
         elif t["repo_type"] in ("model", "dataset"):
             out[t["id"]] = f"{t['repo_type']}:{t['repo']}@{rev}"
         else:
-            raise ValueError(f"{t['id']}: unknown repo_type {t['repo_type']}")
-    missing = set(only or ()) - set(out)
+            skipped[t["id"]] = f"repo_type {t['repo_type']!r} is not supported"
+    missing = set(only or ()) - set(out) - set(skipped)
     if missing:
         raise ValueError(f"not in {path}: {sorted(missing)}")
-    return out
+    return out, skipped
 

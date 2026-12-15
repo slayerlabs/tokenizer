@@ -3,7 +3,7 @@ in the leaderboard's data format (`data/leaderboard.json`, spec v0.4).
 
 Confidence interval: percentile bootstrap over sessions, `REPLICATES` replicates with a fixed seed. Each replicate
 draws the sessions of every set with replacement, separately per set, and recomputes the set values (ratio of sums),
-the value of each format (plain mean over the sets) and the mean of the formats. The same draws serve every format and
+the value of each format (ratio of the sums over all sets) and the mean of the formats. The same draws serve every format and
 every tokenizer, so differences between them are compared on the same resampled sessions.
 
 Export (`export`): one leaderboard benchmark per chat format, `chatout_<format>`, with cells
@@ -16,7 +16,7 @@ REPLICATES = 1000
 SEED = 0
 REPO = "github.com/slayerlabs/tokenizer"
 TOOL_PATH = "GregA/chatouteval"
-LICENCE = "CDLA-Permissive-2.0 (Exgentic) · CC-BY-4.0 (Toolathlon) · MIT (agentic-swe)"
+LICENCE = "CDLA-Permissive-2.0 (Exgentic) · CC-BY-4.0 (Toolathlon)"
 FORMAT_NAMES = {"slayer": "ChatOutEval · Slayer (ChatML, Hermes JSON)", "lfm2": "ChatOutEval · LFM2 (Python calls)",
                 "lfm3": "ChatOutEval · LFM3 (XML parameters)"}
 
@@ -29,12 +29,13 @@ def bootstrap(m, fmts, toks, metrics, replicates=REPLICATES, seed=SEED):
     rng = np.random.default_rng(seed)
     idx = {s: rng.integers(0, len(d["id"]), size=(replicates, len(d["id"]))) for s, d in m.items()}
 
-    def rep(s, fmt, tok, metric):
+    def sums(s, fmt, tok, metric):
+        """(numerator, denominator) sums of each replicate of set s."""
         d, i = m[s], idx[s]
         tokens = np.asarray(d["formats"][fmt]["tokens"][tok])[i].sum(1)
         if metric == "fertility":
-            return tokens / np.asarray(d["words"])[i].sum(1)
-        return np.asarray(d["formats"][fmt][metrics[metric]])[i].sum(1) / tokens
+            return tokens, np.asarray(d["words"])[i].sum(1)
+        return np.asarray(d["formats"][fmt][metrics[metric]])[i].sum(1), tokens
 
     def ci(x):
         lo, hi = np.percentile(x, [2.5, 97.5])
@@ -47,10 +48,10 @@ def bootstrap(m, fmts, toks, metrics, replicates=REPLICATES, seed=SEED):
         for fmt in fmts:
             o = out[tok][fmt] = {"sets": {s: {} for s in m}}
             for met in metrics:
-                sets = {s: rep(s, fmt, tok, met) for s in m}
-                for s, x in sets.items():
-                    o["sets"][s][met] = ci(x)
-                fmt_rep = np.mean(list(sets.values()), axis=0)
+                sets = {s: sums(s, fmt, tok, met) for s in m}
+                for s, (num, den) in sets.items():
+                    o["sets"][s][met] = ci(num / den)
+                fmt_rep = sum(num for num, _ in sets.values()) / sum(den for _, den in sets.values())  # pooled
                 o[met] = ci(fmt_rep)
                 per_fmt[met].append(fmt_rep)
         for met, reps in per_fmt.items():

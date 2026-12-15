@@ -8,6 +8,8 @@ English. NLTK `punkt_tab` is downloaded on first use into the cache and checked 
 """
 import hashlib
 import json
+import shutil
+import zipfile
 from pathlib import Path
 
 PUNKT_SHA256 = "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"  # tokenizers/punkt_tab.zip
@@ -21,10 +23,14 @@ def setup(cache):
     import nltk
     d = Path(cache) / "nltk"
     z = d / "tokenizers" / "punkt_tab.zip"
-    if not (d / "tokenizers" / "punkt_tab").is_dir():
+    if not z.exists():
+        shutil.rmtree(d / "tokenizers" / "punkt_tab", ignore_errors=True)  # else nltk sees it installed
         assert nltk.download("punkt_tab", download_dir=str(d), quiet=True), "nltk.download punkt_tab failed"
     got = hashlib.sha256(z.read_bytes()).hexdigest()
     assert got == PUNKT_SHA256, f"{z}: sha256 {got} != pinned {PUNKT_SHA256}"
+    shutil.rmtree(d / "tokenizers" / "punkt_tab", ignore_errors=True)  # what NLTK reads comes from the checked zip
+    with zipfile.ZipFile(z) as f:
+        f.extractall(d / "tokenizers")
     nltk.data.path.insert(0, str(d))
     _word_tokenize = nltk.word_tokenize
 

@@ -29,20 +29,25 @@ Założenia pomiaru:
 - **Każdy tokenizer w tych samych warunkach.** Mierzony tokenizer koduje tekst bez rozpoznawania własnych tokenów
   specjalnych (`encode_special_tokens = True`). Napis `<|im_end|>` w wyniku narzędzia jest więc dla każdego zwykłym
   tekstem.
-- **Tylko dane spoza treningu.** Żaden zbiór sesji nie jest częścią korpusu treningowego tokenizerów GregA, a
-  wszystkie są publiczne, więc każdy może powtórzyć pomiar.
+- **Tylko dane spoza treningu.** Żaden z obu zbiorów nie jest źródłem korpusu treningowego tokenizerów GregA (lista
+  źródeł: `../published/v6.0c/bom-v6.json`). Oba są publiczne, więc każdy może powtórzyć pomiar. Sprawdzenie
+  13-wyrazowych ciągów (`../code/contamination_v6.py`) na tekście treningowym v6.0c: 4,5% dokumentów sesji (wiadomość,
+  wynik narzędzia, zestaw definicji narzędzi) ma choć jeden ciąg wspólny z treningiem. Są to głównie definicje
+  narzędzi (44%) i wyniki narzędzi (8%): te same publiczne narzędzia oraz treści stron i plików, które są też w danych
+  z sieci i kodu. Wiadomości użytkownika i modelu: 0,4%.
+- **Waga zbioru = rozmiar jego tekstu.** Wynik formatu to suma po wszystkich sesjach obu zbiorów, więc żaden mały
+  zbiór nie decyduje o kolejności ponad swój udział w tekście (Exgentic około 63%, Toolathlon około 37%).
 - **Odtwarzalność.** Rewizje zbiorów i szablonów są przypięte, a pliki sprawdzane po SHA-256, także plik sesji po
   konwersji. Każdy mierzy na bajt w bajt tych samych sesjach.
 
 ## Benchmark: zbiory sesji
 
-Trzy publiczne zbiory prawdziwych przebiegów agentów, w sumie 1226 sesji i około 164 mln znaków (w formacie Slayer):
+Dwa publiczne zbiory prawdziwych przebiegów agentów, w sumie 1169 sesji i około 159 mln znaków (w formacie Slayer):
 
 | zbiór | źródło @ rewizja | licencja | sesje | słowa | znaki (slayer) | grupy (kolumny wyników) |
 |---|---|---|---:|---:|---:|---|
 | `exgentic` | [Exgentic/agent-llm-traces-v2](https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2) @ `a6662312` | CDLA-Permissive-2.0 | 850 | 20 223 441 | 101 070 688 | `appworld`, `browsecompplus`, `swebench`, `tau2_airline`, `tau2_retail`, `tau2_telecom` |
 | `toolathlon` | [hkust-nlp/Toolathlon-Trajectories](https://huggingface.co/datasets/hkust-nlp/Toolathlon-Trajectories) @ `61940341` | CC-BY-4.0 | 319 | 11 675 246 | 58 001 257 | `toolathlon` |
-| `agentic-swe` | [huggingface/tokbench-corpora](https://huggingface.co/datasets/huggingface/tokbench-corpora) `fixtures/agentic-swe.txt` @ `bafa2fb4` | MIT | 57 | 824 983 | 5 126 923 | `agentic-swe` |
 
 - **Exgentic**: ślady agentów z sześciu benchmarków. AppWorld to zadania w aplikacjach przez API, BrowseComp-Plus
   wyszukiwanie informacji w dokumentach, SWE-bench naprawa kodu, a τ²-bench (linie lotnicze, handel, telekomunikacja)
@@ -54,9 +59,6 @@ Trzy publiczne zbiory prawdziwych przebiegów agentów, w sumie 1226 sesji i oko
 - **Toolathlon**: zadania na prawdziwych aplikacjach przez serwery MCP (108 zadań). Brany jest przebieg 1 każdego z
   22 modeli, najwyżej 3 modele na zadanie. Mediana: 39 wiadomości i 67 narzędzi na sesję, więc definicje narzędzi
   ważą tu najwięcej.
-- **agentic-swe**: 57 całych sesji SWE-agenta na zadaniach SWE-smith, czyli korpus `agentic-swe` z benchmarku
-  tokenizerów Hugging Face (tokbench), wycięty z SWE-bench/SWE-smith-trajectories @ `08e109b4`. Diffy, wyjście
-  terminala, wywołania narzędzi i długie wcięcia; brak definicji narzędzi.
 
 Każda sesja jest sprowadzana do jednego formatu: `messages` (rola, treść, wywołania `{name, arguments}`) i `tools`
 (`{name, description, parameters}`). Rozumowanie modelu (thinking) jest pomijane, tak jak w treningu GregA v6
@@ -69,6 +71,9 @@ Każda sesja jest sprowadzana do jednego formatu: `messages` (rola, treść, wyw
    słowa treści każdej sesji i sprawdza, czy szablony w `templates/` są równe plikom na Hubie.
 2. `run` renderuje każdą sesję każdym szablonem, bez promptu generacji.
 3. Z wyrenderowanego tekstu usuwa tokeny specjalne tokenizera danego formatu (lista w `templates/<format>/format.json`).
+   Usuwane są wszystkie wystąpienia, także te w treści sesji (np. tekst `<|im_start|>` cytowany w wyniku narzędzia).
+   W tych zbiorach to mniej niż 0,001% znaków treści: 476 znaków w 3 sesjach Toolathlonu i 153 znaki w 9 sesjach
+   Exgentic dla LFM2.
 4. Każdy mierzony tokenizer koduje ten tekst. Zliczane są znaki, bajty UTF-8 i tokeny każdej sesji.
    Bajty liczone są przed normalizacją tokenizera.
 5. Wskaźniki dla każdej pary (format, tokenizer):
@@ -77,13 +82,13 @@ Każda sesja jest sprowadzana do jednego formatu: `messages` (rola, treść, wyw
    - **fertility** = tokeny / słowa (mniej = lepiej). Słowa liczy się raz na sesję, na samej treści (prompt
      systemowy, wiadomości, argumenty wywołań, definicje narzędzi), więc mianownik jest ten sam dla każdego formatu.
      Liczenie słów jak w Multilingual Tokenizer Leaderboard: JSON leksemami pygments, resztę `word_tokenize` z NLTK.
-6. Wartość zbioru (i grupy) to stosunek sum po wszystkich jego sesjach. **Wartość formatu to zwykła średnia z trzech
-   zbiorów**, więc każdy zbiór waży tyle samo, choć Exgentic ma najwięcej tekstu.
+6. Każda wartość to stosunek sum po sesjach: wartość grupy i zbioru po ich sesjach, a **wartość formatu po
+   wszystkich sesjach obu zbiorów**. Każdy zbiór waży więc tyle, ile jego tekst.
 7. **Średnia formatów** to zwykła średnia z wartości trzech formatów, podawana w osobnej kolumnie obok nich.
 8. **Przedział ufności 95%**: bootstrap po sesjach, 1000 powtórzeń ze stałym ziarnem (seed 0). W każdym powtórzeniu
-   sesje każdego zbioru są losowane ze zwracaniem osobno w każdym zbiorze, a wartości zbiorów, formatów i średniej
-   formatów liczone od nowa. Wszystkie tokenizery i formaty dostają te same losowania, więc ich różnice są
-   porównywane na tych samych sesjach.
+   sesje każdego zbioru są losowane ze zwracaniem osobno w każdym zbiorze, a wartości zbiorów, formatów (sumy po
+   obu zbiorach) i średniej formatów liczone od nowa. Wszystkie tokenizery i formaty dostają te same losowania, więc
+   ich różnice są porównywane na tych samych sesjach.
 9. **Sprawdzenie bezstratności**: dla każdej sesji, formatu i tokenizera sprawdzane jest, czy
    `decode(encode(tekst)) == tekst`. Jeśli dla choćby jednej sesji nie, wynik tego formatu jest oznaczony jako stratny
    (`lossy`), tak jak na leaderboardzie. Przykład: tokenizer z normalizatorem NFC (np. Qwen3.5) nie oddaje sesji,
@@ -245,15 +250,15 @@ uv run chatouteval.py run --name board --leaderboard-tokenizers leaderboard.json
 `results/NAZWA/RESULTS.md` zawiera kolejno:
 
 - tabelę sesji;
-- dla każdego wskaźnika jedną tabelę tokenizer × format, z kolumną `mean of formats` (wartości to średnie
-  zbiorów);
+- dla każdego wskaźnika jedną tabelę tokenizer × format, z kolumną `mean of formats` (wartości po obu zbiorach
+  razem);
 - przedziały ufności 95% dla BPT i CPT;
 - wynik sprawdzenia bezstratności: które tokenizery nie oddają których sesji (liczba i pierwsza sesja na zbiór);
 - dla każdego formatu CPT i fertility na zbiór i na grupę.
 
 `results/NAZWA/results.json`:
 
-- `scores[tokenizer][format]`: `cpt`, `bpt`, `fertility` (średnia zbiorów), `ci` (przedziały ufności tych
+- `scores[tokenizer][format]`: `cpt`, `bpt`, `fertility` (wszystkie zbiory razem), `ci` (przedziały ufności tych
   wskaźników), `lossy_sessions` oraz `sets[zbiór]` z tymi samymi polami i `groups[grupa]`;
 - `means[tokenizer]`: `cpt`, `bpt`, `fertility` jako średnia z formatów, ich `ci` oraz `sets[zbiór]` (średnia z
   formatów na zbiór);
@@ -274,19 +279,43 @@ uv run chatouteval.py run --name board --leaderboard-tokenizers leaderboard.json
 
 Średnia formatów nie jest eksportowana jako osobny benchmark, bo leaderboard sam uśrednia wybrane benchmarki.
 
-## Pod leaderboard na Hugging Face
+## Pomiar dla Slayer of Tokenizers Leaderboard (HF)
 
-Narzędzie robi już wszystko, czego potrzeba do dodania kolumn na Slayer of Tokenizers Leaderboard:
+[Slayer of Tokenizers Leaderboard](https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard) to
+statyczna strona: wyniki leżą w pliku `data/leaderboard.json` Space'a (schemat v0.4), a liczy je opiekun poza Space'em.
+ChatOutEval mierzy tokenizery z tego pliku i oddaje wynik w tym samym schemacie.
 
-- BPT liczone jak na leaderboardzie: bajty UTF-8 przed normalizacją, kodowanie bez tokenów specjalnych, stosunek
-  sum;
-- przedział ufności 95% z bootstrapu i oznaczenie `lossy` dla tokenizerów, które nie oddają tekstu dokładnie;
-- pomiar wszystkich tokenizerów z `data/leaderboard.json` pod ich przypiętymi rewizjami (`--leaderboard-tokenizers`);
-- wynik od razu w schemacie danych leaderboardu (`leaderboard.json`).
+1. Raz przygotować zbiory (`uv run chatouteval.py prepare`, patrz wyżej).
+2. Pobrać plik danych leaderboardu pod konkretną rewizją Space'a (tu `dd45860d`, stan z 2026-12-15):
+
+   ```sh
+   uv run hf download SlayerLab/slayer-of-tokenizers-leaderboard data/leaderboard.json --repo-type space \
+       --revision dd45860d97b7c4c1ed0d4842c23ada51ecee4b1f --local-dir board
+   ```
+
+3. Zmierzyć wszystkie jego tokenizery, każdy pod rewizją, którą plik przypina (`measured_revision`):
+
+   ```sh
+   uv run chatouteval.py run --name board-dd45860d --leaderboard-tokenizers board/data/leaderboard.json
+   ```
+
+   Tylko wybrane wiersze: `--only ID [ID ...]` (identyfikatory z pola `id`, np. `pOnczek-v3-64k`). Wiersz, którego
+   plik trzeba wskazać ręcznie: `--override ID=ŹRÓDŁO`, np.
+   `--override TokenizerTest-32m-B=model:SlayerLab/TokenizerTest-32m-B@REWIZJA:step_60000/tokenizer.json`. Wiersz,
+   którego nie da się wczytać (brak pliku albo rewizji na Hubie), jest pomijany, a raport podaje powód.
+
+4. Wynik do dołączenia do tablicy: `results/board-dd45860d/leaderboard.json` (opis pól w sekcji „Wyniki”). Trzeba
+   go wkleić do `data/leaderboard.json` Space'a: wpisy `datasets` i `benchmark_sets` oraz `cells`. Przy okazji trzeba
+   zaktualizować SHA-256 pliku w `index.html` i w `SHA256SUMS`, bo strona go sprawdza. Kolumny zobaczy się na stronie
+   dopiero wtedy, gdy opiekun włączy nowy zestaw benchmarków albo doda je do istniejącego.
+
+Pomiar pod leaderboard liczy BPT tak jak leaderboard: bajty UTF-8 przed normalizacją, kodowanie bez tokenów
+specjalnych, stosunek sum. Dochodzą do tego przedział ufności 95% i oznaczenie `lossy`. Różnica: na leaderboardzie
+jednostką jest pojedynczy tekst, tu cała sesja.
 
 Do decyzji z opiekunami leaderboardu zostaje: czy kolumny wchodzą do średniej rankingu i do kosztów treningu, jak
 oznaczyć tokenizery autora benchmarku, kto ustawia `overlap` i czy publikować przygotowane sesje jako zbiór danych na
-Hubie. Różnica względem obecnych benchmarków leaderboardu: tam jednostką jest pojedynczy tekst, tu cała sesja.
+Hubie.
 
 ## Pliki
 
