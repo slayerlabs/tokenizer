@@ -12,6 +12,8 @@ definicje narzędzi).
   `special_tokens_map.json`) wspólna dla obu rozmiarów tej wersji.
 - `code/`: kod od v6 wzwyż (korpus, mieszanka, trening, ewaluacja), opis potoku i decyzji w
   [`code/DESIGN.md`](code/DESIGN.md).
+- [`chatouteval/`](chatouteval/README.md): ChatOutEval, samodzielne narzędzie do pomiaru kompresji całych sesji
+  agentowych w trzech formatach czatu, osobny wynik dla każdego formatu; do uruchomienia przez każdego.
 - `tokenizer-inspector/`: lokalna aplikacja do oglądania, jak różne tokenizery dzielą ten sam tekst.
 
 > Liczby w tym pliku mierzą kompresję, czyli ile tekstu mieści się w jednym tokenie. Nie mierzą jakości modelu: to
@@ -125,8 +127,7 @@ Każda decyzja z uzasadnieniem albo hipotezą, którą sprawdza. Pełna lista z 
   kodu leksery pygments. Wiersz języka to suma domen `standard` (FLORES+ tylko do parity), jak w leaderboardzie.
 - Higiena: round trip na `val`, martwe tokeny, tokeny z nową linią przy tekście, pokrycie grup cyfr, id zgodne z
   llama.cpp dla wariantów z pre-typem upstream, 13-wyrazowe nakładanie się testu z `train`.
-- Całe sesje agentowe w trzech formatach czatu (`chatouteval_v6.py`, `ext_sessions_v6.py`): dodatkowy pomiar
-  sprawdzający hipotezy z decyzji projektowych, opisany niżej.
+- Całe sesje agentowe w trzech formatach czatu: osobne narzędzie [`chatouteval/`](chatouteval/README.md).
 
 ### Ile wyszło
 
@@ -212,67 +213,15 @@ wspólną liczbę tokenów angielskiego dla wszystkich modeli.
   i 30% danych agentowych w mieszance, w której polski ma 25%.
 - **Kod: blisko najlepszych.** −1,5% (64k) i −2,1% (128k) do Slayer v9.1, na poziomie pOnczka v3, +9,6% i +9,9% do
   v5.2 (v5.2 nie miał osobnego źródła kodu).
-- Benchmark nie ma danych agentowych, czyli domeny, pod którą v6 był projektowany; te mierzy pomiar niżej.
+- Benchmark nie ma danych agentowych, czyli domeny, pod którą v6 był projektowany; te mierzy
+  [ChatOutEval](chatouteval/README.md).
 
-### Dodatkowy pomiar: całe sesje agentowe w trzech formatach czatu
+### Całe sesje agentowe w formatach czatu: ChatOutEval
 
-To nie jest benchmark, tylko sprawdzenie dwóch hipotez z decyzji projektowych: że trening na samych treściach
-wiadomości, bez formatu czatu, nie przywiązuje tokenizera do jednego formatu, i że 30% danych agentowych w mieszance
-poprawia kompresję tego, co model agentowy naprawdę czyta.
-
-Jak mierzone (`code/chatouteval_v6.py`): cała sesja (prompt systemowy, definicje narzędzi, wiadomości, wywołania i
-wyniki narzędzi) jest renderowana szablonem czatu, a potem usuwane są tokeny specjalne tokenizera tego formatu,
-więc zostaje tekst, który model czyta (znaczniki zapisane zwykłym tekstem zostają). Każdy tokenizer koduje ten tekst
-bez parsowania tokenów specjalnych; znaki na token liczone łącznie dla wszystkich sesji zbioru. Formaty:
-
-- **Slayer**: ChatML z blokami JSON w stylu Hermes, `chatfmt.py` z `SlayerLab/Slayer1B-1.10-Instruct-30.11`;
-- **LFM2**: ChatML z wywołaniami w stylu Pythona, szablon `LiquidAI/LFM2-1.2B`;
-- **LFM3**: parametry wywołań w XML, szablon `LiquidAI/LFM3-1.7B`.
-
-Zbiory, wszystkie spoza treningu v6:
-
-- **dataset04 `test_ood`** z `gangel/agent-sbx-slayer-tool-calling`: 59 sesji z czterech scenariuszy, których nie ma
-  w `train`;
-- **Exgentic** [`Exgentic/agent-llm-traces-v2`](https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2)
-  @ `a6662312`: 850 sesji (AppWorld, BrowseComp-Plus, SWE-bench, trzy domeny τ²-bench), najwyżej 10 na benchmark,
-  harness i model (`code/ext_sessions_v6.py`);
-- **Toolathlon** [`hkust-nlp/Toolathlon-Trajectories`](https://huggingface.co/datasets/hkust-nlp/Toolathlon-Trajectories)
-  @ `61940341`: 319 sesji, najwyżej 3 modele na zadanie.
-
-Znaki na token (więcej = lepiej), pogrubienie to najlepszy wynik w kolumnie:
-
-**64k**
-
-| tokenizer | dataset04 Slayer | dataset04 LFM2 | dataset04 LFM3 | Exgentic Slayer | Exgentic LFM2 | Exgentic LFM3 | Toolathlon Slayer | Toolathlon LFM2 | Toolathlon LFM3 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Slayer v9.1 64k | 4,011 | 4,070 | 3,975 | 4,779 | 4,882 | 4,731 | 3,685 | 3,727 | 3,664 |
-| pOnczek v2 64k | 4,130 | 4,198 | 4,086 | 4,938 | **5,061** | 4,865 | 3,873 | 3,921 | 3,831 |
-| GregA v5.2 64k | **4,454** | **4,460** | **4,397** | **5,014** | 5,025 | **4,932** | 3,832 | 3,820 | 3,788 |
-| GregA v6.0c 64k | 4,244 | 4,258 | 4,212 | 4,974 | 4,990 | 4,913 | **3,956** | **3,954** | **3,920** |
-
-**128k**
-
-| tokenizer | dataset04 Slayer | dataset04 LFM2 | dataset04 LFM3 | Exgentic Slayer | Exgentic LFM2 | Exgentic LFM3 | Toolathlon Slayer | Toolathlon LFM2 | Toolathlon LFM3 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Slayer v9.1 128k | 4,339 | 4,407 | 4,296 | 5,161 | 5,287 | 5,102 | 3,956 | 4,005 | 3,928 |
-| pOnczek 128k (v1) | 4,514 | 4,586 | 4,464 | 5,396 | **5,525** | 5,312 | 4,182 | **4,229** | 4,130 |
-| GregA v5.2 128k | **4,936** | **4,943** | **4,872** | **5,424** | 5,438 | 5,341 | 4,089 | 4,077 | 4,044 |
-| GregA v6.0c 128k | 4,673 | 4,689 | 4,650 | **5,424** | 5,437 | **5,375** | **4,210** | 4,207 | **4,180** |
-
-- **Format: hipoteza się potwierdza w tym sensie, że niczego nie tracimy.** Różnica v6 do każdego tokenizera jest
-  prawie taka sama w trzech formatach (np. do v5.2 na dataset04: −4,7%, −4,5%, −4,2% przy 64k), więc trening bez
-  formatu nie przywiązał v6 do żadnego z nich. Zysku też nie widać: v5.2, trenowany na wyrenderowanym formacie
-  Slayer, zachowuje swoją przewagę także w LFM2 i LFM3, czyli sam format zmienia tu niewiele.
-- **Udział danych agentowych: v6 przed tokenizerami zespołu.** Do Slayer v9.1 od +2,2% do +8,2% we wszystkich
-  zbiorach i formatach. Do pOnczka od +0,5% do +4,2%, z wyjątkiem formatu LFM2 na Exgentic (−1,4% przy 64k, −1,6% przy
-  128k) i na Toolathlon przy 128k (−0,5%).
-- **Do v5.2 wynik jest mieszany.** v5.2 prowadzi na dataset04 `test_ood` (v6 od −4,2% do −5,3%), na Exgentic jest
-  remis (od −0,8% do +0,6%), na Toolathlon prowadzi v6 (od +3,0% do +3,5%). v5.2 miał w treningu 36% wyrenderowanych
-  czatów, v6 30% samych treści wiadomości.
-- Zastrzeżenia: pOnczek jest tu w wersji v2 (64k) i 128k z przepisu v1, a nie v3 jak w tabeli benchmarku; tokenizer
-  Ani nie był mierzony. Zewnętrzne zbiory nie są czyszczone z nakładania się z treningiem: 44% list definicji
-  narzędzi, 8% wyników narzędzi i poniżej 2% wywołań i wiadomości ma 13-wyrazowy fragment wspólny z `train` v6
-  (z korpusami innych tokenizerów tego nie sprawdzałem).
+Kompresję całych sesji agentowych (prompt systemowy, definicje narzędzi, wywołania i wyniki narzędzi) w trzech
+formatach czatu (Slayer, LFM2, LFM3) mierzy osobne narzędzie [`chatouteval/`](chatouteval/README.md). Jego README
+opisuje koncepcję, zbiory sesji, formaty z przykładami i uruchomienie. Wyniki tokenizerów, w tym GregA v6.0c, będą
+publikowane na leaderboardzie tokenizerów.
 
 ### Co zaskoczyło
 

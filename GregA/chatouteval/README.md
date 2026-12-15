@@ -1,0 +1,302 @@
+# ChatOutEval: kompresja całych sesji agentowych w formatach czatu
+
+ChatOutEval mierzy, jak dobrze tokenizer kompresuje to, co model agentowy naprawdę czyta i pisze: całe sesje agenta
+(prompt systemowy, definicje narzędzi, wiadomości, wywołania i wyniki narzędzi) zapisane szablonem czatu konkretnej
+rodziny modeli. **Każdy format czatu ma osobny wynik**, a obok nich podawana jest ich średnia.
+
+## Koncepcja
+
+Typowe benchmarki tokenizerów mierzą czysty tekst: Wikipedię, kod, zdania tłumaczeń. Model agentowy przez większość
+czasu czyta co innego:
+
+- definicje narzędzi w JSON Schema, powtarzane w każdym zapytaniu;
+- własne wywołania narzędzi i ich argumenty;
+- wyniki narzędzi: JSON z API, wyjście terminala, fragmenty stron i plików;
+- znaczniki szablonu czatu, które oddzielają tury i oznaczają wywołania.
+
+Ta sama sesja wygląda różnie w zależności od formatu czatu. Wywołanie `get_weather(city="Kraków")` to w jednym
+formacie blok JSON, w drugim wywołanie w stylu Pythona, w trzecim znaczniki XML. Tokenizer, który dobrze kompresuje
+jeden zapis, może gorzej kompresować inny. Dlatego ChatOutEval renderuje każdą sesję każdym z trzech szablonów i podaje
+wynik osobno dla każdego formatu. Średnia z formatów jest podawana obok jako dodatkowa kolumna, nigdy zamiast
+nich, bo sama ukrywałaby właśnie tę różnicę.
+
+Założenia pomiaru:
+
+- **Mierzony jest tekst, nie tokeny kontrolne.** Tokeny specjalne formatu (np. `<|im_start|>`) model czyta jako
+  pojedyncze tokeny ze swojego słownika. Mierzony tokenizer ich nie zna i pociąłby je na kawałki, co nie mówi nic o
+  jego kompresji. Dlatego są usuwane przed pomiarem. Znaczniki, które w danym formacie są zwykłym tekstem (np.
+  `<tool_call>` u Slayera), zostają, bo model czyta je jako tekst.
+- **Każdy tokenizer w tych samych warunkach.** Mierzony tokenizer koduje tekst bez rozpoznawania własnych tokenów
+  specjalnych (`encode_special_tokens = True`). Napis `<|im_end|>` w wyniku narzędzia jest więc dla każdego zwykłym
+  tekstem.
+- **Tylko dane spoza treningu.** Żaden zbiór sesji nie jest częścią korpusu treningowego tokenizerów GregA, a
+  wszystkie są publiczne, więc każdy może powtórzyć pomiar.
+- **Odtwarzalność.** Rewizje zbiorów i szablonów są przypięte, a pliki sprawdzane po SHA-256, także plik sesji po
+  konwersji. Każdy mierzy na bajt w bajt tych samych sesjach.
+
+## Benchmark: zbiory sesji
+
+Trzy publiczne zbiory prawdziwych przebiegów agentów, w sumie 1226 sesji i około 164 mln znaków (w formacie Slayer):
+
+| zbiór | źródło @ rewizja | licencja | sesje | słowa | znaki (slayer) | grupy (kolumny wyników) |
+|---|---|---|---:|---:|---:|---|
+| `exgentic` | [Exgentic/agent-llm-traces-v2](https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2) @ `a6662312` | CDLA-Permissive-2.0 | 850 | 20 223 441 | 101 070 688 | `appworld`, `browsecompplus`, `swebench`, `tau2_airline`, `tau2_retail`, `tau2_telecom` |
+| `toolathlon` | [hkust-nlp/Toolathlon-Trajectories](https://huggingface.co/datasets/hkust-nlp/Toolathlon-Trajectories) @ `61940341` | CC-BY-4.0 | 319 | 11 675 246 | 58 001 257 | `toolathlon` |
+| `agentic-swe` | [huggingface/tokbench-corpora](https://huggingface.co/datasets/huggingface/tokbench-corpora) `fixtures/agentic-swe.txt` @ `bafa2fb4` | MIT | 57 | 824 983 | 5 126 923 | `agentic-swe` |
+
+- **Exgentic**: ślady agentów z sześciu benchmarków. AppWorld to zadania w aplikacjach przez API, BrowseComp-Plus
+  wyszukiwanie informacji w dokumentach, SWE-bench naprawa kodu, a τ²-bench (linie lotnicze, handel, telekomunikacja)
+  obsługa klienta z narzędziami. Ślady pochodzą z czterech harnessów (`claude_code`, `openai_solo`, `tool_calling`,
+  `tool_calling_with_shortlisting`) i pięciu modeli (Claude Opus 4.5, GPT-5.2, Gemini 3 Pro, DeepSeek-V3.2,
+  Kimi-K2.5). Do zbioru wchodzi najwyżej 10 sesji na (benchmark, harness, model), wybranych przez blake2b
+  identyfikatora sesji. Pominięty jest harness `smolagents_code`, bo jego akcje to kod, a nie ustrukturyzowane
+  wywołania. Mediana: 29 wiadomości i 15 narzędzi na sesję.
+- **Toolathlon**: zadania na prawdziwych aplikacjach przez serwery MCP (108 zadań). Brany jest przebieg 1 każdego z
+  22 modeli, najwyżej 3 modele na zadanie. Mediana: 39 wiadomości i 67 narzędzi na sesję, więc definicje narzędzi
+  ważą tu najwięcej.
+- **agentic-swe**: 57 całych sesji SWE-agenta na zadaniach SWE-smith, czyli korpus `agentic-swe` z benchmarku
+  tokenizerów Hugging Face (tokbench), wycięty z SWE-bench/SWE-smith-trajectories @ `08e109b4`. Diffy, wyjście
+  terminala, wywołania narzędzi i długie wcięcia; brak definicji narzędzi.
+
+Każda sesja jest sprowadzana do jednego formatu: `messages` (rola, treść, wywołania `{name, arguments}`) i `tools`
+(`{name, description, parameters}`). Rozumowanie modelu (thinking) jest pomijane, tak jak w treningu GregA v6
+(decyzja 13 w [`../code/DESIGN.md`](../code/DESIGN.md)). Szczegóły konwersji każdego zbioru opisuje docstring
+`sessions.py`.
+
+## Jak działa pomiar
+
+1. `prepare` pobiera źródła zbiorów, konwertuje je do jednego formatu sesji i sprawdza SHA-256 wyniku. Liczy też
+   słowa treści każdej sesji i sprawdza, czy szablony w `templates/` są równe plikom na Hubie.
+2. `run` renderuje każdą sesję każdym szablonem, bez promptu generacji.
+3. Z wyrenderowanego tekstu usuwa tokeny specjalne tokenizera danego formatu (lista w `templates/<format>/format.json`).
+4. Każdy mierzony tokenizer koduje ten tekst. Zliczane są znaki, bajty UTF-8 i tokeny każdej sesji.
+   Bajty liczone są przed normalizacją tokenizera.
+5. Wskaźniki dla każdej pary (format, tokenizer):
+   - **CPT** = znaki / tokeny (więcej = lepiej);
+   - **BPT** = bajty UTF-8 / tokeny (więcej = lepiej; w tej jednostce liczy Slayer of Tokenizers Leaderboard);
+   - **fertility** = tokeny / słowa (mniej = lepiej). Słowa liczy się raz na sesję, na samej treści (prompt
+     systemowy, wiadomości, argumenty wywołań, definicje narzędzi), więc mianownik jest ten sam dla każdego formatu.
+     Liczenie słów jak w Multilingual Tokenizer Leaderboard: JSON leksemami pygments, resztę `word_tokenize` z NLTK.
+6. Wartość zbioru (i grupy) to stosunek sum po wszystkich jego sesjach. **Wartość formatu to zwykła średnia z trzech
+   zbiorów**, więc każdy zbiór waży tyle samo, choć Exgentic ma najwięcej tekstu.
+7. **Średnia formatów** to zwykła średnia z wartości trzech formatów, podawana w osobnej kolumnie obok nich.
+8. **Przedział ufności 95%**: bootstrap po sesjach, 1000 powtórzeń ze stałym ziarnem (seed 0). W każdym powtórzeniu
+   sesje każdego zbioru są losowane ze zwracaniem osobno w każdym zbiorze, a wartości zbiorów, formatów i średniej
+   formatów liczone od nowa. Wszystkie tokenizery i formaty dostają te same losowania, więc ich różnice są
+   porównywane na tych samych sesjach.
+9. **Sprawdzenie bezstratności**: dla każdej sesji, formatu i tokenizera sprawdzane jest, czy
+   `decode(encode(tekst)) == tekst`. Jeśli dla choćby jednej sesji nie, wynik tego formatu jest oznaczony jako stratny
+   (`lossy`), tak jak na leaderboardzie. Przykład: tokenizer z normalizatorem NFC (np. Qwen3.5) nie oddaje sesji,
+   której tekst nie jest w NFC.
+
+Po przebiegu narzędzie wypisuje na konsolę trzy tabele, po jednej na wskaźnik: tokenizer × (`slayer`, `lfm2`, `lfm3`,
+`mean of formats`), oraz wynik sprawdzenia bezstratności. Te same tabele otwierają `RESULTS.md`.
+
+## Formaty czatu
+
+Szablony leżą w `templates/<format>/` bez zmian względem oryginału, razem z licencją i plikiem `format.json`
+(źródło, SHA-256 plików źródłowych, token BOS, tokeny specjalne). Pomiar czyta tylko te pliki.
+
+| format | rodzina modeli, źródło @ rewizja | licencja | zapis wywołań | usuwane tokeny specjalne |
+|---|---|---|---|---:|
+| `slayer` | Slayer1B: `chatfmt.py` z [SlayerLab/Slayer1B-1.10-Instruct-30.11](https://huggingface.co/SlayerLab/Slayer1B-1.10-Instruct-30.11) @ `53d5fc64` | Apache-2.0 (karta modelu) | ChatML, bloki JSON w stylu Hermes | 3 |
+| `lfm2` | LFM2: `chat_template.jinja` z [LiquidAI/LFM2-1.2B](https://huggingface.co/LiquidAI/LFM2-1.2B) @ `40f3da0d` | LFM Open License v1.0 (`templates/lfm2/LICENSE`) | ChatML, wywołania w stylu Pythona | 505 |
+| `lfm3` | LFM3: `chat_template.jinja` z [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) @ `f382538c` | LFM Open License v1.0 (`templates/lfm3/LICENSE`) | ChatML, parametry w XML | 124 |
+
+`chatfmt.py` Slayera renderuje od razu do id tokenów, więc `formats.render_slayer` zapisuje te same tury jako tekst.
+Test sprawdza, że tury są identyczne z `chatfmt.Fmt.turns`. Szablony Jinja działają w piaskownicy z ustawieniami
+`transformers` (`trim_blocks`, `lstrip_blocks`, jego `tojson`, tag `{% generation %}`). Daje to dokładnie tekst
+`apply_chat_template` z `transformers` 4.57.1 (sprawdzone na 23 sesjach `val` z dataset04). Kod pobrany z Huba nigdy
+nie jest uruchamiany.
+
+### Przykład
+
+Wejście, sesja w formacie po konwersji (skrócone):
+
+```json
+{"messages": [
+  {"role": "system", "content": "Jesteś asystentem."},
+  {"role": "user", "content": "Jaka jest pogoda w Krakowie?"},
+  {"role": "assistant", "content": "", "tool_calls": [{"name": "get_weather", "arguments": "{\"city\": \"Kraków\"}"}]},
+  {"role": "tool", "content": "{\"temp_c\": 3}"},
+  {"role": "assistant", "content": "W Krakowie jest 3°C."}],
+ "tools": [{"name": "get_weather", "description": "Pogoda w mieście",
+            "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}]}
+```
+
+Wyjście `slayer`: narzędzia jako linie JSON w prompcie systemowym, wywołania i wyniki w blokach `<tool_call>` i
+`<tool_response>`. Usuwane są `<|endoftext|>`, `<|im_start|>` i `<|im_end|>`; z 876 znaków mierzone jest 753.
+
+```text
+<|endoftext|><|im_start|>system
+Jesteś asystentem.
+
+# Tools
+
+You can call functions to help with the user's request. Available functions:
+<tools>
+{"name": "get_weather", "description": "Pogoda w mieście", "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}
+</tools>
+
+To call a function, reply with one or more blocks:
+<tool_call>
+{"name": "<function name>", "arguments": {<arguments as JSON>}}
+</tool_call>
+Function results come back in a tool message inside <tool_response></tool_response>. Use them to answer the user.<|im_end|>
+<|im_start|>user
+Jaka jest pogoda w Krakowie?<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "get_weather", "arguments": {"city": "Kraków"}}
+</tool_call><|im_end|>
+<|im_start|>tool
+<tool_response>
+{"temp_c": 3}
+</tool_response><|im_end|>
+<|im_start|>assistant
+W Krakowie jest 3°C.<|im_end|>
+```
+
+Wyjście `lfm2`: lista narzędzi jako JSON, wywołanie w stylu Pythona. Wszystkie znaczniki narzędzi to tu tokeny
+specjalne (`<|tool_list_start|>`, `<|tool_call_start|>`, `<|tool_response_start|>` i ich końce), więc z 600 znaków
+mierzone jest 359.
+
+```text
+<|startoftext|><|im_start|>system
+Jesteś asystentem.
+List of tools: <|tool_list_start|>[{"type": "function", "function": {"name": "get_weather", "description": "Pogoda w mieście", "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}}]<|tool_list_end|><|im_end|>
+<|im_start|>user
+Jaka jest pogoda w Krakowie?<|im_end|>
+<|im_start|>assistant
+<|tool_call_start|>[get_weather(city='Kraków')]<|tool_call_end|><|im_end|>
+<|im_start|>tool
+<|tool_response_start|>{"temp_c": 3}<|tool_response_end|><|im_end|>
+<|im_start|>assistant
+W Krakowie jest 3°C.<|im_end|>
+```
+
+Wyjście `lfm3`: wywołanie jako znaczniki XML z wartością parametru bez cudzysłowów, pusty blok `<think></think>`
+przed każdą odpowiedzią. Znaczniki narzędzi i `<think>` są tu zwykłym tekstem, usuwane są tylko `<|startoftext|>`,
+`<|im_start|>` i `<|im_end|>`; z 582 znaków mierzone jest 457.
+
+```text
+<|startoftext|><|im_start|>system
+Jesteś asystentem.
+
+<tools>
+{"name": "get_weather", "description": "Pogoda w mieście", "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}
+</tools><|im_end|>
+<|im_start|>user
+Jaka jest pogoda w Krakowie?<|im_end|>
+<|im_start|>assistant
+<think></think><tool_call>
+<function=get_weather>
+<parameter=city>
+Kraków
+</parameter>
+</function>
+</tool_call><|im_end|>
+<|im_start|>tool
+<tool_response>
+{"temp_c": 3}
+</tool_response><|im_end|>
+<|im_start|>assistant
+<think></think>W Krakowie jest 3°C.<|im_end|>
+```
+
+## Uruchomienie
+
+Wymagania: [uv](https://docs.astral.sh/uv/) (Python 3.11 lub nowszy) i internet. Toolathlon jest na Hubie zbiorem z
+bramką: trzeba raz zaakceptować jego warunki na
+[stronie zbioru](https://huggingface.co/datasets/hkust-nlp/Toolathlon-Trajectories) i zalogować się (`hf auth login`).
+
+```sh
+cd GregA/chatouteval
+uv run chatouteval.py prepare      # raz: zbiory sesji, liczba słów, NLTK, sprawdzenie szablonów
+uv run chatouteval.py run --name moje \
+    --tok v6.0c-64k=../published/v6.0c/grega-multi-v6.0c-64k.json \
+    --tok slayer-v9.1-64k=SlayerLab/slayer-tokenizer-v9.1-64k \
+    --tok mój-katalog=/ścieżka/do/katalogu/z/tokenizer.json
+# wszystkie tokenizery z pliku danych leaderboardu, pod rewizjami, które on przypina
+uv run chatouteval.py run --name board --leaderboard-tokenizers leaderboard.json
+```
+
+- `--tok NAZWA=ŹRÓDŁO`: skąd wziąć `tokenizer.json` biblioteki `tokenizers`:
+  - plik albo katalog z plikiem `tokenizer.json`;
+  - repozytorium na Hubie `[model:|dataset:]właściciel/nazwa[@rewizja][:ścieżka/w/repo]` (domyślnie model). Bez
+    ścieżki brany jest `tokenizer.json` z głównego katalogu, a gdy go nie ma, jedyny plik `*tokenizer.json` w repo;
+  - adres `https://github.com/WŁAŚCICIEL/REPO/blob/COMMIT/ŚCIEŻKA` (pobierany z raw.githubusercontent.com) albo inny
+    adres https samego pliku.
+- `--leaderboard-tokenizers PLIK`: tokenizery z `data/leaderboard.json` leaderboardu (schemat v0.4), każdy z repo,
+  typu repo i rewizji (`measured_revision`), które tam są zapisane. Tokenizer, którego nie da się wczytać, jest
+  pomijany i wymieniony w raporcie z powodem. `--only ID ...` mierzy tylko wybrane wiersze, a `--override ID=ŹRÓDŁO`
+  wskazuje plik ręcznie, np. gdy repo ma kilka plików `tokenizer.json`.
+- Wyniki trafiają do `results/NAZWA/` (`--out` zmienia katalog).
+- `--limit N`: najwyżej N sesji na grupę, do szybkiego sprawdzenia; raport oznacza taki przebieg jako niepełny.
+- `--sets`, `--formats`: tylko wybrane zbiory lub formaty.
+- `prepare` pobiera źródła zbiorów (około 900 MB) do zwykłego cache Hugging Face, a wynik konwersji (około 200 MB
+  razem z NLTK) zapisuje w `cache/` obok skryptu (`CHATOUTEVAL_CACHE` zmienia to miejsce). `--src ZBIÓR=KATALOG` bierze
+  źródła z lokalnej kopii zamiast z Huba. Na jednym komputerze (16 rdzeni) `prepare` trwa około 1,5 min (bez
+  pobierania), a pełny `run` dla dwóch tokenizerów około 1,5 min.
+- Testy: `uv run pytest -q`.
+
+## Wyniki
+
+`results/NAZWA/RESULTS.md` zawiera kolejno:
+
+- tabelę sesji;
+- dla każdego wskaźnika jedną tabelę tokenizer × format, z kolumną `mean of formats` (wartości to średnie
+  zbiorów);
+- przedziały ufności 95% dla BPT i CPT;
+- wynik sprawdzenia bezstratności: które tokenizery nie oddają których sesji (liczba i pierwsza sesja na zbiór);
+- dla każdego formatu CPT i fertility na zbiór i na grupę.
+
+`results/NAZWA/results.json`:
+
+- `scores[tokenizer][format]`: `cpt`, `bpt`, `fertility` (średnia zbiorów), `ci` (przedziały ufności tych
+  wskaźników), `lossy_sessions` oraz `sets[zbiór]` z tymi samymi polami i `groups[grupa]`;
+- `means[tokenizer]`: `cpt`, `bpt`, `fertility` jako średnia z formatów, ich `ci` oraz `sets[zbiór]` (średnia z
+  formatów na zbiór);
+- `lossy[tokenizer][format][zbiór]`: identyfikatory sesji, których tokenizer nie oddaje dokładnie;
+- `counts[zbiór][grupa]`: surowe sumy (sesje, słowa, znaki, bajty, tokeny), z których liczone są wskaźniki;
+- `meta`: commit tego repozytorium, wersje pakietów, SHA-256, rewizja i rozmiar słownika każdego tokenizera,
+  pominięte tokenizery z powodem, formaty, metadane zbiorów.
+
+`results/NAZWA/leaderboard.json`: wynik w formacie danych leaderboardu (schemat v0.4), gotowy do dołączenia:
+
+- `datasets`: jeden benchmark na format (`chatout_slayer`, `chatout_lfm2`, `chatout_lfm3`) ze źródłem, rewizją
+  (commit tego narzędzia) i licencjami zbiorów;
+- `cells[benchmark][tokenizer]`: `value` (BPT formatu), `ci` (przedział 95%), `status` (`lossy` albo `null`) i
+  `overlap`. Narzędzie nie zna źródeł treningowych tokenizerów, więc `overlap` zostawia `false` do uzupełnienia przez
+  opiekunów leaderboardu;
+- `benchmark_sets.chatouteval`: propozycja zestawu z trzema benchmarkami;
+- `generated_by`: commit narzędzia, czy drzewo miało niezacommitowane zmiany, nazwa przebiegu, parametry bootstrapu.
+
+Średnia formatów nie jest eksportowana jako osobny benchmark, bo leaderboard sam uśrednia wybrane benchmarki.
+
+## Pod leaderboard na Hugging Face
+
+Narzędzie robi już wszystko, czego potrzeba do dodania kolumn na Slayer of Tokenizers Leaderboard:
+
+- BPT liczone jak na leaderboardzie: bajty UTF-8 przed normalizacją, kodowanie bez tokenów specjalnych, stosunek
+  sum;
+- przedział ufności 95% z bootstrapu i oznaczenie `lossy` dla tokenizerów, które nie oddają tekstu dokładnie;
+- pomiar wszystkich tokenizerów z `data/leaderboard.json` pod ich przypiętymi rewizjami (`--leaderboard-tokenizers`);
+- wynik od razu w schemacie danych leaderboardu (`leaderboard.json`).
+
+Do decyzji z opiekunami leaderboardu zostaje: czy kolumny wchodzą do średniej rankingu i do kosztów treningu, jak
+oznaczyć tokenizery autora benchmarku, kto ustawia `overlap` i czy publikować przygotowane sesje jako zbiór danych na
+Hubie. Różnica względem obecnych benchmarków leaderboardu: tam jednostką jest pojedynczy tekst, tu cała sesja.
+
+## Pliki
+
+| plik | zawartość |
+|---|---|
+| `chatouteval.py` | CLI (`prepare`, `run`), `evaluate`, `measure`, `scores`, `means`, raport |
+| `leaderboard.py` | przedziały ufności (bootstrap) i eksport w schemacie danych leaderboardu |
+| `toksource.py` | wczytywanie tokenizerów: plik, Hub, GitHub, lista tokenizerów leaderboardu |
+| `formats.py` | formaty czatu: renderer Slayera, szablony Jinja, usuwanie tokenów specjalnych, sprawdzenie z Hubem |
+| `templates/` | szablony czatu bez zmian względem oryginału, licencje, `format.json` |
+| `sessions.py` | przypięte zbiory, konwersja do jednego formatu sesji, `prepare`, odczyt |
+| `words.py` | liczba słów treści sesji (port z Multilingual Tokenizer Leaderboard) |
+| `test_chatouteval.py` | testy |

@@ -119,8 +119,9 @@ def bench_docs(bench_dir, langs):
 
 
 def session_docs(path):
-    """External sessions (ext_sessions_v6.py output): every message content, tool-call argument list and the tool
-    definitions of a session; key ["ext", session id, item index, 0], domain "ext <benchmark> <role>"."""
+    """External sessions (`sessions.jsonl` of `chatouteval.py prepare`): every message content, tool-call argument
+    list and the tool definitions of a session; key ["ext", session id, item index, 0], domain
+    "ext <benchmark> <role>"."""
     with open(path, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
@@ -176,7 +177,7 @@ def main():
     ap.add_argument("--splits", nargs="*", default=list(K.TEST_SPLITS))
     ap.add_argument("--bench", action="store_true", help="also the external benchmark documents")
     ap.add_argument("--sessions", action="append", default=[], help="also an external sessions file "
-                    "(ext_sessions_v6.py output); repeatable")
+                    "(`chatouteval/cache/sessions/<set>/sessions.jsonl`); repeatable")
     args = ap.parse_args()
     corpus = Path(args.corpus).expanduser()
     log = K.RunLog(args.name, "contamination_v6.py", vars(args), corpus)
