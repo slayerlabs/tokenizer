@@ -80,11 +80,14 @@ COMMIT_IN_URL = re.compile(r"/[0-9a-f]{40}/")
 
 
 def load(source, cache):
-    """(tokenizers.Tokenizer, provenance); special tokens in the text are encoded as plain text."""
+    """(tokenizers.Tokenizer, provenance); special tokens in the text are encoded as plain text, and the whole text
+    is encoded: truncation and padding stored in the file are switched off."""
     from tokenizers import Tokenizer
     p, prov = fetch(source, cache)
     tok = Tokenizer.from_file(str(p))
     tok.encode_special_tokens = True  # chat markup in the text is plain text, never a special token
+    tok.no_truncation()  # e.g. a model repo's file cut at its context length would drop the rest of a session
+    tok.no_padding()
     prov["sha256"] = sha256(p)
     prov["vocab_size"] = tok.get_vocab_size(with_added_tokens=True)
     return tok, prov

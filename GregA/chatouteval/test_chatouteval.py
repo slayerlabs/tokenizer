@@ -308,11 +308,14 @@ def test_report_has_a_column_per_format(tmp_path):
 
 def test_load_tokenizer_from_file_and_dir(tmp_path):
     tok = _byte_tokenizer()
+    tok.enable_truncation(4)  # stored in the file, as in some model repos
+    tok.enable_padding(length=8)
     tok.save(str(tmp_path / "tokenizer.json"))
     for src in (tmp_path / "tokenizer.json", tmp_path):
         t, prov = T.load(str(src), tmp_path)
         assert t.encode_special_tokens and prov["sha256"] == F.sha256(tmp_path / "tokenizer.json")
         assert prov["vocab_size"] == 256
+        assert len(t.encode("abcdef", add_special_tokens=False).ids) == 6  # neither cut nor padded
 
 
 def test_source_syntax():
