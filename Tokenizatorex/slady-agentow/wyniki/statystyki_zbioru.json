@@ -1,0 +1,665 @@
+{
+ "sesje": 319,
+ "losowania_bootstrap": 1000,
+ "segmenty_dedup": 6903,
+ "segmenty_bezdedup": 7722,
+ "brakujace_tokenizery": [
+  "tokenizers:polish_bpe_32k",
+  "indor-tokenizer-128k-v2"
+ ],
+ "liczba_tokenizerow_zmierzonych": 81,
+ "odciski_zbiorow": {
+  "dedup": "b01e4508a0f061c19172b14c4eab2f550fac462bdb16ebe06308aad6c8bef0ca",
+  "bezdedup": "d10b875fa2cbf236eba298b04bd3b262718e3814774c9b971cca5b5387c2f2d9"
+ },
+ "sha256_plikow_wynikow": {
+  "wyniki_dedup.json": "013b16fc6bfc5250dac45c63021d09e538d4783e9e5da2b2925f38b3be0f46c2",
+  "wyniki_bezdedup.json": "1e9eee02a00c5c6d5bbf62d8ba8e64739fb30bd4eb1bee55316d17838c54e53a",
+  "leaderboard.json": "738b15e9ac8005b856f36a1068e9a7efaee917c13432a5a0d8ead79f38239e01"
+ },
+ "klasy_tokenizerow": {
+  "32K": 17,
+  "64K": 21,
+  "128K": 23,
+  "256K": 7,
+  "poza": 13
+ },
+ "warianty": {
+  "dedup-tekst": {
+   "calosc": {
+    "sesje": 319,
+    "segmenty": 6903,
+    "bajty": 12602098
+   },
+   "podzbiory": {
+    "EN-BENCH": {
+     "sesje": 200,
+     "segmenty": 1317,
+     "bajty": 3600341
+    },
+    "PL-DYRYGENT": {
+     "sesje": 46,
+     "segmenty": 1824,
+     "bajty": 3103468
+    },
+    "PL-OPENCODE": {
+     "sesje": 73,
+     "segmenty": 3762,
+     "bajty": 5898289
+    }
+   },
+   "role": {
+    "assistant": {
+     "sesje": 285,
+     "segmenty": 791,
+     "bajty": 335042
+    },
+    "reasoning": {
+     "sesje": 12,
+     "segmenty": 40,
+     "bajty": 19307
+    },
+    "tool_call": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2198849
+    },
+    "tool_result": {
+     "sesje": 167,
+     "segmenty": 2252,
+     "bajty": 9547856
+    },
+    "user": {
+     "sesje": 319,
+     "segmenty": 415,
+     "bajty": 501044
+    }
+   },
+   "podtypy": {
+    "json": {
+     "sesje": 269,
+     "segmenty": 3686,
+     "bajty": 4914819
+    },
+    "kod": {
+     "sesje": 23,
+     "segmenty": 54,
+     "bajty": 245448
+    },
+    "md": {
+     "sesje": 145,
+     "segmenty": 267,
+     "bajty": 864287
+    },
+    "proza": {
+     "sesje": 316,
+     "segmenty": 1068,
+     "bajty": 623191
+    },
+    "sciezki": {
+     "sesje": 21,
+     "segmenty": 33,
+     "bajty": 20758
+    },
+    "terminal": {
+     "sesje": 89,
+     "segmenty": 1795,
+     "bajty": 5933595
+    }
+   },
+   "jezyki": {
+    "brak": {
+     "sesje": 117,
+     "segmenty": 117,
+     "bajty": 331
+    },
+    "en": {
+     "sesje": 293,
+     "segmenty": 1932,
+     "bajty": 5529249
+    },
+    "inny": {
+     "sesje": 244,
+     "segmenty": 1941,
+     "bajty": 526664
+    },
+    "pl": {
+     "sesje": 175,
+     "segmenty": 2913,
+     "bajty": 6545854
+    }
+   },
+   "kombinacje": {
+    "json wywolan": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2198849
+    },
+    "polska proza": {
+     "sesje": 132,
+     "segmenty": 408,
+     "bajty": 402484
+    }
+   },
+   "zgodnosc_rho": {
+    "128K": {
+     "rho": 0.764935064935065,
+     "ci95": [
+      0.7389610389610389,
+      0.7935064935064934
+     ],
+     "n": 21
+    },
+    "256K": {
+     "rho": 0.9285714285714288,
+     "ci95": [
+      0.9285714285714288,
+      0.9642857142857145
+     ],
+     "n": 7
+    },
+    "32K": {
+     "rho": 0.946052284072637,
+     "ci95": [
+      0.8011880280740145,
+      0.949008697460364
+     ],
+     "n": 16
+    },
+    "64K": {
+     "rho": 0.7714285714285712,
+     "ci95": [
+      0.7571428571428571,
+      0.782142857142857
+     ],
+     "n": 15
+    },
+    "poza": {
+     "rho": 0.8454545454545455,
+     "ci95": [
+      0.8090909090909091,
+      0.8909090909090911
+     ],
+     "n": 11
+    }
+   }
+  },
+  "dedup-natywny": {
+   "calosc": {
+    "sesje": 319,
+    "segmenty": 6903,
+    "bajty": 13041440
+   },
+   "podzbiory": {
+    "EN-BENCH": {
+     "sesje": 200,
+     "segmenty": 1317,
+     "bajty": 3722171
+    },
+    "PL-DYRYGENT": {
+     "sesje": 46,
+     "segmenty": 1824,
+     "bajty": 3270685
+    },
+    "PL-OPENCODE": {
+     "sesje": 73,
+     "segmenty": 3762,
+     "bajty": 6048584
+    }
+   },
+   "role": {
+    "assistant": {
+     "sesje": 285,
+     "segmenty": 791,
+     "bajty": 366568
+    },
+    "reasoning": {
+     "sesje": 12,
+     "segmenty": 40,
+     "bajty": 20904
+    },
+    "tool_call": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2266309
+    },
+    "tool_result": {
+     "sesje": 167,
+     "segmenty": 2252,
+     "bajty": 9863110
+    },
+    "user": {
+     "sesje": 319,
+     "segmenty": 415,
+     "bajty": 524549
+    }
+   },
+   "podtypy": {
+    "json": {
+     "sesje": 269,
+     "segmenty": 3686,
+     "bajty": 5066811
+    },
+    "kod": {
+     "sesje": 23,
+     "segmenty": 54,
+     "bajty": 259927
+    },
+    "md": {
+     "sesje": 145,
+     "segmenty": 267,
+     "bajty": 892710
+    },
+    "proza": {
+     "sesje": 316,
+     "segmenty": 1068,
+     "bajty": 669724
+    },
+    "sciezki": {
+     "sesje": 21,
+     "segmenty": 33,
+     "bajty": 23125
+    },
+    "terminal": {
+     "sesje": 89,
+     "segmenty": 1795,
+     "bajty": 6129143
+    }
+   },
+   "jezyki": {
+    "brak": {
+     "sesje": 117,
+     "segmenty": 117,
+     "bajty": 3938
+    },
+    "en": {
+     "sesje": 293,
+     "segmenty": 1932,
+     "bajty": 5706130
+    },
+    "inny": {
+     "sesje": 244,
+     "segmenty": 1941,
+     "bajty": 580561
+    },
+    "pl": {
+     "sesje": 175,
+     "segmenty": 2913,
+     "bajty": 6750811
+    }
+   },
+   "kombinacje": {
+    "json wywolan": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2266309
+    },
+    "polska proza": {
+     "sesje": 132,
+     "segmenty": 408,
+     "bajty": 425304
+    }
+   },
+   "zgodnosc_rho": {
+    "128K": {
+     "rho": 0.7454545454545455,
+     "ci95": [
+      0.7207792207792209,
+      0.774025974025974
+     ],
+     "n": 21
+    },
+    "256K": {
+     "rho": 0.9285714285714288,
+     "ci95": [
+      0.9285714285714288,
+      0.9285714285714288
+     ],
+     "n": 7
+    },
+    "32K": {
+     "rho": 0.8130136816249223,
+     "ci95": [
+      0.7243212799931126,
+      0.946052284072637
+     ],
+     "n": 16
+    },
+    "64K": {
+     "rho": 0.7571428571428571,
+     "ci95": [
+      0.682142857142857,
+      0.7749999999999999
+     ],
+     "n": 15
+    },
+    "poza": {
+     "rho": 0.8454545454545455,
+     "ci95": [
+      0.8090909090909091,
+      0.881818181818182
+     ],
+     "n": 11
+    }
+   }
+  },
+  "bezdedup-tekst": {
+   "calosc": {
+    "sesje": 319,
+    "segmenty": 7722,
+    "bajty": 20750269
+   },
+   "podzbiory": {
+    "EN-BENCH": {
+     "sesje": 200,
+     "segmenty": 1645,
+     "bajty": 11146464
+    },
+    "PL-DYRYGENT": {
+     "sesje": 46,
+     "segmenty": 1938,
+     "bajty": 3114836
+    },
+    "PL-OPENCODE": {
+     "sesje": 73,
+     "segmenty": 4139,
+     "bajty": 6488969
+    }
+   },
+   "role": {
+    "assistant": {
+     "sesje": 285,
+     "segmenty": 791,
+     "bajty": 335042
+    },
+    "reasoning": {
+     "sesje": 12,
+     "segmenty": 40,
+     "bajty": 19307
+    },
+    "tool_call": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2198849
+    },
+    "tool_result": {
+     "sesje": 261,
+     "segmenty": 3071,
+     "bajty": 17696027
+    },
+    "user": {
+     "sesje": 319,
+     "segmenty": 415,
+     "bajty": 501044
+    }
+   },
+   "podtypy": {
+    "json": {
+     "sesje": 269,
+     "segmenty": 4050,
+     "bajty": 11267402
+    },
+    "kod": {
+     "sesje": 23,
+     "segmenty": 54,
+     "bajty": 245448
+    },
+    "md": {
+     "sesje": 145,
+     "segmenty": 267,
+     "bajty": 864287
+    },
+    "proza": {
+     "sesje": 316,
+     "segmenty": 1068,
+     "bajty": 623191
+    },
+    "sciezki": {
+     "sesje": 22,
+     "segmenty": 34,
+     "bajty": 20841
+    },
+    "terminal": {
+     "sesje": 101,
+     "segmenty": 2249,
+     "bajty": 7729100
+    }
+   },
+   "jezyki": {
+    "brak": {
+     "sesje": 117,
+     "segmenty": 117,
+     "bajty": 331
+    },
+    "en": {
+     "sesje": 293,
+     "segmenty": 2115,
+     "bajty": 13041133
+    },
+    "inny": {
+     "sesje": 245,
+     "segmenty": 2502,
+     "bajty": 576035
+    },
+    "pl": {
+     "sesje": 182,
+     "segmenty": 2988,
+     "bajty": 7132770
+    }
+   },
+   "kombinacje": {
+    "json wywolan": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2198849
+    },
+    "polska proza": {
+     "sesje": 132,
+     "segmenty": 408,
+     "bajty": 402484
+    }
+   },
+   "zgodnosc_rho": {
+    "128K": {
+     "rho": 0.7324675324675325,
+     "ci95": [
+      0.7129870129870131,
+      0.7662337662337663
+     ],
+     "n": 21
+    },
+    "256K": {
+     "rho": 0.9285714285714288,
+     "ci95": [
+      0.8214285714285715,
+      0.9285714285714288
+     ],
+     "n": 7
+    },
+    "32K": {
+     "rho": 0.8011880280740145,
+     "ci95": [
+      0.8011880280740145,
+      0.937183043909456
+     ],
+     "n": 16
+    },
+    "64K": {
+     "rho": 0.7428571428571428,
+     "ci95": [
+      0.7321428571428571,
+      0.7857142857142856
+     ],
+     "n": 15
+    },
+    "poza": {
+     "rho": 0.7181818181818183,
+     "ci95": [
+      0.5636363636363637,
+      0.8454545454545455
+     ],
+     "n": 11
+    }
+   }
+  },
+  "bezdedup-natywny": {
+   "calosc": {
+    "sesje": 319,
+    "segmenty": 7722,
+    "bajty": 21385998
+   },
+   "podzbiory": {
+    "EN-BENCH": {
+     "sesje": 200,
+     "segmenty": 1645,
+     "bajty": 11438471
+    },
+    "PL-DYRYGENT": {
+     "sesje": 46,
+     "segmenty": 1938,
+     "bajty": 3290948
+    },
+    "PL-OPENCODE": {
+     "sesje": 73,
+     "segmenty": 4139,
+     "bajty": 6656579
+    }
+   },
+   "role": {
+    "assistant": {
+     "sesje": 285,
+     "segmenty": 791,
+     "bajty": 366568
+    },
+    "reasoning": {
+     "sesje": 12,
+     "segmenty": 40,
+     "bajty": 20904
+    },
+    "tool_call": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2266309
+    },
+    "tool_result": {
+     "sesje": 261,
+     "segmenty": 3071,
+     "bajty": 18207668
+    },
+    "user": {
+     "sesje": 319,
+     "segmenty": 415,
+     "bajty": 524549
+    }
+   },
+   "podtypy": {
+    "json": {
+     "sesje": 269,
+     "segmenty": 4050,
+     "bajty": 11577559
+    },
+    "kod": {
+     "sesje": 23,
+     "segmenty": 54,
+     "bajty": 259927
+    },
+    "md": {
+     "sesje": 145,
+     "segmenty": 267,
+     "bajty": 892710
+    },
+    "proza": {
+     "sesje": 316,
+     "segmenty": 1068,
+     "bajty": 669724
+    },
+    "sciezki": {
+     "sesje": 22,
+     "segmenty": 34,
+     "bajty": 23218
+    },
+    "terminal": {
+     "sesje": 101,
+     "segmenty": 2249,
+     "bajty": 7962860
+    }
+   },
+   "jezyki": {
+    "brak": {
+     "sesje": 117,
+     "segmenty": 117,
+     "bajty": 3938
+    },
+    "en": {
+     "sesje": 293,
+     "segmenty": 2115,
+     "bajty": 13366368
+    },
+    "inny": {
+     "sesje": 245,
+     "segmenty": 2502,
+     "bajty": 659188
+    },
+    "pl": {
+     "sesje": 182,
+     "segmenty": 2988,
+     "bajty": 7356504
+    }
+   },
+   "kombinacje": {
+    "json wywolan": {
+     "sesje": 263,
+     "segmenty": 3405,
+     "bajty": 2266309
+    },
+    "polska proza": {
+     "sesje": 132,
+     "segmenty": 408,
+     "bajty": 425304
+    }
+   },
+   "zgodnosc_rho": {
+    "128K": {
+     "rho": 0.7051948051948052,
+     "ci95": [
+      0.6935064935064935,
+      0.7402597402597402
+     ],
+     "n": 21
+    },
+    "256K": {
+     "rho": 0.9285714285714288,
+     "ci95": [
+      0.8214285714285715,
+      0.9285714285714288
+     ],
+     "n": 7
+    },
+    "32K": {
+     "rho": 0.8041444414617414,
+     "ci95": [
+      0.8011880280740145,
+      0.807695842659615
+     ],
+     "n": 16
+    },
+    "64K": {
+     "rho": 0.7249999999999999,
+     "ci95": [
+      0.7071428571428571,
+      0.7678571428571428
+     ],
+     "n": 15
+    },
+    "poza": {
+     "rho": 0.7272727272727273,
+     "ci95": [
+      0.5818181818181819,
+      0.8454545454545455
+     ],
+     "n": 11
+    }
+   }
+  }
+ }
+}
