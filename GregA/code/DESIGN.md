@@ -51,8 +51,8 @@ peak RSS and time.
 5. **Training** (`train_v6.py`, `superbpe.py`, `regexes_v6.py`): two-stage SuperBPE.
 6. **Measurement**: `checks_v6.py` (hygiene), `eval_v6.py` (compression and fertility per domain, the
    eduagarcia/multilingual_tokenizer_benchmark through `leaderboard_v6.py`), `contamination_v6.py` (13-word overlap),
-   `llamacpp_v6.py` (ids of HF vs stock llama.cpp), `run_leaderboard_space.py` (the leaderboard's own evaluator),
-   `chatouteval_v6.py` with `ext_sessions_v6.py` (whole agent sessions in three chat formats).
+   `llamacpp_v6.py` (ids of HF vs stock llama.cpp), `run_leaderboard_space.py` (the leaderboard's own evaluator);
+   whole agent sessions in three chat formats: [`../chatouteval/`](../chatouteval/README.md).
 
 `download.py work` puts the pinned baselines (Slayer v9.1 64k and 128k) and chat templates into `GREGA_WORK`;
 `download_bench_v6.py bench` fetches the benchmark, `download_bench_v6.py punkt` the NLTK data of its word count.
@@ -98,29 +98,6 @@ code/py.sh code/download_bench_v6.py bench                # benchmark @ 74fa5907
 
 A language row is the sum over its `standard` rows (`total_chars / total_tokens`, `total_tokens / total_words`);
 parity is the `parity` row's tokens over the tokenizer's own English `parity` tokens.
-
-## Chat-format measurement in the README
-
-`chatouteval_v6.py` renders whole agent sessions with the Slayer, LFM2 and LFM3 chat templates (`download.py work`),
-removes the special tokens of the format's own tokenizer and counts characters per token. It reads test data, so it
-needs `--final`. External sessions are converted first by `ext_sessions_v6.py`:
-
-```sh
-hf download --repo-type dataset Exgentic/agent-llm-traces-v2 --revision a66623128fe567c67c3cc467642c671a465f8fc2 \
-    --local-dir "$GREGA_DATA/exgentic-agent-llm-traces-v2-a6662312"
-hf download --repo-type dataset hkust-nlp/Toolathlon-Trajectories --revision 6194034105bc27fa438447172be0e7b4e35396e4 \
-    --include '*_1.jsonl' --local-dir "$GREGA_DATA/toolathlon-trajectories-61940341"
-code/py.sh code/ext_sessions_v6.py --source exgentic --per-cell 10
-code/py.sh code/ext_sessions_v6.py --source toolathlon --per-task 3
-T="--final --tok c-64k=published/v6.0c/grega-multi-v6.0c-64k.json:C:native --baselines grega_v5.2_64k arek_v9.1_64k ponczek_v2_64k"
-code/py.sh code/chatouteval_v6.py --name c-final-dataset04 $T                      # dataset04 test_ood / test_id
-code/py.sh code/chatouteval_v6.py --name c-final-exgentic $T \
-    --sessions "$GREGA_DATA/chatouteval-exgentic-a6662312/sessions.jsonl"
-code/py.sh code/chatouteval_v6.py --name c-final-toolathlon $T \
-    --sessions "$GREGA_DATA/chatouteval-toolathlon-61940341/sessions.jsonl"
-```
-
-128k: the same with `published/v6.0c/grega-multi-v6.0c-128k.json` and `grega_v5.2_128k arek_v9.1_128k ponczek_128k`.
 
 ## How the trainer works
 
