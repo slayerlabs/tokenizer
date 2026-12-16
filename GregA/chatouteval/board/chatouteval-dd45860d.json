@@ -1,0 +1,700 @@
+{
+ "spec_version": "v0.4",
+ "generated_by": {
+  "tool": "github.com/slayerlabs/tokenizer/GregA/chatouteval",
+  "git_commit": "921dbba65a1cc2cd4de16b96268e7ef8ac44382d",
+  "git_dirty": false,
+  "created": "2026-12-16T22:03:15+01:00",
+  "run": "board-dd45860d",
+  "smoke_run_limit": null,
+  "formats": [
+   "slayer",
+   "lfm2",
+   "lfm3"
+  ],
+  "tools_weight": 0.4,
+  "bootstrap": {
+   "replicates": 1000,
+   "seed": 0,
+   "unit": "session, within each set"
+  },
+  "patched_cells": {
+   "tokenizers": [
+    "bielik-1.5b-v3.0",
+    "bielik-11b-v2.6"
+   ],
+   "from_run": "board-dd45860d-bielik-fix",
+   "reason": "tokenizer.json stores truncation at 32768 tokens; re-measured with truncation and padding switched off (slayerlabs/tokenizer PR #49, merged as 921dbba). Control tokenizers re-measured with the fix gave bit-identical cells, so the other 70 cells equal what 921dbba produces."
+  },
+  "measured_at_commit": "0a35be1ffea25f4d45078e4565ae21ab500982d3",
+  "leaderboard_revision": "dd45860d97b7c4c1ed0d4842c23ada51ecee4b1f",
+  "overrides": {
+   "tokenizers:polish_bpe_32k": "model:SlayerLab/slayer-scratch@8a273e6fd6e05b56d9d05e15e0de8232f8be3548:tokenizers/polish_bpe_32k.json",
+   "indor-tokenizer-128k-v2": "model:kurcontko/indor-tokenizer-128k-v2@628712f9e2f81399d01e2c503ac3afd4f7aff917"
+  }
+ },
+ "datasets": [
+  {
+   "key": "chatouteval",
+   "name": "ChatOutEval · agent sessions",
+   "source_repo": "slayerlabs/tokenizer",
+   "revision": "921dbba65a1cc2cd4de16b96268e7ef8ac44382d",
+   "source_url": "https://github.com/slayerlabs/tokenizer/blob/921dbba65a1cc2cd4de16b96268e7ef8ac44382d/GregA/chatouteval/README.md",
+   "license": "CDLA-Permissive-2.0 (Exgentic) · CC-BY-4.0 (Toolathlon)",
+   "text": true,
+   "experimental": true
+  }
+ ],
+ "cells": {
+  "chatouteval": {
+   "Qwen3.5-2B": {
+    "value": 3.5172857941799385,
+    "ci": [
+     3.4599791154612842,
+     3.569245285442307
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "tokenizers:polish_bpe_32k": {
+    "value": 2.102336522211681,
+    "ci": [
+     2.076819191613342,
+     2.125979503611872
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "tokenizers:GollemTokenizer-49152": {
+    "value": 3.4411882967723244,
+    "ci": [
+     3.3932150694840573,
+     3.4874450129896593
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "LFM3-1.7B": {
+    "value": 3.6804430198669116,
+    "ci": [
+     3.637919705801222,
+     3.71963913465251
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "gemma-4-E2B-it": {
+    "value": 3.3493423442107564,
+    "ci": [
+     3.297721486783193,
+     3.3963066397157315
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "Slayer1B-1.10-Instruct-08.12": {
+    "value": 2.9844287346202463,
+    "ci": [
+     2.9356420778919214,
+     3.0284526578231223
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v9.1-64k": {
+    "value": 4.358583292046752,
+    "ci": [
+     4.296728893081962,
+     4.415998735802514
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v9.1-128k": {
+    "value": 4.696269604726191,
+    "ci": [
+     4.633945771062782,
+     4.752207992809189
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-v3-128k": {
+    "value": 4.886248037967226,
+    "ci": [
+     4.817198724141014,
+     4.951024504982367
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v9.2-64k": {
+    "value": 4.374456584477017,
+    "ci": [
+     4.311549558288852,
+     4.432352932175517
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "indor-tokenizer-128k-v2": {
+    "value": 4.385972258469656,
+    "ci": [
+     4.320989399211534,
+     4.444608536645102
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "bielik-7b-v0.1": {
+    "value": 3.1011879992279465,
+    "ci": [
+     3.0538528535417617,
+     3.1446858613754287
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "bielik-11b-v2.3": {
+    "value": 3.1011879992279465,
+    "ci": [
+     3.0538528535417617,
+     3.1446858613754287
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "bielik-1.5b-v3.0": {
+    "value": 1.977702715287486,
+    "ci": [
+     1.9446739797316688,
+     2.0101754774486413
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "bielik-11b-v2.6": {
+    "value": 3.1011879992279465,
+    "ci": [
+     3.0538528535417617,
+     3.1446858613754287
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "bielik-one-11b-v3.0-r1": {
+    "value": 3.1011879992279465,
+    "ci": [
+     3.0538528535417617,
+     3.1446858613754287
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "polish-gpt2-medium": {
+    "value": 2.039744709902763,
+    "ci": [
+     2.00838897817275,
+     2.0720168905013687
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "dynaword-128k-g220mb-l50mb": {
+    "value": 2.639751015800441,
+    "ci": [
+     2.606169996728125,
+     2.669659473444368
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "dynaword-128k-g500mb-l50mb": {
+    "value": 2.5899718714533027,
+    "ci": [
+     2.555936926171568,
+     2.6218268043841597
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "dynaword-128k-gfull-l50mb": {
+    "value": 2.503315164016907,
+    "ci": [
+     2.467488417697881,
+     2.5355743834770963
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "dynaword-32k": {
+    "value": 2.076176115097668,
+    "ci": [
+     2.051956241570311,
+     2.098952627379313
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "dynaword-32k-220mb": {
+    "value": 2.1658073835472265,
+    "ci": [
+     2.1380887992918187,
+     2.1908075522616284
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "dynaword-64k-220mb": {
+    "value": 2.3839511511050726,
+    "ci": [
+     2.3509322344561294,
+     2.4134777708006507
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "GoLLeM-110M-PL-v2": {
+    "value": 2.076176115097668,
+    "ci": [
+     2.051956241570311,
+     2.098952627379313
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pollock-mini-lm-125m": {
+    "value": 2.933429910040491,
+    "ci": [
+     2.8870511647689163,
+     2.97412320423445
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "GoLLeM-45M-PL": {
+    "value": 2.257553615522372,
+    "ci": [
+     2.2276860084763253,
+     2.284465866682683
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "Slayer149-balanced": {
+    "value": 2.798609113307121,
+    "ci": [
+     2.7511748333361528,
+     2.8416220160403682
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "TokenizerTest-32m-B": {
+    "value": 1.8315685808990836,
+    "ci": [
+     1.8035508225494048,
+     1.8600842384880207
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "Slayer139-1.01": {
+    "value": 3.12635731801049,
+    "ci": [
+     3.0736434952212894,
+     3.172378613526417
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pollock-2.0-polishdynaword-150m": {
+    "value": 2.3833526477366997,
+    "ci": [
+     2.348793546393132,
+     2.4134529230787183
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-v8-64k": {
+    "value": 3.6658252023265856,
+    "ci": [
+     3.6110051163190824,
+     3.7173933745081857
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "ania-tok128k": {
+    "value": 4.339247759049864,
+    "ci": [
+     4.248701697562987,
+     4.421776749845172
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "ania-tok160k": {
+    "value": 4.419634228469897,
+    "ci": [
+     4.3278994606023256,
+     4.503737634587591
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "ania-tok200k": {
+    "value": 4.48762998082091,
+    "ci": [
+     4.393371378601297,
+     4.572880140074188
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "ania-tok64k": {
+    "value": 4.057097583131765,
+    "ci": [
+     3.9754357505709788,
+     4.130701655595771
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-96k": {
+    "value": 4.79476192002731,
+    "ci": [
+     4.724954083608236,
+     4.860285187054145
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-early-128k": {
+    "value": 4.923961161829001,
+    "ci": [
+     4.8531438025122835,
+     4.9895692136138825
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-v1-64k": {
+    "value": 4.567095256451069,
+    "ci": [
+     4.499221152334805,
+     4.631090327104987
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-v2-64k": {
+    "value": 4.532166598493409,
+    "ci": [
+     4.467843624490925,
+     4.5909923405299935
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-v3-32k": {
+    "value": 4.075101460758352,
+    "ci": [
+     4.012116476511158,
+     4.132466812906213
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "pOnczek-v3-64k": {
+    "value": 4.504490582161817,
+    "ci": [
+     4.436779212814815,
+     4.565739966122001
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v10-128k-pathpiece": {
+    "value": 4.781302505736067,
+    "ci": [
+     4.711451489528828,
+     4.8425724157825805
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v11.1-64k-bpe": {
+    "value": 3.9743726608304786,
+    "ci": [
+     3.9136732223560866,
+     4.032545435476299
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v11.1-64k-pathpiece": {
+    "value": 4.055278416729172,
+    "ci": [
+     3.9921733180964174,
+     4.1161826180125365
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v11.1-96k-bpe": {
+    "value": 4.1706690955767085,
+    "ci": [
+     4.109660291846248,
+     4.229260790607733
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v11.1-96k-pathpiece": {
+    "value": 4.253421479918361,
+    "ci": [
+     4.189990237082559,
+     4.31534887913833
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v11.1-128k-bpe": {
+    "value": 4.294727842491175,
+    "ci": [
+     4.2319268166637425,
+     4.354729472257734
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v11.1-128k-pathpiece": {
+    "value": 4.3824712478419885,
+    "ci": [
+     4.317501287542225,
+     4.446751767864185
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "aciciapla-pl-en-code-64k": {
+    "value": 3.677871094126037,
+    "ci": [
+     3.6024417772460264,
+     3.7458694560621852
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "aciciapla-pl-en-code-128k": {
+    "value": 4.023648123070045,
+    "ci": [
+     3.939426891006987,
+     4.100434308427927
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "aciciapla-pl-en-code-64k-ns": {
+    "value": 3.2368671711916597,
+    "ci": [
+     3.181321980163515,
+     3.2865836214745596
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "aciciapla-pl-en-code-128k-ns": {
+    "value": 3.399705014114644,
+    "ci": [
+     3.342568992895409,
+     3.45082883402029
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "grega-multi-v6.0c-128k": {
+    "value": 4.934616010796574,
+    "ci": [
+     4.851622980840765,
+     5.012193015974601
+    ],
+    "status": "own benchmark",
+    "overlap": false
+   },
+   "bielik-11b-v3.2": {
+    "value": 3.1105232183068026,
+    "ci": [
+     3.0624997576011657,
+     3.154210100419018
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "indor-tokenizer-64k-v2.4c": {
+    "value": 4.327096573821947,
+    "ci": [
+     4.262434522790175,
+     4.386467248781843
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "indor-tokenizer-128k-v2.4c": {
+    "value": 4.596195392498275,
+    "ci": [
+     4.528821984382038,
+     4.657913864052424
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "grega-multi-v6.0c-64k": {
+    "value": 4.5685846944035005,
+    "ci": [
+     4.491302013773593,
+     4.64052325867144
+    ],
+    "status": "own benchmark",
+    "overlap": false
+   },
+   "pOnczek-v4-128k": {
+    "value": 4.829721906356174,
+    "ci": [
+     4.757191212153919,
+     4.897144087992458
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "HIP-BEAT": {
+    "value": 3.271559476385281,
+    "ci": [
+     3.199656978806504,
+     3.335396469126773
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "HIP-BEAT-256k": {
+    "value": 4.1379798282495015,
+    "ci": [
+     4.062130181816823,
+     4.20417685287164
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-superbpe-32k": {
+    "value": 2.911296634044348,
+    "ci": [
+     2.848140500812064,
+     2.9732512284974364
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-superbpe-64k": {
+    "value": 3.3144626590409842,
+    "ci": [
+     3.2413607731109653,
+     3.3791608100669244
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-superbpe-128k": {
+    "value": 3.8308250538517243,
+    "ci": [
+     3.7581641625579834,
+     3.8915550506182215
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-superbpe-256k": {
+    "value": 4.112482680826665,
+    "ci": [
+     4.038539003533915,
+     4.1763592358149255
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "HIP-tokenizer": {
+    "value": 4.210306420289317,
+    "ci": [
+     4.134112114660238,
+     4.277272734243933
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "HIP-tokenizer-128k": {
+    "value": 3.920623886343595,
+    "ci": [
+     3.8474495952829724,
+     3.9857248444917746
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "CILLM-Splot-PL-128K": {
+    "value": 2.4524465041283174,
+    "ci": [
+     2.418160644099039,
+     2.484600692108081
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "CILLM-Splot-Multi-128K": {
+    "value": 3.174573784229518,
+    "ci": [
+     3.1304162440712235,
+     3.217272696467313
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "tokenizatorex-2.2-32k": {
+    "value": 1.9901612956604728,
+    "ci": [
+     1.9604188066430297,
+     2.021502115918348
+    ],
+    "status": "lossy",
+    "overlap": false
+   },
+   "CILLM-Splot-Multi-256K": {
+    "value": 5.50245314295875,
+    "ci": [
+     5.391477924049231,
+     5.610744614134011
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v10-32k-pathpiece": {
+    "value": 4.023496698539457,
+    "ci": [
+     3.961766244362746,
+     4.082438710627109
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "slayer-tokenizer-v10-256k-pathpiece": {
+    "value": 5.080789805543254,
+    "ci": [
+     5.008627300401235,
+     5.145633985008315
+    ],
+    "status": null,
+    "overlap": false
+   }
+  }
+ }
+}
