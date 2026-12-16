@@ -2,7 +2,9 @@
 
 ChatOutEval mierzy, jak dobrze tokenizer kompresuje to, co model agentowy naprawdę czyta i pisze: całe sesje agenta
 (prompt systemowy, definicje narzędzi, wiadomości, wywołania i wyniki narzędzi) zapisane szablonem czatu konkretnej
-rodziny modeli. **Każdy format czatu ma osobny wynik**, a obok nich podawana jest ich średnia.
+rodziny modeli. Wynik to **jedna liczba na tokenizer (ChatOutEval)**. Obok niej narzędzie podaje wszystkie wartości
+cząstkowe: wynik każdego formatu czatu, kompresję definicji narzędzi i reszty sesji osobno, każdą wartość także na
+zbiór i grupę. Widać więc, gdzie tokenizer traci.
 
 ## Koncepcja
 
@@ -16,9 +18,8 @@ czasu czyta co innego:
 
 Ta sama sesja wygląda różnie w zależności od formatu czatu. Wywołanie `get_weather(city="Kraków")` to w jednym
 formacie blok JSON, w drugim wywołanie w stylu Pythona, w trzecim znaczniki XML. Tokenizer, który dobrze kompresuje
-jeden zapis, może gorzej kompresować inny. Dlatego ChatOutEval renderuje każdą sesję każdym z trzech szablonów i podaje
-wynik osobno dla każdego formatu. Średnia z formatów jest podawana obok jako dodatkowa kolumna, nigdy zamiast
-nich, bo sama ukrywałaby właśnie tę różnicę.
+jeden zapis, może gorzej kompresować inny. Dlatego ChatOutEval renderuje każdą sesję każdym z trzech szablonów i liczy
+wynik każdego formatu osobno. ChatOutEval to ich zwykła średnia, więc każdy format waży tyle samo.
 
 Założenia pomiaru:
 
@@ -32,10 +33,25 @@ Założenia pomiaru:
 - **Tylko dane spoza treningu.** Żaden z obu zbiorów nie jest źródłem korpusu treningowego tokenizerów GregA (lista
   źródeł: `../published/v6.0c/bom-v6.json`). Oba są publiczne, więc każdy może powtórzyć pomiar. Sprawdzenie
   13-wyrazowych ciągów (`../code/contamination_v6.py`) na tekście treningowym v6.0c: 4,5% dokumentów sesji (wiadomość,
-  wynik narzędzia, zestaw definicji narzędzi) ma choć jeden ciąg wspólny z treningiem. Są to głównie definicje
-  narzędzi (44%) i wyniki narzędzi (8%): te same publiczne narzędzia oraz treści stron i plików, które są też w danych
-  z sieci i kodu. Wiadomości użytkownika i modelu: 0,4%.
-- **Waga zbioru = rozmiar jego tekstu.** Wynik formatu to suma po wszystkich sesjach obu zbiorów, więc żaden mały
+  argumenty wywołania, wynik narzędzia, zestaw definicji narzędzi sesji) ma choć jeden ciąg wspólny z treningiem.
+  Najczęściej trafienie mają zestawy definicji narzędzi (44% z nich), rzadziej wyniki narzędzi (8%), argumenty wywołań
+  (1,5%) oraz wiadomości użytkownika i modelu (0,4%). To te same publiczne narzędzia oraz treści stron i plików, które
+  są też w danych z sieci i kodu. Wyników narzędzi jest jednak najwięcej, więc to one dają 68% wszystkich trafień, a
+  definicje 17%.
+- **Definicje narzędzi i reszta sesji osobno, ze stałą wagą.** Definicje narzędzi to JSON Schema, które agent
+  dostaje w każdym zapytaniu. Ich udział w sesji zależy od agenta i zbioru: w formacie Slayer to około 49% bajtów w
+  Exgentic i 23% w Toolathlonie, a w grupach Exgentic od 11% (BrowseComp-Plus) do 88% (AppWorld). Tokenizer może
+  kompresować definicje bardzo dobrze, a resztę sesji słabo, albo odwrotnie. Wynik formatu ustala więc udział
+  definicji na stałe: 40% bajtów to definicje, 60% reszta sesji (prompt systemowy, wiadomości, wywołania, wyniki
+  narzędzi, tekst szablonu). **Skąd 0,4:** w obu zbiorach razem definicje to 39,4% bajtów w formacie `slayer`, 40,9%
+  w `lfm2` i 39,1% w `lfm3`, średnio 39,8%; 0,4 to ta wartość zaokrąglona. To wybór, nie wielkość mierzona przy
+  każdym przebiegu: dzięki temu waga definicji w wyniku nie zależy od tego, ile sesji z której grupy weszło do
+  próbki. Części łączy się przez tokeny, nie przez średnią z BPT: wynik to BPT sesji złożonej w 40% z definicji i w
+  60% z reszty. Średnia arytmetyczna z BPT zawyżałaby część, która już kompresuje się
+  najlepiej. Przykład na 1000 bajtach: poprawa definicji z 6 do 7 BPT oszczędza 400/6 − 400/7 ≈ 9,5 tokena, a
+  poprawa reszty z 4 do 4,25 BPT oszczędza 600/4 − 600/4,25 ≈ 8,8 tokena. Oszczędność jest prawie ta sama, a średnia
+  arytmetyczna liczyłaby pierwszą poprawę jako +0,4, drugą jako +0,15.
+- **Waga zbioru = rozmiar jego tekstu.** Każda część jest sumowana po wszystkich sesjach obu zbiorów, więc żaden mały
   zbiór nie decyduje o kolejności ponad swój udział w tekście (Exgentic około 63%, Toolathlon około 37%).
 - **Odtwarzalność.** Rewizje zbiorów i szablonów są przypięte, a pliki sprawdzane po SHA-256, także plik sesji po
   konwersji. Każdy mierzy na bajt w bajt tych samych sesjach.
@@ -69,33 +85,43 @@ Każda sesja jest sprowadzana do jednego formatu: `messages` (rola, treść, wyw
 
 1. `prepare` pobiera źródła zbiorów, konwertuje je do jednego formatu sesji i sprawdza SHA-256 wyniku. Liczy też
    słowa treści każdej sesji i sprawdza, czy szablony w `templates/` są równe plikom na Hubie.
-2. `run` renderuje każdą sesję każdym szablonem, bez promptu generacji.
+2. `run` renderuje każdą sesję każdym szablonem, bez promptu generacji: raz w całości i raz bez definicji narzędzi.
 3. Z wyrenderowanego tekstu usuwa tokeny specjalne tokenizera danego formatu (lista w `templates/<format>/format.json`).
    Usuwane są wszystkie wystąpienia, także te w treści sesji (np. tekst `<|im_start|>` cytowany w wyniku narzędzia).
    W tych zbiorach to mniej niż 0,001% znaków treści: 476 znaków w 3 sesjach Toolathlonu i 153 znaki w 9 sesjach
    Exgentic dla LFM2.
-4. Każdy mierzony tokenizer koduje ten tekst. Zliczane są znaki, bajty UTF-8 i tokeny każdej sesji.
-   Bajty liczone są przed normalizacją tokenizera.
+4. Każdy mierzony tokenizer koduje oba teksty. Zliczane są znaki, bajty UTF-8 i tokeny każdej sesji. Część
+   „definicje narzędzi” to różnica bajtów i tokenów między sesją z definicjami a sesją bez nich (z nagłówkiem, który
+   szablon dodaje wokół listy narzędzi). Część „reszta” to wszystko inne. Bajty liczone są przed normalizacją
+   tokenizera.
 5. Wskaźniki dla każdej pary (format, tokenizer):
-   - **CPT** = znaki / tokeny (więcej = lepiej);
-   - **BPT** = bajty UTF-8 / tokeny (więcej = lepiej; w tej jednostce liczy Slayer of Tokenizers Leaderboard);
-   - **fertility** = tokeny / słowa (mniej = lepiej). Słowa liczy się raz na sesję, na samej treści (prompt
-     systemowy, wiadomości, argumenty wywołań, definicje narzędzi), więc mianownik jest ten sam dla każdego formatu.
-     Liczenie słów jak w Multilingual Tokenizer Leaderboard: JSON leksemami pygments, resztę `word_tokenize` z NLTK.
+   - **BPT** = bajty UTF-8 / tokeny (więcej = lepiej; w tej jednostce liczy Slayer of Tokenizers Leaderboard),
+     osobno dla definicji narzędzi (`tools_bpt`), dla reszty (`rest_bpt`) i dla całej sesji bez wag (`bpt`);
+   - **wynik formatu** (`score`) = 1 / (0,4 / `tools_bpt` + 0,6 / `rest_bpt`), czyli BPT sesji, w której definicje
+     narzędzi to 40% bajtów (stała `TOOLS_WEIGHT` w `chatouteval.py`);
+   - **CPT** = znaki / tokeny całej sesji (więcej = lepiej);
+   - **fertility** = tokeny / słowa całej sesji (mniej = lepiej). Słowa liczy się raz na sesję, na samej treści
+     (prompt systemowy, wiadomości, argumenty wywołań, definicje narzędzi), więc mianownik jest ten sam dla każdego
+     formatu. Liczenie słów jak w Multilingual Tokenizer Leaderboard: JSON leksemami pygments, resztę
+     `word_tokenize` z NLTK.
 6. Każda wartość to stosunek sum po sesjach: wartość grupy i zbioru po ich sesjach, a **wartość formatu po
-   wszystkich sesjach obu zbiorów**. Każdy zbiór waży więc tyle, ile jego tekst.
-7. **Średnia formatów** to zwykła średnia z wartości trzech formatów, podawana w osobnej kolumnie obok nich.
+   wszystkich sesjach obu zbiorów**. Każdy zbiór waży więc tyle, ile jego tekst. Grupa bez definicji narzędzi nie ma
+   wyniku ani `tools_bpt` (w raporcie `–`).
+7. **ChatOutEval** = zwykła średnia wyników trzech formatów. Tak samo liczone są średnie formatów pozostałych
+   wskaźników (kolumna `mean of formats`).
 8. **Przedział ufności 95%**: bootstrap po sesjach, 1000 powtórzeń ze stałym ziarnem (seed 0). W każdym powtórzeniu
-   sesje każdego zbioru są losowane ze zwracaniem osobno w każdym zbiorze, a wartości zbiorów, formatów (sumy po
-   obu zbiorach) i średniej formatów liczone od nowa. Wszystkie tokenizery i formaty dostają te same losowania, więc
-   ich różnice są porównywane na tych samych sesjach.
+   sesje każdego zbioru są losowane ze zwracaniem osobno w każdym zbiorze, a wszystkie wskaźniki zbiorów, formatów
+   (sumy po obu zbiorach) i średnie formatów, z ChatOutEval włącznie, liczone od nowa. Wszystkie tokenizery i
+   formaty dostają te same losowania, więc ich różnice są porównywane na tych samych sesjach.
 9. **Sprawdzenie bezstratności**: dla każdej sesji, formatu i tokenizera sprawdzane jest, czy
    `decode(encode(tekst)) == tekst`. Jeśli dla choćby jednej sesji nie, wynik tego formatu jest oznaczony jako stratny
    (`lossy`), tak jak na leaderboardzie. Przykład: tokenizer z normalizatorem NFC (np. Qwen3.5) nie oddaje sesji,
    której tekst nie jest w NFC.
 
-Po przebiegu narzędzie wypisuje na konsolę trzy tabele, po jednej na wskaźnik: tokenizer × (`slayer`, `lfm2`, `lfm3`,
-`mean of formats`), oraz wynik sprawdzenia bezstratności. Te same tabele otwierają `RESULTS.md`.
+Po przebiegu narzędzie wypisuje na konsolę tabelę ChatOutEval z wynikiem każdego formatu, potem po jednej tabeli
+na wskaźnik cząstkowy (`tools_bpt`, `rest_bpt`, `bpt`, `cpt`, `fertility`): tokenizer × (`slayer`, `lfm2`, `lfm3`,
+`mean of formats`), i wynik sprawdzenia bezstratności. Tokenizery są ułożone od najlepszego ChatOutEval. Te same
+tabele są w `RESULTS.md`, zaraz po tabeli sesji.
 
 ## Formaty czatu
 
@@ -220,7 +246,7 @@ cd GregA/chatouteval
 uv run chatouteval.py prepare      # raz: zbiory sesji, liczba słów, NLTK, sprawdzenie szablonów
 uv run chatouteval.py run --name moje \
     --tok v6.0c-64k=../published/v6.0c/grega-multi-v6.0c-64k.json \
-    --tok slayer-v9.1-64k=SlayerLab/slayer-tokenizer-v9.1-64k \
+    --tok slayer-v11.1-64k=SlayerLab/slayer-tokenizer-v11.1-64k-bpe \
     --tok mój-katalog=/ścieżka/do/katalogu/z/tokenizer.json
 # wszystkie tokenizery z pliku danych leaderboardu, pod rewizjami, które on przypina
 uv run chatouteval.py run --name board --leaderboard-tokenizers leaderboard.json
@@ -242,42 +268,42 @@ uv run chatouteval.py run --name board --leaderboard-tokenizers leaderboard.json
 - `prepare` pobiera źródła zbiorów (około 900 MB) do zwykłego cache Hugging Face, a wynik konwersji (około 200 MB
   razem z NLTK) zapisuje w `cache/` obok skryptu (`CHATOUTEVAL_CACHE` zmienia to miejsce). `--src ZBIÓR=KATALOG` bierze
   źródła z lokalnej kopii zamiast z Huba. Na jednym komputerze (16 rdzeni) `prepare` trwa około 1,5 min (bez
-  pobierania), a pełny `run` dla dwóch tokenizerów około 1,5 min.
+  pobierania), a pełny `run` dla dwóch tokenizerów około 2,5 min.
 - Testy: `uv run pytest -q`.
 
 ## Wyniki
 
 `results/NAZWA/RESULTS.md` zawiera kolejno:
 
-- tabelę sesji;
-- dla każdego wskaźnika jedną tabelę tokenizer × format, z kolumną `mean of formats` (wartości po obu zbiorach
-  razem);
-- przedziały ufności 95% dla BPT i CPT;
+- tabelę sesji ze znakami i udziałem definicji narzędzi w bajtach, na format;
+- ChatOutEval z wynikiem każdego formatu, potem po jednej tabeli tokenizer × format (z kolumną `mean of formats`) na
+  każdy wskaźnik cząstkowy; wartości po obu zbiorach razem;
+- przedziały ufności 95% dla wyniku, `tools_bpt`, `rest_bpt` i `bpt`;
 - wynik sprawdzenia bezstratności: które tokenizery nie oddają których sesji (liczba i pierwsza sesja na zbiór);
-- dla każdego formatu CPT i fertility na zbiór i na grupę.
+- dla każdego formatu wynik, `tools_bpt`, `rest_bpt` i fertility na zbiór i na grupę.
 
 `results/NAZWA/results.json`:
 
-- `scores[tokenizer][format]`: `cpt`, `bpt`, `fertility` (wszystkie zbiory razem), `ci` (przedziały ufności tych
-  wskaźników), `lossy_sessions` oraz `sets[zbiór]` z tymi samymi polami i `groups[grupa]`;
-- `means[tokenizer]`: `cpt`, `bpt`, `fertility` jako średnia z formatów, ich `ci` oraz `sets[zbiór]` (średnia z
-  formatów na zbiór);
+- `means[tokenizer]`: `score` (to jest **ChatOutEval**) i średnie formatów pozostałych wskaźników, ich `ci` oraz
+  `sets[zbiór]` (średnie formatów na zbiór);
+- `scores[tokenizer][format]`: `score`, `tools_bpt`, `rest_bpt`, `bpt`, `cpt`, `fertility` (wszystkie zbiory
+  razem), `ci` (przedziały ufności tych wskaźników), `lossy_sessions` oraz `sets[zbiór]` z tymi samymi polami i
+  `groups[grupa]`;
 - `lossy[tokenizer][format][zbiór]`: identyfikatory sesji, których tokenizer nie oddaje dokładnie;
-- `counts[zbiór][grupa]`: surowe sumy (sesje, słowa, znaki, bajty, tokeny), z których liczone są wskaźniki;
-- `meta`: commit tego repozytorium, wersje pakietów, SHA-256, rewizja i rozmiar słownika każdego tokenizera,
-  pominięte tokenizery z powodem, formaty, metadane zbiorów.
+- `counts[zbiór][grupa]`: surowe sumy (sesje, słowa, znaki, bajty, tokeny, bajty i tokeny definicji narzędzi), z
+  których liczone są wskaźniki;
+- `meta`: commit tego repozytorium, waga definicji narzędzi, wersje pakietów, SHA-256, rewizja i rozmiar słownika
+  każdego tokenizera, pominięte tokenizery z powodem, formaty, metadane zbiorów.
 
 `results/NAZWA/leaderboard.json`: wynik w formacie danych leaderboardu (schemat v0.4), gotowy do dołączenia:
 
-- `datasets`: jeden benchmark na format (`chatout_slayer`, `chatout_lfm2`, `chatout_lfm3`) ze źródłem, rewizją
-  (commit tego narzędzia) i licencjami zbiorów;
-- `cells[benchmark][tokenizer]`: `value` (BPT formatu), `ci` (przedział 95%), `status` (`lossy` albo `null`) i
-  `overlap`. Narzędzie nie zna źródeł treningowych tokenizerów, więc `overlap` zostawia `false` do uzupełnienia przez
-  opiekunów leaderboardu;
-- `benchmark_sets.chatouteval`: propozycja zestawu z trzema benchmarkami;
-- `generated_by`: commit narzędzia, czy drzewo miało niezacommitowane zmiany, nazwa przebiegu, parametry bootstrapu.
-
-Średnia formatów nie jest eksportowana jako osobny benchmark, bo leaderboard sam uśrednia wybrane benchmarki.
+- `datasets`: jeden benchmark `chatouteval` ze źródłem, rewizją (commit tego narzędzia) i licencjami zbiorów;
+- `cells.chatouteval[tokenizer]`: `value` (ChatOutEval), `ci` (przedział 95%), `status` (`lossy`, gdy tokenizer nie
+  oddaje choć jednej sesji w którymkolwiek formacie, albo `null`) i `overlap`. Narzędzie nie zna źródeł
+  treningowych tokenizerów, więc `overlap` zostawia `false` do uzupełnienia przez opiekunów leaderboardu;
+- `benchmark_sets.chatouteval`: propozycja zestawu z tym benchmarkiem;
+- `generated_by`: commit narzędzia, czy drzewo miało niezacommitowane zmiany, nazwa przebiegu, formaty, waga
+  definicji narzędzi, parametry bootstrapu.
 
 ## Pomiar dla Slayer of Tokenizers Leaderboard (HF)
 
@@ -306,22 +332,66 @@ ChatOutEval mierzy tokenizery z tego pliku i oddaje wynik w tym samym schemacie.
 
 4. Wynik do dołączenia do tablicy: `results/board-dd45860d/leaderboard.json` (opis pól w sekcji „Wyniki”). Trzeba
    go wkleić do `data/leaderboard.json` Space'a: wpisy `datasets` i `benchmark_sets` oraz `cells`. Przy okazji trzeba
-   zaktualizować SHA-256 pliku w `index.html` i w `SHA256SUMS`, bo strona go sprawdza. Kolumny zobaczy się na stronie
-   dopiero wtedy, gdy opiekun włączy nowy zestaw benchmarków albo doda je do istniejącego.
+   zaktualizować SHA-256 pliku w `index.html` i w `SHA256SUMS`, bo strona go sprawdza. Kolumnę zobaczy się na stronie
+   dopiero wtedy, gdy opiekun włączy nowy zestaw benchmarków albo doda benchmark do istniejącego.
 
 Pomiar pod leaderboard liczy BPT tak jak leaderboard: bajty UTF-8 przed normalizacją, kodowanie bez tokenów
-specjalnych, stosunek sum. Dochodzą do tego przedział ufności 95% i oznaczenie `lossy`. Różnica: na leaderboardzie
-jednostką jest pojedynczy tekst, tu cała sesja.
+specjalnych, stosunek sum. Dochodzą do tego przedział ufności 95% i oznaczenie `lossy`. Różnice: na leaderboardzie
+jednostką jest pojedynczy tekst, tu cała sesja, a wartość to ChatOutEval, czyli BPT ze stałą wagą definicji narzędzi,
+uśrednione po trzech formatach.
 
-Do decyzji z opiekunami leaderboardu zostaje: czy kolumny wchodzą do średniej rankingu i do kosztów treningu, jak
+Do decyzji z opiekunami leaderboardu zostaje: czy kolumna wchodzi do średniej rankingu i do kosztów treningu, jak
 oznaczyć tokenizery autora benchmarku, kto ustawia `overlap` i czy publikować przygotowane sesje jako zbiór danych na
 Hubie.
+
+## Tokenizery GregA (v5.2, v6.0c) w ChatOutEval
+
+Autor ChatOutEval jest też autorem tokenizerów GregA, a v6.0c i v5.2 mają w ChatOutEval dobre wyniki. Zmierzone
+zostały tokenizery 64K i 128K z leaderboardu: Slayer v10 i v11.1, pOnczek-v3-64k i pOnczek-v4-128k, indor v2.4c
+(64K i 128K) i HIP-BEAT. Wśród nich v6.0c ma najwyższy wynik w obu rozmiarach: 4,569 w 64K i 4,935 w 128K. Za nim
+są v5.2 (4,521 i 4,864), pOnczek-v3-64k (4,504) i pOnczek-v4-128k (4,830). Przedziały ufności tych trzech
+tokenizerów nakładają się w każdym rozmiarze, więc kolejność w czołówce nie jest pewna. Dwie sprawy wymagają
+komentarza.
+
+**Wspólne fragmenty z treningiem nie tłumaczą wyniku.** Żaden z obu zbiorów sesji nie był w danych treningowych, ale
+4,5% dokumentów sesji ma choć jeden 13-wyrazowy ciąg wspólny z tekstem treningowym v6.0c. Trzeba uczciwie powiedzieć,
+skąd się to bierze. Najczęściej dotyczy to definicji narzędzi: trafienie ma 44% zestawów definicji, a wyników
+narzędzi tylko 8%. Definicje nie są unikalne. JSON Schema ma te same klucze i tę samą budowę w każdym narzędziu, a
+popularne narzędzia mają te same opisy w wielu publicznych źródłach. W samych sesjach definicje też się powtarzają:
+około 63 MB definicji to 2,35 MB unikalnego tekstu, a jedna definicja występuje średnio około 24 razy. Mimo to te
+trafienia nie decydują o wyniku:
+
+- Na definicjach narzędzi v6.0c nie jest najlepszy. BPT definicji w 64K (średnia formatów): v5.2 6,32,
+  pOnczek-v3-64k 6,09 (9% jego korpusu to dane agentowe), v6.0c 6,03.
+- W sesjach, których definicje mają trafienie (493 sesje), przewaga v6.0c nie rośnie względem sesji bez trafienia
+  (623 sesje; BPT definicji w formacie `slayer`). Względem pOnczek-v3-64k to +1,3% z trafieniem i −0,3% bez
+  trafienia. Względem indor-tokenizer-64k-v2.4c to +24% z trafieniem i +31% bez trafienia. Względem v5.2, który
+  uczył się na podobnych źródłach, v6.0c jest gorszy w obu grupach (−3,8% z trafieniem, −8,6% bez trafienia).
+- v6.0c wygrywa, bo jest dobry w obu częściach naraz. Na reszcie sesji w 64K lepszy jest tylko
+  indor-tokenizer-64k-v2.4c (4,05 wobec 3,93), który z kolei słabo kompresuje definicje (4,83).
+
+**Prawdopodobna przyczyna: tokenizery GregA uczyły się na sesjach agentowych w tej postaci, w jakiej czyta je
+model.** Nigdy nie był to zapis całej rozmowy jako dokument JSON, w którym treść wiadomości jest napisem ze znakami
+ucieczki (`{"role": "user", "content": "linia\nlinia"}`). Zawsze była to treść już wyjęta z takiego zapisu. Wyniki
+narzędzi zostawały takie, jakie zwróciło narzędzie, więc JSON z API też w nich jest:
+
+- v5.2: całe sesje wyrenderowane formatem czatu Slayera (ChatML, bloki JSON w stylu Hermes), czyli tym samym zapisem
+  co format `slayer` tutaj. Tekst był cięty na 9 znacznikach czatu (`<|im_start|>`, `<tool_call>` i pozostałe), więc
+  żaden wyuczony token ich nie obejmuje (`../published/v5.2/bom-v5.2.json`, `chat_sources` i `markers`).
+- v6.0c: same treści wiadomości (użytkownik, model, argumenty wywołań jako zwykły JSON, wyniki narzędzi) z odkodowanymi
+  znakami ucieczki, bez otoczki ChatML, a definicje narzędzi jako zwykły JSON (decyzja 10 w
+  [`../code/DESIGN.md`](../code/DESIGN.md), `../published/v6.0c/bom-v6.json`).
+
+ChatOutEval mierzy właśnie taki tekst: treść po wyrenderowaniu szablonem, bez tokenów specjalnych. Rozkład tekstu
+treningowego GregA jest więc bliski rozkładowi tekstu w benchmarku. Tokenizer uczony na surowym JSON z API uczy się
+między innymi ciągów ze znakami ucieczki, których model w czacie nie widzi. To hipoteza: nie sprawdzono jej
+tokenizerem kontrolnym uczonym na tych samych danych w surowym JSON.
 
 ## Pliki
 
 | plik | zawartość |
 |---|---|
-| `chatouteval.py` | CLI (`prepare`, `run`), `evaluate`, `measure`, `scores`, `means`, raport |
+| `chatouteval.py` | CLI (`prepare`, `run`), `evaluate`, `measure`, wzór wyniku (`values`, `TOOLS_WEIGHT`), `scores`, `means`, raport |
 | `leaderboard.py` | przedziały ufności (bootstrap) i eksport w schemacie danych leaderboardu |
 | `toksource.py` | wczytywanie tokenizerów: plik, Hub, GitHub, lista tokenizerów leaderboardu |
 | `formats.py` | formaty czatu: renderer Slayera, szablony Jinja, usuwanie tokenów specjalnych, sprawdzenie z Hubem |

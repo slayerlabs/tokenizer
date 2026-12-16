@@ -1,15 +1,21 @@
-"""ChatOutEval: compression of whole agent sessions as a model reads and writes them, one result per chat format.
+"""ChatOutEval: compression of whole agent sessions as a model reads and writes them, in one number per tokenizer.
 
 Each session (system prompt, tool definitions, messages, tool calls and results) is rendered with a chat format's
 template, the special tokens of that format's own tokenizer are removed, and every measured tokenizer encodes the
-rest without parsing special tokens. Per (format, tokenizer): CPT = characters / tokens, BPT = UTF-8 bytes / tokens
-(higher is better), fertility = tokens / words of the session content (lower is better; the same words for every
-format). Every value is a ratio of sums over sessions: a set's over its sessions, a format's over all sessions of all
-sets, so each set weighs as much as its text. The mean of the formats is reported next to them, never instead.
+rest without parsing special tokens. Each session is also rendered without its tool definitions: the difference in
+bytes and tokens is the tool-definition part, what remains is the rest of the session.
+
+Score of a (format, tokenizer): BPT (UTF-8 bytes / tokens) of each part over all sessions of all sets, combined with
+fixed byte shares, `TOOLS_WEIGHT` for the tool definitions and the rest for everything else:
+`score = 1 / (TOOLS_WEIGHT / tools_bpt + (1 - TOOLS_WEIGHT) / rest_bpt)`, the BPT of a session made of those shares
+(the parts are added as tokens, not averaged as BPT). The ChatOutEval value of a tokenizer is the plain mean of its
+format scores. Diagnostics next to it: the BPT of each part, and BPT, CPT (characters / tokens) and fertility
+(tokens / words of the session content) of the whole session, per format, set and group. Every value is a ratio of
+sums over sessions, so each set weighs as much as its text.
 
     uv run chatouteval.py prepare                                    # sessions, word counts, template check
     uv run chatouteval.py run --name NAME --tok v6-64k=../published/v6.0c/grega-multi-v6.0c-64k.json \\
-        --tok slayer-v9.1-64k=SlayerLab/slayer-tokenizer-v9.1-64k [--tok ...]
+        --tok slayer-v11.1-64k=SlayerLab/slayer-tokenizer-v11.1-64k-bpe [--tok ...]
     uv run chatouteval.py run --name board --leaderboard-tokenizers leaderboard.json [--only ID ...]
 
 `--tok NAME=SOURCE`: a `tokenizer.json`, a directory holding one, a Hub repo `[model:|dataset:]owner/name[@rev][:path]`
@@ -36,47 +42,86 @@ import toksource as T  # noqa: E402
 
 CACHE = Path(os.environ.get("CHATOUTEVAL_CACHE", HERE / "cache"))
 BATCH = 16  # sessions encoded in one encode_batch call
-METRICS = {"cpt": ("chars", "CPT, characters per token", "higher is better", max),
-           "bpt": ("bytes", "BPT, UTF-8 bytes per token", "higher is better", max),
-           "fertility": ("words", "Fertility, tokens per word", "lower is better", min)}
+TOOLS_WEIGHT = 0.4  # byte share of the tool definitions in the score; the rest of the session gets the remainder
+# metric: (title, direction, best value of a column)
+METRICS = {
+    "score": (f"Score: BPT, tool definitions weighted {TOOLS_WEIGHT:g}, the rest {1 - TOOLS_WEIGHT:g}",
+              "higher is better", max),
+    "tools_bpt": ("BPT of the tool definitions", "higher is better", max),
+    "rest_bpt": ("BPT of the rest of the session", "higher is better", max),
+    "bpt": ("BPT of the whole session, parts not weighted", "higher is better", max),
+    "cpt": ("CPT, characters per token, whole session", "higher is better", max),
+    "fertility": ("Fertility, tokens per word, whole session", "lower is better", min),
+}
+SUMS = ("chars", "bytes", "words", "tokens", "tools_bytes", "tools_tokens")  # the sums every metric is computed from
+
+
+def _positive(x):
+    return bool((x > 0).all()) if hasattr(x, "all") else x > 0
+
+
+def values(s):
+    """Every metric of METRICS from sums over sessions {SUMS key: number}; numpy arrays of bootstrap replicates work
+    the same. `score` and `tools_bpt` are None when the sessions have no tool definitions."""
+    rest_tpb = (s["tokens"] - s["tools_tokens"]) / (s["bytes"] - s["tools_bytes"])
+    tools = _positive(s["tools_tokens"])
+    tools_tpb = s["tools_tokens"] / s["tools_bytes"] if tools else None
+    return {"score": 1 / (TOOLS_WEIGHT * tools_tpb + (1 - TOOLS_WEIGHT) * rest_tpb) if tools else None,
+            "tools_bpt": 1 / tools_tpb if tools else None, "rest_bpt": 1 / rest_tpb,
+            "bpt": s["bytes"] / s["tokens"], "cpt": s["chars"] / s["tokens"], "fertility": s["tokens"] / s["words"]}
+
+
+def _mean(xs):
+    return None if any(x is None for x in xs) else sum(xs) / len(xs)
 
 
 # --- measurement ---
 
 def _encode(pending, d, toks):
-    """Token counts and the lossless check of the pending sessions [(id, {fmt: text})] of one set."""
+    """Token counts and the lossless check of the pending sessions [(id, {fmt: (text, text without tools)})]."""
     for f in pending[0][1]:
-        texts = [t[f] for _, t in pending]
+        texts = [t[f][0] for _, t in pending]
+        bare = [t[f][1] for _, t in pending]
         fd = d["formats"][f]
         for tok_name, tok in toks.items():
             encs = tok.encode_batch(texts, add_special_tokens=False)
-            fd["tokens"][tok_name] += [len(e.ids) for e in encs]
+            n = [len(e.ids) for e in encs]
+            n_bare = [len(e.ids) for e in tok.encode_batch(bare, add_special_tokens=False)]
+            fd["tokens"][tok_name] += n
+            fd["tools_tokens"][tok_name] += [a - b for a, b in zip(n, n_bare)]
             decoded = tok.decode_batch([e.ids for e in encs], skip_special_tokens=False)
             fd["lossy"][tok_name] += [sid for (sid, _), text, back in zip(pending, texts, decoded) if back != text]
     pending.clear()
 
 
 def evaluate(toks, sets, formats, limit=None, log=print):
-    """Per-session measurement {set: {"id", "group", "words": [per session], "formats": {fmt: {"chars", "bytes":
-    [per session], "tokens": {tok: [per session]}, "lossy": {tok: [ids of sessions not given back exactly]}}}}}.
+    """Per-session measurement {set: {"id", "group", "words": [per session], "formats": {fmt: {"chars", "bytes",
+    "tools_bytes": [per session], "tokens", "tools_tokens": {tok: [per session]}, "lossy": {tok: [ids of sessions
+    not given back exactly]}}}}}. `tools_*` is what the tool definitions add: the session rendered with them minus
+    the session rendered without them.
 
     toks: {name: tokenizers.Tokenizer} (with `encode_special_tokens = True`); sets: {name: prepared set dir};
     formats: [Format]; limit: at most this many sessions per group (smoke runs)."""
     m = {}
     for set_name, set_dir in sets.items():
         d = m[set_name] = {"id": [], "group": [], "words": [],
-                           "formats": {f.name: {"chars": [], "bytes": [], "tokens": {t: [] for t in toks},
+                           "formats": {f.name: {"chars": [], "bytes": [], "tools_bytes": [],
+                                                "tokens": {t: [] for t in toks}, "tools_tokens": {t: [] for t in toks},
                                                 "lossy": {t: [] for t in toks}} for f in formats}}
-        pending = []  # (id, {fmt: text})
+        pending = []  # (id, {fmt: (text, text without tools)})
         for sid, group, messages, tools, words in S.read(set_dir, limit):
             d["id"].append(sid)
             d["group"].append(group)
             d["words"].append(words)
             texts = {}
             for f in formats:
-                texts[f.name] = text = f.final_text(messages, tools)
-                d["formats"][f.name]["chars"].append(len(text))
-                d["formats"][f.name]["bytes"].append(len(text.encode("utf-8")))
+                text = f.final_text(messages, tools)
+                bare = f.final_text(messages, []) if tools else text
+                texts[f.name] = (text, bare)
+                fd = d["formats"][f.name]
+                fd["chars"].append(len(text))
+                fd["bytes"].append(len(text.encode("utf-8")))
+                fd["tools_bytes"].append(fd["bytes"][-1] - len(bare.encode("utf-8")))
             pending.append((sid, texts))
             if len(pending) >= BATCH:
                 _encode(pending, d, toks)
@@ -89,22 +134,25 @@ def evaluate(toks, sets, formats, limit=None, log=print):
 
 
 def group_counts(m):
-    """Sums per group {set: {group: {"sessions", "words", "formats": {fmt: {"chars", "bytes", "tokens": {tok: n},
-    "lossy": {tok: sessions}}}}}}."""
+    """Sums per group {set: {group: {"sessions", "words", "formats": {fmt: {"chars", "bytes", "tools_bytes",
+    "tokens": {tok: n}, "tools_tokens": {tok: n}, "lossy": {tok: sessions}}}}}}."""
     out = {}
     for s, d in m.items():
         groups = out[s] = {}
         for i, g in enumerate(d["group"]):
             c = groups.setdefault(g, {"sessions": 0, "words": 0, "formats": {
-                f: {"chars": 0, "bytes": 0, "tokens": dict.fromkeys(fd["tokens"], 0),
-                    "lossy": dict.fromkeys(fd["tokens"], 0)} for f, fd in d["formats"].items()}})
+                f: {"chars": 0, "bytes": 0, "tools_bytes": 0, "tokens": dict.fromkeys(fd["tokens"], 0),
+                    "tools_tokens": dict.fromkeys(fd["tokens"], 0), "lossy": dict.fromkeys(fd["tokens"], 0)}
+                for f, fd in d["formats"].items()}})
             c["sessions"] += 1
             c["words"] += d["words"][i]
             for f, fd in d["formats"].items():
-                c["formats"][f]["chars"] += fd["chars"][i]
-                c["formats"][f]["bytes"] += fd["bytes"][i]
-                for t, n in fd["tokens"].items():
-                    c["formats"][f]["tokens"][t] += n[i]
+                cf = c["formats"][f]
+                for k in ("chars", "bytes", "tools_bytes"):
+                    cf[k] += fd[k][i]
+                for k in ("tokens", "tools_tokens"):
+                    for t, n in fd[k].items():
+                        cf[k][t] += n[i]
         group_of = dict(zip(d["id"], d["group"]))
         for f, fd in d["formats"].items():
             for t, ids in fd["lossy"].items():
@@ -113,33 +161,39 @@ def group_counts(m):
     return out
 
 
-def _ratio(cells, fmt, tok, metric):
-    tokens = sum(c["formats"][fmt]["tokens"][tok] for c in cells)
-    if metric == "fertility":
-        return tokens / sum(c["words"] for c in cells)
-    return sum(c["formats"][fmt][METRICS[metric][0]] for c in cells) / tokens
+def _sums(cells, fmt, tok):
+    """{SUMS key: sum} of one format and tokenizer over group cells."""
+    s = dict.fromkeys(SUMS, 0)
+    for c in cells:
+        cf = c["formats"][fmt]
+        s["words"] += c["words"]
+        for k in ("chars", "bytes", "tools_bytes"):
+            s[k] += cf[k]
+        for k in ("tokens", "tools_tokens"):
+            s[k] += cf[k][tok]
+    return s
 
 
 def scores(counts, ci=None):
     """{tok: {fmt: {metric, "lossy_sessions", "ci", "sets": {set: {metric, "lossy_sessions", "ci",
-    "groups": {group: {metric}}}}}}}. A format's value is the ratio of the sums over all sessions of all sets, so each
-    set weighs as much as its text. `ci` (from `leaderboard.bootstrap`) is merged in when given."""
+    "groups": {group: {metric}}}}}}}. A format's value is computed from the sums over all sessions of all sets, so
+    each set weighs as much as its text. `ci` (from `leaderboard.bootstrap`) is merged in when given."""
     first = next(iter(next(iter(counts.values())).values()))
     fmts = list(first["formats"])
     toks = list(first["formats"][fmts[0]]["tokens"])
+    every = [c for groups in counts.values() for c in groups.values()]
     out = {}
     for tok in toks:
         out[tok] = {}
         for fmt in fmts:
             per_set = {}
             for s, groups in counts.items():
-                per_set[s] = {m: _ratio(groups.values(), fmt, tok, m) for m in METRICS}
-                per_set[s]["lossy_sessions"] = sum(c["formats"][fmt]["lossy"][tok] for c in groups.values())
+                v = per_set[s] = values(_sums(groups.values(), fmt, tok))
+                v["lossy_sessions"] = sum(c["formats"][fmt]["lossy"][tok] for c in groups.values())
                 if ci:
-                    per_set[s]["ci"] = ci[tok][fmt]["sets"][s]
-                per_set[s]["groups"] = {g: {m: _ratio([c], fmt, tok, m) for m in METRICS} for g, c in groups.items()}
-            every = [c for groups in counts.values() for c in groups.values()]
-            o = out[tok][fmt] = {m: _ratio(every, fmt, tok, m) for m in METRICS}
+                    v["ci"] = ci[tok][fmt]["sets"][s]
+                v["groups"] = {g: values(_sums([c], fmt, tok)) for g, c in groups.items()}
+            o = out[tok][fmt] = values(_sums(every, fmt, tok))
             o["lossy_sessions"] = sum(v["lossy_sessions"] for v in per_set.values())
             if ci:
                 o["ci"] = {m: ci[tok][fmt][m] for m in METRICS}
@@ -148,16 +202,15 @@ def scores(counts, ci=None):
 
 
 def means(sc, ci=None):
-    """{tok: {metric: mean over the formats, "ci", "sets": {set: {metric: mean over the formats}}}}: the plain mean
-    of the per-format values, reported next to them (never instead of them)."""
+    """{tok: {metric: mean over the formats, "ci", "sets": {set: {metric: mean over the formats}}}}. `score` here is
+    the ChatOutEval value of the tokenizer."""
     out = {}
     for tok, by_fmt in sc.items():
         vals = list(by_fmt.values())
-        out[tok] = {m: sum(v[m] for v in vals) / len(vals) for m in METRICS}
+        out[tok] = {m: _mean([v[m] for v in vals]) for m in METRICS}
         if ci:
             out[tok]["ci"] = ci[tok]["mean"]
-        out[tok]["sets"] = {s: {m: sum(v["sets"][s][m] for v in vals) / len(vals) for m in METRICS}
-                            for s in vals[0]["sets"]}
+        out[tok]["sets"] = {s: {m: _mean([v["sets"][s][m] for v in vals]) for m in METRICS} for s in vals[0]["sets"]}
     return out
 
 
@@ -165,7 +218,7 @@ def measure(toks, sets, formats, limit=None, log=print):
     """evaluate + sums + scores with confidence intervals: (counts, scores, means, lossy ids)."""
     m = evaluate(toks, sets, formats, limit, log)
     counts = group_counts(m)
-    ci = L.bootstrap(m, [f.name for f in formats], list(toks), {k: v[0] for k, v in METRICS.items()})
+    ci = L.bootstrap(m, [f.name for f in formats], list(toks), values)
     sc = scores(counts, ci)
     lossy = {t: {f: {s: d["formats"][f]["lossy"][t] for s, d in m.items() if d["formats"][f]["lossy"][t]}
                  for f in sc[t]} for t in sc}
@@ -174,14 +227,20 @@ def measure(toks, sets, formats, limit=None, log=print):
 
 # --- report ---
 
+def _cell(v, bold=False):
+    if v is None:
+        return "–"
+    return f"**{v:.3f}**" if bold else f"{v:.3f}"
+
+
 def _table(header, rows, best):
-    """Markdown table; rows: [(label, [value])]; the best value of each column in bold."""
+    """Markdown table; rows: [(label, [value or None])]; the best value of each column in bold."""
     cols = list(zip(*[v for _, v in rows])) if rows else []
-    tops = [best(c) for c in cols]
+    tops = [best([x for x in c if x is not None], default=None) for c in cols]
     md = ["| tokenizer | " + " | ".join(header) + " |", "|---|" + "---:|" * len(header)]
     for label, vals in rows:
-        cells = [f"**{v:.3f}**" if v == t and len(rows) > 1 else f"{v:.3f}" for v, t in zip(vals, tops)]
-        md.append(f"| {label} | " + " | ".join(cells) + " |")
+        md.append(f"| {label} | " + " | ".join(_cell(v, v is not None and v == t and len(rows) > 1)
+                                               for v, t in zip(vals, tops)) + " |")
     return md
 
 
@@ -194,12 +253,22 @@ def _value(sc_fmt, metric, key):
     return v[metric] if g is None else v["groups"][g][metric]
 
 
+def ranked(mn):
+    """Tokenizers by ChatOutEval value, best first (none last)."""
+    return sorted(mn, key=lambda t: (mn[t]["score"] is None, -(mn[t]["score"] or 0)))
+
+
 def summary(sc, mn):
-    """Markdown tables, one per metric: tokenizer x (each format, mean of the formats); values over all sets."""
-    toks = list(sc)
+    """Markdown: the ChatOutEval value with the score of each format, then one table per diagnostic metric:
+    tokenizer x (each format, mean of the formats). Values over all sets; tokenizers best first."""
+    toks = ranked(mn)
     fmts = list(sc[toks[0]])
-    md = []
-    for m, (_, title, direction, best) in METRICS.items():
+    title, direction, best = METRICS["score"]
+    md = [f"### ChatOutEval ({direction}) and the score of each format", "",
+          f"ChatOutEval = mean of the format scores. {title}.", ""]
+    md += _table(["ChatOutEval", *fmts], [(t, [mn[t]["score"], *(sc[t][f]["score"] for f in fmts)]) for t in toks],
+                 best) + [""]
+    for m, (title, direction, best) in list(METRICS.items())[1:]:
         md += [f"### {title} ({direction})", ""]
         md += _table([*fmts, "mean of formats"], [(t, [*(sc[t][f][m] for f in fmts), mn[t][m]]) for t in toks],
                      best) + [""]
@@ -207,12 +276,12 @@ def summary(sc, mn):
 
 
 def _ci_table(sc, mn, metric):
-    toks = list(sc)
+    toks = ranked(mn)
     fmts = list(sc[toks[0]])
     md = ["| tokenizer | " + " | ".join([*fmts, "mean of formats"]) + " |", "|---|" + "---:|" * (len(fmts) + 1)]
     for t in toks:
         cis = [sc[t][f]["ci"][metric] for f in fmts] + [mn[t]["ci"][metric]]
-        md.append(f"| {t} | " + " | ".join(f"{lo:.3f} – {hi:.3f}" for lo, hi in cis) + " |")
+        md.append(f"| {t} | " + " | ".join("–" if c is None else f"{c[0]:.3f} – {c[1]:.3f}" for c in cis) + " |")
     return md
 
 
@@ -235,38 +304,46 @@ def lossless_lines(sc, lossy):
 
 
 def report(name, counts, sc, mn, lossy, meta):
-    toks = list(sc)
+    toks = ranked(mn)
     fmts = list(sc[toks[0]])
     sets = list(counts)
     md = [f"# ChatOutEval: {name}", "",
           "Generated by `chatouteval.py`. Whole agent sessions rendered with each chat template, the special tokens "
-          "of the format's own tokenizer removed, the rest encoded by each tokenizer. CPT = characters / tokens, "
-          "BPT = UTF-8 bytes / tokens (higher is better), fertility = tokens / words of the session content (lower "
-          "is better). Every value is a ratio of sums over sessions: a format's value over all sessions of all sets ("
-          + ", ".join(f"`{s}`" for s in sets) + "), so each set weighs as much as its text. `mean of formats` is "
-          "the plain mean of the format values, given next to them.",
+          "of the format's own tokenizer removed, the rest encoded by each tokenizer. Each session is split into its "
+          "tool definitions (what they add to the rendered session) and the rest. Score of a format = "
+          f"1 / ({TOOLS_WEIGHT:g} / BPT of the tool definitions + {1 - TOOLS_WEIGHT:g} / BPT of the rest): the BPT "
+          f"of a session whose UTF-8 bytes are {TOOLS_WEIGHT:.0%} tool definitions. **ChatOutEval** = plain mean of "
+          "the format scores. BPT = UTF-8 bytes / tokens, CPT = characters / tokens (higher is better), fertility = "
+          "tokens / words of the session content (lower is better). Every value is a ratio of sums over sessions: a "
+          "format's value over all sessions of all sets (" + ", ".join(f"`{s}`" for s in sets) + "), so each set "
+          "weighs as much as its text. Tokenizers are listed by ChatOutEval, best first.",
           ""]
     if meta.get("limit"):
         md += [f"**Smoke run:** at most {meta['limit']} sessions per group; not comparable with full runs.", ""]
     if meta.get("skipped"):
         md += ["**Not measured:** " + "; ".join(f"`{t}`: {why}" for t, why in meta["skipped"].items()), ""]
-    md += ["## Sessions", "", "| set | group | sessions | words | " + " | ".join(f"chars {f}" for f in fmts) + " |",
-           "|---|---|---:|---:|" + "---:|" * len(fmts)]
+    md += ["## Sessions", "", ("Characters of the measured text and the share of its UTF-8 bytes that are tool "
+                               "definitions, per format."), "",
+           "| set | group | sessions | words | " + " | ".join(f"chars {f}" for f in fmts) + " | "
+           + " | ".join(f"tool defs {f}" for f in fmts) + " |",
+           "|---|---|---:|---:|" + "---:|" * (2 * len(fmts))]
     for s, groups in counts.items():
         for g, c in groups.items():
+            cf = c["formats"]
             md.append(f"| {s} | {g} | {c['sessions']:,} | {c['words']:,} | "
-                      + " | ".join(f"{c['formats'][f]['chars']:,}" for f in fmts) + " |")
-    md += ["", "## Result per chat format (all sets together)", ""] + summary(sc, mn)
+                      + " | ".join(f"{cf[f]['chars']:,}" for f in fmts) + " | "
+                      + " | ".join(f"{cf[f]['tools_bytes'] / cf[f]['bytes']:.1%}" for f in fmts) + " |")
+    md += ["", "## Result (all sets together)", ""] + summary(sc, mn)
     md += ["## 95% confidence intervals", "",
            (f"Percentile bootstrap over sessions: {L.REPLICATES} replicates, seed {L.SEED}, sessions drawn with "
             "replacement within each set."), ""]
-    for m in ("bpt", "cpt"):
-        md += [f"### {METRICS[m][1]}", ""] + _ci_table(sc, mn, m) + [""]
+    for m in ("score", "tools_bpt", "rest_bpt", "bpt"):
+        md += [f"### {METRICS[m][0]}", ""] + _ci_table(sc, mn, m) + [""]
     md += ["## Lossless check", ""] + lossless_lines(sc, lossy) + [""]
     for f in fmts:
         md += [f"## Format `{f}`", ""]
-        for m in ("cpt", "fertility"):
-            _, title, direction, best = METRICS[m]
+        for m in ("score", "tools_bpt", "rest_bpt", "fertility"):
+            title, direction, best = METRICS[m]
             header, keys = ["all sets"], [None]
             for s in sets:
                 header.append(s)
@@ -364,7 +441,8 @@ def cmd_run(args):
     formats = [F.Format(f) for f in args.formats]
     print(f"{len(toks)} tokenizers, formats {args.formats}, sets {list(sets)}")
     counts, sc, mn, lossy = measure(toks, sets, formats, args.limit)
-    meta = {"name": args.name, "limit": args.limit, **provenance(), "tokenizers": tok_meta, "skipped": skipped,
+    meta = {"name": args.name, "limit": args.limit, "tools_weight": TOOLS_WEIGHT, **provenance(),
+            "tokenizers": tok_meta, "skipped": skipped,
             "formats": {f.name: f.meta for f in formats},
             "sets": {s: json.loads((d / "meta.json").read_text(encoding="utf-8")) for s, d in sets.items()}}
     out = Path(args.out or HERE / "results" / args.name)
@@ -372,7 +450,7 @@ def cmd_run(args):
     (out / "RESULTS.md").write_text(report(args.name, counts, sc, mn, lossy, meta) + "\n", encoding="utf-8")
     (out / "results.json").write_text(json.dumps({"meta": meta, "scores": sc, "means": mn, "counts": counts,
                                                   "lossy": lossy}, indent=1, ensure_ascii=False), encoding="utf-8")
-    (out / "leaderboard.json").write_text(json.dumps(L.export(sc, meta), indent=1, ensure_ascii=False) + "\n",
+    (out / "leaderboard.json").write_text(json.dumps(L.export(sc, mn, meta), indent=1, ensure_ascii=False) + "\n",
                                           encoding="utf-8")
     print("\n" + "\n".join(summary(sc, mn)))
     print("\n".join(lossless_lines(sc, lossy)))

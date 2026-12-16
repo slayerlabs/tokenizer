@@ -137,13 +137,15 @@ def test_toolathlon_conversion():
 # --- counting and scores, offline: a word-level tokenizer and two stand-in formats ---
 
 class Plain:
-    """A stand-in format: contents joined by newlines (no markup); `loud` adds a fixed header word."""
+    """A stand-in format: a line `TOOL <name>` per tool, then the contents joined by newlines; `loud` adds a fixed
+    header word."""
 
     def __init__(self, name, extra=""):
         self.name, self.extra = name, extra
 
     def final_text(self, messages, tools):
-        return self.extra + "\n".join(m.get("content") or "" for m in messages)
+        return self.extra + "".join(f"TOOL {t['name']}\n" for t in tools) + "\n".join(m.get("content") or ""
+                                                                                    for m in messages)
 
 
 def _word_tokenizer():
@@ -167,14 +169,15 @@ def _byte_tokenizer():
 
 
 def _set(tmp_path, name, sessions):
-    """A prepared set: sessions [(group, [content])], 10 words each."""
+    """A prepared set: sessions [(group, [content], optional [tool name])], 10 words each."""
     d = tmp_path / name
     d.mkdir()
     rows, words = [], {}
-    for i, (group, contents) in enumerate(sessions):
+    for i, (group, contents, *tools) in enumerate(sessions):
         msgs = [{"role": "user", "content": c} for c in contents]
+        defs = [{"name": t, "description": "", "parameters": {}} for t in (tools[0] if tools else [])]
         rows.append(json.dumps({"id": f"{name}/{i}", "benchmark": group, "harness": "h",
-                                "messages": json.dumps(msgs), "tools": "[]"}))
+                                "messages": json.dumps(msgs), "tools": json.dumps(defs)}))
         words[f"{name}/{i}"] = 10
     (d / "sessions.jsonl").write_text("\n".join(rows) + "\n", encoding="utf-8")
     (d / "words.json").write_text(json.dumps(words), encoding="utf-8")
@@ -194,9 +197,11 @@ def test_evaluate_one_result_per_format(tmp_path):
     counts = C.group_counts(m)
     a = counts["a"]["a"]
     assert a["sessions"] == 2 and a["words"] == 20
-    assert a["formats"]["plain"] == {"chars": 7, "bytes": 7, "tokens": {"w": 3}, "lossy": {"w": 2}}
+    assert a["formats"]["plain"] == {"chars": 7, "bytes": 7, "tools_bytes": 0, "tokens": {"w": 3},
+                                     "tools_tokens": {"w": 0}, "lossy": {"w": 2}}
     assert a["formats"]["loud"]["tokens"] == {"w": 5} and a["formats"]["loud"]["chars"] == 15
-    assert counts["b"]["x"]["formats"]["plain"] == {"chars": 4, "bytes": 7, "tokens": {"w": 1}, "lossy": {"w": 1}}
+    assert counts["b"]["x"]["formats"]["plain"] == {"chars": 4, "bytes": 7, "tools_bytes": 0, "tokens": {"w": 1},
+                                                    "tools_tokens": {"w": 0}, "lossy": {"w": 1}}
     sc = C.scores(counts)["w"]
     assert set(sc) == {"plain", "loud"}  # one result per format
     # set a: 7 / 3; set b: (4 + 7) / (1 + 4); the format's value: the sums over both sets, each set weighing as
@@ -209,9 +214,30 @@ def test_evaluate_one_result_per_format(tmp_path):
     assert sc["plain"]["sets"]["b"]["groups"]["x"]["fertility"] == pytest.approx(1 / 10)
     assert sc["loud"]["sets"]["a"]["cpt"] == pytest.approx(15 / 5)
     assert sc["plain"]["lossy_sessions"] == 4
+    assert sc["plain"]["score"] is None and sc["plain"]["tools_bpt"] is None  # no tool definitions in these sets
     mn = C.means(C.scores(counts))["w"]  # next to the formats: their plain mean
     assert mn["cpt"] == pytest.approx((sc["plain"]["cpt"] + sc["loud"]["cpt"]) / 2)
     assert mn["sets"]["a"]["fertility"] == pytest.approx((3 / 20 + 5 / 20) / 2)
+
+
+def test_score_weights_tool_definitions_and_the_rest(tmp_path):
+    # with tools: "TOOL get\nab cd" = 14 bytes, 4 word tokens; without: "ab cd" = 5 bytes, 2 tokens
+    sets = {"a": _set(tmp_path, "a", [("g", ["ab cd"], ["get"]), ("h", ["ef"])]),
+            "b": _set(tmp_path, "b", [("b", ["ghi jk lm"], ["x", "y"])])}
+    counts = C.group_counts(C.evaluate({"w": _word_tokenizer()}, sets, [Plain("plain")], log=_quiet))
+    g = counts["a"]["g"]["formats"]["plain"]
+    assert (g["bytes"], g["tools_bytes"], g["tokens"]["w"], g["tools_tokens"]["w"]) == (14, 9, 4, 2)
+    sc = C.scores(counts)["w"]["plain"]
+    assert sc["sets"]["a"]["groups"]["g"]["tools_bpt"] == pytest.approx(9 / 2)
+    assert sc["sets"]["a"]["groups"]["g"]["rest_bpt"] == pytest.approx(5 / 2)
+    assert sc["sets"]["a"]["groups"]["g"]["score"] == pytest.approx(1 / (0.4 / 4.5 + 0.6 / 2.5))
+    assert sc["sets"]["a"]["groups"]["h"]["score"] is None  # a group without tool definitions has no score
+    # all sets: each part pooled over every session (tools: 9 + 14 bytes, 2 + 4 tokens; rest: 5 + 2 + 9 bytes,
+    # 2 + 1 + 3 tokens), then the parts combined with the fixed weights
+    tools, rest = (9 + 14) / (2 + 4), (5 + 2 + 9) / (2 + 1 + 3)
+    assert sc["tools_bpt"] == pytest.approx(tools) and sc["rest_bpt"] == pytest.approx(rest)
+    assert sc["score"] == pytest.approx(1 / (C.TOOLS_WEIGHT / tools + (1 - C.TOOLS_WEIGHT) / rest))
+    assert sc["bpt"] == pytest.approx((14 + 2 + 23) / (4 + 1 + 7))  # the whole session, parts not weighted
 
 
 def test_lossless_tokenizer_passes_the_check(tmp_path):
@@ -223,7 +249,7 @@ def test_lossless_tokenizer_passes_the_check(tmp_path):
 
 
 def test_bootstrap_ci(tmp_path):
-    sets = {"a": _set(tmp_path, "a", [("a", ["ab cd"]), ("a", ["ef gh ij"]), ("a", ["k"])]),
+    sets = {"a": _set(tmp_path, "a", [("a", ["ab cd"], ["t"]), ("a", ["ef gh ij"], ["t", "u"]), ("a", ["k"], ["v"])]),
             "b": _set(tmp_path, "b", [("b", ["same"]), ("b", ["same"])])}
     toks, fmts = {"w": _word_tokenizer()}, [Plain("plain"), Plain("loud", "HDR ")]
     _, sc, mn, _ = C.measure(toks, sets, fmts, log=_quiet)
@@ -235,20 +261,25 @@ def test_bootstrap_ci(tmp_path):
     assert sc2["w"]["plain"]["ci"] == w["ci"]  # fixed seed: the same interval every run
     lo, hi = mn["w"]["ci"]["bpt"]
     assert lo <= mn["w"]["bpt"] <= hi
+    lo, hi = mn["w"]["ci"]["score"]  # the ChatOutEval value
+    assert lo <= mn["w"]["score"] <= hi
+    assert w["sets"]["b"]["ci"]["score"] is None  # set b has no tool definitions
 
 
 def test_leaderboard_export(tmp_path):
-    sets = {"a": _set(tmp_path, "a", [("a", ["ab cd"]), ("a", ["ef"])])}
-    _, sc, _, _ = C.measure({"b": _byte_tokenizer(), "w": _word_tokenizer()}, sets, [Plain("slayer"), Plain("lfm2")],
-                            log=_quiet)
-    out = L.export(sc, {"git_commit": "abc", "name": "t"})
+    sets = {"a": _set(tmp_path, "a", [("a", ["ab cd"], ["t"]), ("a", ["ef"], ["u"])])}
+    _, sc, mn, _ = C.measure({"b": _byte_tokenizer(), "w": _word_tokenizer()}, sets,
+                             [Plain("slayer"), Plain("lfm2", "X ")], log=_quiet)
+    out = L.export(sc, mn, {"git_commit": "abc", "name": "t", "tools_weight": 0.4})
     assert out["spec_version"] == "v0.4"
-    assert [d["key"] for d in out["datasets"]] == ["chatout_slayer", "chatout_lfm2"]
+    assert [d["key"] for d in out["datasets"]] == ["chatouteval"]  # one benchmark: the ChatOutEval value
+    assert out["datasets"][0]["name"] == "ChatOutEval · agent sessions (Slayer, LFM2)"
     assert out["datasets"][0]["revision"] == "abc" and out["datasets"][0]["text"] is True
-    assert out["benchmark_sets"] == {"chatouteval": ["chatout_slayer", "chatout_lfm2"]}
-    cell = out["cells"]["chatout_slayer"]["b"]
-    assert cell == {"value": 1.0, "ci": [1.0, 1.0], "status": None, "overlap": False}
-    assert out["cells"]["chatout_lfm2"]["w"]["status"] == "lossy"
+    assert out["benchmark_sets"] == {"chatouteval": ["chatouteval"]}
+    assert out["generated_by"]["tools_weight"] == 0.4
+    assert out["cells"]["chatouteval"]["b"] == {"value": 1.0, "ci": [1.0, 1.0], "status": None, "overlap": False}
+    w = out["cells"]["chatouteval"]["w"]
+    assert w["value"] == pytest.approx(mn["w"]["score"]) and w["status"] == "lossy"
     json.dumps(out)  # serialisable as is
 
 
@@ -259,13 +290,18 @@ def test_limit_per_group(tmp_path):
 
 
 def test_report_has_a_column_per_format(tmp_path):
-    sets = {"a": _set(tmp_path, "a", [("g", ["ab cd"]), ("h", ["ef"])])}
+    sets = {"a": _set(tmp_path, "a", [("g", ["ab cd"], ["t"]), ("h", ["ef"])])}
     counts, sc, mn, lossy = C.measure({"w1": _word_tokenizer(), "w2": _byte_tokenizer()}, sets,
                                       [Plain("plain"), Plain("loud", "X ")], log=_quiet)
     md = C.report("t", counts, sc, mn, lossy, {})
+    assert "| tokenizer | ChatOutEval | plain | loud |" in md
     assert "| tokenizer | plain | loud | mean of formats |" in md
     assert "| tokenizer | all sets | a | a/g | a/h |" in md
+    assert "### BPT of the tool definitions (higher is better)" in md
+    assert "| a | h | 1 | 10 | 2 | 4 | 0.0% | 0.0% |" in md  # sessions table: no tool definitions in group h
     assert "## Format `loud`" in md and "## 95% confidence intervals" in md and "## Lossless check" in md
+    assert mn["w1"]["score"] > mn["w2"]["score"]  # a whole word as one [UNK] beats one token per byte
+    assert md.index("| w1 |") < md.index("| w2 |")  # tokenizers by ChatOutEval, best first
 
 
 # --- tokenizer sources ---

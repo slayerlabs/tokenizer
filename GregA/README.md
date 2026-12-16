@@ -13,7 +13,8 @@ definicje narzędzi).
 - `code/`: kod od v6 wzwyż (korpus, mieszanka, trening, ewaluacja), opis potoku i decyzji w
   [`code/DESIGN.md`](code/DESIGN.md).
 - [`chatouteval/`](chatouteval/README.md): ChatOutEval, samodzielne narzędzie do pomiaru kompresji całych sesji
-  agentowych w trzech formatach czatu, osobny wynik dla każdego formatu; do uruchomienia przez każdego.
+  agentowych w trzech formatach czatu: jedna liczba na tokenizer i wszystkie wartości cząstkowe (formaty, definicje
+  narzędzi i reszta sesji, zbiory); do uruchomienia przez każdego.
 - `tokenizer-inspector/`: lokalna aplikacja do oglądania, jak różne tokenizery dzielą ten sam tekst.
 
 > Liczby w tym pliku mierzą kompresję, czyli ile tekstu mieści się w jednym tokenie. Nie mierzą jakości modelu: to
