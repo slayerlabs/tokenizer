@@ -29,7 +29,9 @@ Założenia pomiaru:
   `<tool_call>` u Slayera), zostają, bo model czyta je jako tekst.
 - **Każdy tokenizer w tych samych warunkach.** Mierzony tokenizer koduje tekst bez rozpoznawania własnych tokenów
   specjalnych (`encode_special_tokens = True`). Napis `<|im_end|>` w wyniku narzędzia jest więc dla każdego zwykłym
-  tekstem.
+  tekstem. Obcinanie i dopełnianie zapisane w pliku tokenizera są wyłączone, więc kodowana jest zawsze cała sesja.
+  Niektóre repozytoria modeli zapisują obcinanie do długości kontekstu (np. Bielik 1.5B v3.0 i 11B v2.6 w wersjach
+  FP8: 32 768 tokenów). Bez wyłączenia reszta długiej sesji by przepadła, a BPT wyszłoby zawyżone.
 - **Tylko dane spoza treningu.** Żaden z obu zbiorów nie jest źródłem korpusu treningowego tokenizerów GregA (lista
   źródeł: `../published/v6.0c/bom-v6.json`). Oba są publiczne, więc każdy może powtórzyć pomiar. Sprawdzenie
   13-wyrazowych ciągów (`../code/contamination_v6.py`) na tekście treningowym v6.0c: 4,5% dokumentów sesji (wiadomość,
