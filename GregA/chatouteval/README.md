@@ -401,3 +401,4 @@ tokenizerem kontrolnym uczonym na tych samych danych w surowym JSON.
 | `sessions.py` | przypięte zbiory, konwersja do jednego formatu sesji, `prepare`, odczyt |
 | `words.py` | liczba słów treści sesji (port z Multilingual Tokenizer Leaderboard) |
 | `test_chatouteval.py` | testy |
+| `board/` | wynik dla wszystkich tokenizerów Slayer of Tokenizers Leaderboard w schemacie danych tablicy, z opisem |
