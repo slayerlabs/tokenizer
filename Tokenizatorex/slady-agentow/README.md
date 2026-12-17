@@ -15,19 +15,23 @@ Ten folder zawiera liczby, wykresy i kod pomiaru. Nie zawiera śladów.
   awans, rho Spearmana i przedział dla każdej klasy i wariantu.
 - `wyniki/statystyki_zbioru.json` — liczby zbioru (sesje, segmenty, bajty)
   i skróty SHA-256 plików wyników. Bez identyfikatorów sesji i bez treści.
-- `viz/` — 7 wykresów, każdy jako PNG i SVG:
+- `wyniki/strony_w_oknie.csv` — ile stron polskiego tekstu mieści okno 8K–1M
+  dla wybranych tokenizerów; `wyniki/strona_bajty.json` — bajty na stronę.
+- `viz/` — 8 wykresów, każdy jako PNG i SVG:
   1. rankingi w klasach,
   2. mapa cieplna tokenizerów × segmenty,
   3. zmiana miejsca tablica → ślady,
   4. polska proza wobec JSON-a wywołań,
   5. rozmiar słownika wobec wyniku i kosztu,
   6. dokładny powrót,
-  7. zbiór w liczbach.
+  7. zbiór w liczbach,
+  8. strony polskiego tekstu w oknie 128K.
 
   Pliki PNG 02 i 03 mają zmniejszoną liczbę kolorów, więc po ponownym
   narysowaniu będą większe.
 - `kod/` — `mierz.py` (pomiar), `przelicz.py` (niezależne przeliczenie),
-  `tabele.py` (tabele CSV/JSON), `wykresy.py` (wykresy PNG/SVG)
+  `tabele.py` (tabele CSV/JSON), `strony.py` (strony w oknie),
+  `wykresy.py` (wykresy PNG/SVG)
   oraz `requirements.txt`.
 
 ## Jak uruchomić
@@ -85,6 +89,14 @@ pole `segmenty[]`. Każdy segment ma pola `tekst` i `natywny` oraz etykiety
    ```bash
    python kod/wykresy.py --wyniki WYNIKI/wyniki_dedup.json \
        --tablica ŚCIEŻKA/leaderboard.json --wyjscie viz
+   ```
+
+6. Strony w oknie (bajty na stronę z własnego polskiego korpusu JSONL):
+
+   ```bash
+   python kod/strony.py korpus POLSKI_KORPUS.jsonl --wyjscie wyniki/strona_bajty.json
+   python kod/strony.py tabela --wyniki WYNIKI/wyniki_dedup.json \
+       --strona wyniki/strona_bajty.json --wyjscie wyniki
    ```
 
 Publikuj tylko liczby i skróty SHA-256. Nie publikuj treści śladów.

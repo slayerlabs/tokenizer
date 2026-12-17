@@ -2,9 +2,9 @@
 
   python kod/wykresy.py --wyniki wyniki/wyniki_dedup.json --tablica data/leaderboard.json --wyjscie wykresy
 
-Powstaje 7 wykresow (PNG 200 dpi i SVG): ranking w klasach, mapa cieplna wg
+Powstaje 8 wykresow (PNG 200 dpi i SVG): ranking w klasach, mapa cieplna wg
 podtypu, slope tablica->slady, proza PL vs JSON, slownik vs koszt, round-trip
-oraz infografika zbioru. Puste dane pomijaja dany wykres (komunikat na ekranie),
+infografika zbioru oraz strony w oknie 128K. Puste dane pomijaja dany wykres (komunikat na ekranie),
 reszta dziala dalej. Skrypt wypisuje tylko nazwy plikow i liczby.
 """
 import argparse
@@ -12,6 +12,9 @@ import json
 import math
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import strony  # noqa: E402
 
 import matplotlib
 
@@ -644,6 +647,52 @@ def wykres_infografika(ctx, toki, wyjscie):
     zapisz(fig, wyjscie, "07_zbior_w_liczbach")
 
 
+def wykres_strony(ctx, toki, wyjscie):
+    sciezka = ctx.get("strona_json")
+    strona = laduj(sciezka) if sciezka else None
+    if not strona or not jest_liczba(strona.get("bajty_na_strone")):
+        komunikat("pomijam wykres 08_strony_w_oknie: brak pliku z bajtami na stronę")
+        return
+    tokenizery = ctx["postac_dane"].get("tokenizery") or {}
+    try:
+        wiersze = strony.buduj_wiersze(tokenizery, strona["bajty_na_strone"])
+    except KeyError:
+        komunikat("pomijam wykres 08_strony_w_oknie: brak grupy polskiej prozy w wynikach")
+        return
+    wiersze.sort(key=lambda w: (-w["strony_128K"], w["nazwa"]))
+    n = len(wiersze)
+    fig, ax = nowa_fig(max(4.0, 0.34 * n + 2.2))
+    marginesy(fig, gora=1.0, dol=1.0)
+    fig.suptitle("Ile stron polskiego tekstu mieści okno 128K tokenów", fontsize=17,
+                 fontweight="bold", y=0.99)
+    y = list(range(n))
+    wartosci = [w["strony_128K"] for w in wiersze]
+    ax.barh(y, wartosci, color=[K_NASZ if w["nasz"] else K_OBCY for w in wiersze],
+            edgecolor="black", linewidth=0.4)
+    for yi, v in zip(y, wartosci):
+        ax.text(v + max(wartosci) * 0.008, yi, str(v), va="center", fontsize=9)
+    ax.set_yticks(y)
+    ax.set_yticklabels([f"{w['nazwa']} ({w['klasa']})" for w in wiersze], fontsize=9)
+    for lab, w in zip(ax.get_yticklabels(), wiersze):
+        if w["nasz"]:
+            lab.set_color(K_NASZ)
+            lab.set_fontweight("bold")
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(wartosci) * 1.08)
+    ax.set_xlabel(f"strony po {strona['znakow_na_strone']} znaków (okno 131 072 tokeny, "
+                  f"{pl(strona['bajty_na_strone'], 0)} bajtów na stronę)", fontsize=10)
+    ax.grid(axis="x", alpha=0.25)
+    ax.set_axisbelow(True)
+    ax.legend(handles=[Patch(facecolor=K_NASZ, label="nasz: TOKENIZATOREX 2.2"),
+                       Patch(facecolor=K_OBCY, label="pozostałe tokenizery")],
+              loc="lower right", fontsize=10, framealpha=0.95)
+    fig.text(0.012, 0.008,
+             f"miara: bajty/token na polskiej prozie ze śladów (n = {ctx['sesje']} sesji, postać: {ctx['postac']}); "
+             "tylko proza, w kodzie i JSON-ie ranking jest inny",
+             fontsize=9, color="#333333")
+    zapisz(fig, wyjscie, "08_strony_w_oknie")
+
+
 def main(argv=None):
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -655,6 +704,8 @@ def main(argv=None):
     ap.add_argument("--wyjscie", required=True, help="katalog wyjscowy na PNG i SVG")
     ap.add_argument("--postac", default="tekst", choices=["tekst", "natywny"],
                     help="postać śladów do wykresów (domyślnie tekst)")
+    ap.add_argument("--strona", default=str(Path(__file__).resolve().parent.parent / "wyniki" / "strona_bajty.json"),
+                    help="plik z bajtami na stronę (kod/strony.py korpus); domyślnie wyniki/strona_bajty.json")
     a = ap.parse_args(argv)
     wyniki = laduj(a.wyniki)
     if wyniki is None:
@@ -672,7 +723,7 @@ def main(argv=None):
            "odcisk": str(wyniki.get("odcisk", "?"))[:12],
            "zrodlo_wyniki": Path(a.wyniki).name,
            "zrodlo_tablica": Path(a.tablica).name if a.tablica else "brak",
-           "tablica": tablica}
+           "tablica": tablica, "strona_json": a.strona}
     wyjscie = Path(a.wyjscie)
     wykres_ranking(ctx, toki, wyjscie)
     wykres_heatmapa(ctx, toki, wyjscie)
@@ -681,6 +732,7 @@ def main(argv=None):
     wykres_slownik_koszt(ctx, toki, wyjscie)
     wykres_roundtrip(ctx, toki, wyjscie)
     wykres_infografika(ctx, toki, wyjscie)
+    wykres_strony(ctx, toki, wyjscie)
     return 0
 
 

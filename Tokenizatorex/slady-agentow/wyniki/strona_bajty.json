@@ -1,0 +1,12 @@
+{
+ "zrodlo": "polska Wikipedia (plik wikipedia.jsonl z korpusu pomiarowego)",
+ "sha256_pliku": "4f13b23087c1196c0b42b0c21aa47c67c1805c9424a187f64fdbf658ac5cc392",
+ "dokumenty": 129,
+ "znaki_razem": 122291,
+ "bajty_razem": 128341,
+ "znakow_na_strone": 1800,
+ "okna_pelne": 67,
+ "bajty_na_strone": 1889.2985074626865,
+ "odchylenie_okien": 19.614961488370117,
+ "bajty_na_znak": 1.0494721606659525
+}

@@ -160,6 +160,83 @@ Zgodność z tablicą w postaci „natywny” jest równa lub niższa:
 32K rho 0,813 wobec 0,946; 64K 0,757 wobec 0,771; 128K 0,745 wobec 0,765;
 256K i „poza” bez zmiany.
 
+## Ile polskiego tekstu mieści okno modelu
+
+Okno modelu liczy się w tokenach, a nie w znakach. Przeliczyliśmy więc
+bajty na token z polskiej prozy ze śladów (grupa „polska proza”, wersja główna,
+postać „tekst”) na strony. Strona to 1800 znaków ze spacjami. Jedna strona
+to średnio 1889 bajtów UTF-8, bo polskie znaki mają 2 bajty
+(średnia z 67 pełnych okien po 1800 znaków polskiej Wikipedii, razem
+122 291 znaków i 129 dokumentów; odchylenie okien
+20 bajtów). Wzór: strony = okno w tokenach × bajty na token
+÷ bajty na stronę, zaokrąglone do pełnych stron. Okna to 8K = 8192,
+32K = 32 768, 128K = 131 072, 512K = 524 288 i 1M = 1 048 576 tokenów.
+
+Wiersze: wszystkie TOKENIZATOREX, Slayer1B (checkpoint), GregA v5.2 i v6.0c,
+Bielik 7B v0.1 oraz Bielik 1.5B v3.0 (APT4), a do tego po 3 najlepsze
+i 3 najsłabsze tokenizery w każdej klasie (według polskiej prozy).
+Bielik 7B v0.1 ma ten sam tokenizer co Bieliki 11B v2.3–v3.2 (identyczny wynik),
+więc jego wiersz stoi za wszystkie te modele. W klasach z remisem
+o miejscu wśród najsłabszych rozstrzygnęła kolejność alfabetyczna.
+Pełna lista powodów włączenia wiersza jest w `wyniki/strony_w_oknie.csv`.
+
+| Tokenizer | Klasa | Bajty/token (polska proza) | 8K | 32K | 128K | 512K | 1M |
+|---|---|---:|---:|---:|---:|---:|---:|
+| pOnczek-v3-32k | 32K | 3,344 | 15 | 58 | 232 | 928 | 1 856 |
+| slayer-tokenizer-v10-32k-pathpiece | 32K | 3,313 | 14 | 57 | 230 | 919 | 1 839 |
+| tokenizatorex-2.2-32k | 32K | 3,196 | 14 | 55 | 222 | 887 | 1 774 |
+| tokenizatorex-2.2-32k-lossless | 32K | 3,196 | 14 | 55 | 222 | 887 | 1 774 |
+| Slayer1B-1.10-Instruct-08.12 | 32K | 3,051 | 13 | 53 | 212 | 847 | 1 693 |
+| bielik-1.5b-v3.0 | 32K | 2,665 | 12 | 46 | 185 | 740 | 1 479 |
+| bielik-11b-v3.2 | 32K | 2,155 | 9 | 37 | 150 | 598 | 1 196 |
+| bielik-7b-v0.1 | 32K | 2,155 | 9 | 37 | 150 | 598 | 1 196 |
+| bielik-one-11b-v3.0-r1 | 32K | 2,155 | 9 | 37 | 150 | 598 | 1 196 |
+| indor-tokenizer-64k-v2.4c | 64K | 3,863 | 17 | 67 | 268 | 1 072 | 2 144 |
+| ania-tokv2-F3-clT | 64K | 3,719 | 16 | 64 | 258 | 1 032 | 2 064 |
+| pOnczek-v3-64k | 64K | 3,656 | 16 | 63 | 254 | 1 015 | 2 029 |
+| grega-v5.2-64k | 64K | 3,652 | 16 | 63 | 253 | 1 013 | 2 027 |
+| grega-multi-v6.0c-64k | 64K | 3,513 | 15 | 61 | 244 | 975 | 1 950 |
+| tokenizatorex-2.2-64k-lossless | 64K | 3,416 | 15 | 59 | 237 | 948 | 1 896 |
+| ania-tok64k | 64K | 3,263 | 14 | 57 | 226 | 906 | 1 811 |
+| aciciapla-pl-en-code-64k | 64K | 3,217 | 14 | 56 | 223 | 893 | 1 786 |
+| aciciapla-pl-en-code-64k-ns | 64K | 3,068 | 13 | 53 | 213 | 851 | 1 703 |
+| indor-tokenizer-128k-v2.4c | 128K | 4,270 | 19 | 74 | 296 | 1 185 | 2 370 |
+| slayer-tokenizer-v10-128k-pathpiece | 128K | 4,003 | 17 | 69 | 278 | 1 111 | 2 222 |
+| pOnczek-v4-128k | 128K | 3,995 | 17 | 69 | 277 | 1 109 | 2 217 |
+| grega-v5.2-128k | 128K | 3,928 | 17 | 68 | 273 | 1 090 | 2 180 |
+| grega-multi-v6.0c-128k | 128K | 3,831 | 17 | 66 | 266 | 1 063 | 2 126 |
+| tokenizatorex-2.2-128k-lossless | 128K | 3,687 | 16 | 64 | 256 | 1 023 | 2 047 |
+| CILLM-Splot-PL-128K | 128K | 3,315 | 14 | 58 | 230 | 920 | 1 840 |
+| aciciapla-pl-en-code-128k-ns | 128K | 3,212 | 14 | 56 | 223 | 891 | 1 783 |
+| LFM3-1.7B | 128K | 2,739 | 12 | 48 | 190 | 760 | 1 520 |
+| CILLM-Splot-Multi-256K | 256K | 4,432 | 19 | 77 | 307 | 1 230 | 2 460 |
+| HIP-BEAT-256k | 256K | 4,277 | 19 | 74 | 297 | 1 187 | 2 374 |
+| slayer-tokenizer-v10-256k-pathpiece | 256K | 4,276 | 19 | 74 | 297 | 1 187 | 2 373 |
+| slayer-tokenizer-superbpe-256k | 256K | 4,110 | 18 | 71 | 285 | 1 141 | 2 281 |
+| Qwen3.5-2B | 256K | 2,661 | 12 | 46 | 185 | 738 | 1 477 |
+| gemma-4-E2B-it | 256K | 2,630 | 11 | 46 | 182 | 730 | 1 460 |
+| pOnczek-96k | poza | 3,787 | 16 | 66 | 263 | 1 051 | 2 102 |
+| slayer-tokenizer-v11.1-96k-pathpiece | poza | 3,709 | 16 | 64 | 257 | 1 029 | 2 058 |
+| slayer-tokenizer-v11.1-96k-bpe | poza | 3,639 | 16 | 63 | 252 | 1 010 | 2 019 |
+| tokenizatorex-2.2-24k | poza | 3,067 | 13 | 53 | 213 | 851 | 1 702 |
+| tokenizatorex-2.2-16k | poza | 2,906 | 13 | 50 | 202 | 806 | 1 613 |
+| Slayer139-1.01 | poza | 1,992 | 9 | 35 | 138 | 553 | 1 106 |
+| Slayer149-balanced | poza | 1,977 | 9 | 34 | 137 | 549 | 1 097 |
+| pollock-mini-lm-125m | poza | 1,875 | 8 | 33 | 130 | 520 | 1 041 |
+
+Okno liczy się w tokenach, więc lepszy polski tokenizer = więcej stron w tym
+samym oknie, mniej pamięci KV i krótsze wczytywanie.
+
+Zastrzeżenia:
+
+- To przeliczenie dotyczy tylko polskiej prozy. W śladach agentów (kod, JSON,
+  ścieżki) ranking jest inny.
+- Tokenizera nie da się podmienić w gotowym modelu: karta SlayerQ-1B pokazuje
+  pogorszenie po podmianie.
+- Bajty na token pochodzą ze śladów, a bajty na stronę z polskiej Wikipedii,
+  więc liczba stron jest szacunkiem rzędu wielkości (przeciętna strona
+  ze śladów może mieć inny udział polskich znaków).
+
 ## Ograniczenia
 
 - Zbiór ma 319 sesji i 12,6 MB tekstu zamiast celu 50 MB.
@@ -205,9 +282,11 @@ Zgodność z tablicą w postaci „natywny” jest równa lub niższa:
   rho i przedział, dla każdej klasy i każdego wariantu.
 - `wyniki/statystyki_zbioru.json` — liczby zbioru i skróty SHA-256
   plików wyników, bez identyfikatorów sesji.
+- `wyniki/strony_w_oknie.csv` i `wyniki/strona_bajty.json` — strony polskiego
+  tekstu w oknach 8K–1M oraz bajty na stronę.
 - `viz/` — wykresy rankingów, mapy cieplnej, zgodności tablicy,
-  polskiej prozy wobec JSON-a, słownika i kosztu, dokładnego powrotu
-  oraz zbioru w liczbach (PNG i SVG).
-- `kod/` — `mierz.py`, `przelicz.py`, `tabele.py`, `wykresy.py`
+  polskiej prozy wobec JSON-a, słownika i kosztu, dokładnego powrotu,
+  zbioru w liczbach oraz stron w oknie 128K (PNG i SVG).
+- `kod/` — `mierz.py`, `przelicz.py`, `tabele.py`, `strony.py`, `wykresy.py`
   i `requirements.txt`.
 
