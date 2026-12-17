@@ -1,0 +1,273 @@
+wariant,klasa,nazwa,miejsce,z,bajty_na_token,ci95_dolny,ci95_gorny
+glowna,32K,pOnczek-v3-32k,1,17,3.061747,2.989092,3.146600
+glowna,32K,slayer-tokenizer-v10-32k-pathpiece,2,17,2.971582,2.898781,3.060602
+glowna,32K,Slayer1B-1.10-Instruct-08.12,3,17,2.573185,2.511498,2.650910
+glowna,32K,slayer-tokenizer-superbpe-32k,4,17,2.560951,2.478171,2.653954
+glowna,32K,dynaword-32k-220mb,5,17,2.272538,2.199394,2.365715
+glowna,32K,GoLLeM-45M-PL,6,17,2.253561,2.173826,2.365313
+glowna,32K,tokenizatorex-2.2-32k,7,17,2.239454,2.157929,2.333692
+glowna,32K,tokenizatorex-2.2-32k-lossless,8,17,2.239363,2.157841,2.333675
+glowna,32K,dynaword-32k,9,17,2.135246,2.049362,2.250668
+glowna,32K,GoLLeM-110M-PL-v2,10,17,2.135246,2.049362,2.250668
+glowna,32K,bielik-11b-v3.2,11,17,2.111981,2.052248,2.179244
+glowna,32K,bielik-one-11b-v3.0-r1,12,17,2.110766,2.051313,2.177686
+glowna,32K,bielik-11b-v2.6,13,17,2.110763,2.051311,2.177684
+glowna,32K,bielik-11b-v2.3,14,17,2.102313,2.044289,2.166874
+glowna,32K,bielik-7b-v0.1,15,17,2.102235,2.044202,2.166694
+glowna,32K,bielik-1.5b-v3.0,16,17,1.901015,1.832398,1.998488
+glowna,32K,TokenizerTest-32m-B,17,17,1.749415,1.661464,1.861962
+glowna,64K,indor-tokenizer-64k-v2.4c,1,21,3.447599,3.366500,3.541610
+glowna,64K,pOnczek-v3-64k,2,21,3.342017,3.260911,3.442017
+glowna,64K,pOnczek-v1-64k,3,21,3.300001,3.220083,3.392225
+glowna,64K,pOnczek-v2-64k,4,21,3.294919,3.217256,3.384738
+glowna,64K,grega-multi-v6.0c-64k,5,21,3.274829,3.202118,3.359134
+glowna,64K,grega-v5.2-64k,6,21,3.255274,3.162983,3.366502
+glowna,64K,slayer-tokenizer-v9.2-64k,7,21,3.235977,3.154474,3.338950
+glowna,64K,slayer-tokenizer-v9.1-64k,8,21,3.168394,3.069536,3.283033
+glowna,64K,ania-tokv2-F2-kur40dr,9,21,3.151944,3.070626,3.242719
+glowna,64K,ania-tokv2-F3-clT,10,21,3.147339,3.028310,3.285579
+glowna,64K,ania-tokv2-F0-cl,11,21,3.069020,2.955486,3.200575
+glowna,64K,slayer-tokenizer-v11.1-64k-pathpiece,12,21,3.066758,2.977422,3.171783
+glowna,64K,ania-tokv2-F1-cl,13,21,3.020222,2.917668,3.132966
+glowna,64K,slayer-tokenizer-v11.1-64k-bpe,14,21,3.017700,2.929590,3.119245
+glowna,64K,slayer-v8-64k,15,21,2.862932,2.749344,2.996998
+glowna,64K,slayer-tokenizer-superbpe-64k,16,21,2.820179,2.729848,2.929079
+glowna,64K,ania-tok64k,17,21,2.612226,2.456291,2.803246
+glowna,64K,aciciapla-pl-en-code-64k,18,21,2.546650,2.404795,2.719877
+glowna,64K,dynaword-64k-220mb,19,21,2.438779,2.360984,2.540642
+glowna,64K,aciciapla-pl-en-code-64k-ns,20,21,2.422719,2.291490,2.579997
+glowna,64K,tokenizatorex-2.2-64k-lossless,21,21,2.369380,2.283976,2.477776
+glowna,128K,indor-tokenizer-128k-v2.4c,1,23,3.718571,3.633469,3.826727
+glowna,128K,pOnczek-v3-128k,2,23,3.576924,3.472005,3.697524
+glowna,128K,pOnczek-v4-128k,3,23,3.539013,3.434816,3.661971
+glowna,128K,pOnczek-early-128k,4,23,3.528319,3.424722,3.640635
+glowna,128K,slayer-tokenizer-v10-128k-pathpiece,5,23,3.510085,3.408152,3.631070
+glowna,128K,grega-v5.2-128k,6,23,3.470883,3.365043,3.597143
+glowna,128K,grega-multi-v6.0c-128k,7,23,3.452430,3.366011,3.558912
+glowna,128K,slayer-tokenizer-v9.1-128k,8,23,3.393198,3.274191,3.530968
+glowna,128K,HIP-tokenizer-128k,9,23,3.325739,3.227008,3.446924
+glowna,128K,slayer-tokenizer-v11.1-128k-pathpiece,10,23,3.286742,3.183677,3.409961
+glowna,128K,slayer-tokenizer-superbpe-128k,11,23,3.236961,3.141653,3.353068
+glowna,128K,slayer-tokenizer-v11.1-128k-bpe,12,23,3.234760,3.136589,3.353471
+glowna,128K,HIP-BEAT,13,23,3.127287,3.029157,3.246618
+glowna,128K,ania-tok128k,14,23,2.737079,2.563799,2.951200
+glowna,128K,LFM3-1.7B,15,23,2.708118,2.644350,2.783732
+glowna,128K,aciciapla-pl-en-code-128k,16,23,2.686598,2.523732,2.885470
+glowna,128K,dynaword-128k-g220mb-l50mb,17,23,2.600810,2.524535,2.707247
+glowna,128K,dynaword-128k-g500mb-l50mb,18,23,2.573405,2.497989,2.680526
+glowna,128K,CILLM-Splot-Multi-128K,19,23,2.544023,2.395041,2.716559
+glowna,128K,tokenizatorex-2.2-128k-lossless,20,23,2.541021,2.448113,2.662783
+glowna,128K,dynaword-128k-gfull-l50mb,21,23,2.528053,2.451348,2.630555
+glowna,128K,aciciapla-pl-en-code-128k-ns,22,23,2.513958,2.367520,2.690595
+glowna,128K,CILLM-Splot-PL-128K,23,23,2.310094,2.182804,2.469336
+glowna,256K,slayer-tokenizer-v10-256k-pathpiece,1,7,3.715845,3.595846,3.859239
+glowna,256K,CILLM-Splot-Multi-256K,2,7,3.687664,3.551663,3.857678
+glowna,256K,HIP-BEAT-256k,3,7,3.572240,3.463564,3.710274
+glowna,256K,HIP-tokenizer,4,7,3.530039,3.419714,3.667794
+glowna,256K,slayer-tokenizer-superbpe-256k,5,7,3.433562,3.327974,3.569496
+glowna,256K,Qwen3.5-2B,6,7,2.409976,2.297425,2.545026
+glowna,256K,gemma-4-E2B-it,7,7,2.312805,2.222364,2.419277
+bez EN-BENCH,32K,pOnczek-v3-32k,1,17,3.074742,2.996925,3.160652
+bez EN-BENCH,32K,slayer-tokenizer-v10-32k-pathpiece,2,17,2.986854,2.913187,3.071560
+bez EN-BENCH,32K,Slayer1B-1.10-Instruct-08.12,3,17,2.556021,2.474382,2.654083
+bez EN-BENCH,32K,slayer-tokenizer-superbpe-32k,4,17,2.513353,2.416446,2.631709
+bez EN-BENCH,32K,GoLLeM-45M-PL,5,17,2.348984,2.256824,2.468557
+bez EN-BENCH,32K,dynaword-32k-220mb,6,17,2.327643,2.235059,2.447903
+bez EN-BENCH,32K,dynaword-32k,7,17,2.260182,2.171119,2.375370
+bez EN-BENCH,32K,GoLLeM-110M-PL-v2,8,17,2.260182,2.171119,2.375370
+bez EN-BENCH,32K,tokenizatorex-2.2-32k,9,17,2.250072,2.145355,2.391090
+bez EN-BENCH,32K,tokenizatorex-2.2-32k-lossless,10,17,2.249946,2.145334,2.390955
+bez EN-BENCH,32K,bielik-11b-v3.2,11,17,2.128504,2.088813,2.174175
+bez EN-BENCH,32K,bielik-one-11b-v3.0-r1,12,17,2.127044,2.087447,2.172385
+bez EN-BENCH,32K,bielik-11b-v2.6,13,17,2.127043,2.087444,2.172385
+bez EN-BENCH,32K,bielik-11b-v2.3,14,17,2.116949,2.077537,2.161106
+bez EN-BENCH,32K,bielik-7b-v0.1,15,17,2.116839,2.077463,2.161064
+bez EN-BENCH,32K,bielik-1.5b-v3.0,16,17,1.973104,1.899285,2.075160
+bez EN-BENCH,32K,TokenizerTest-32m-B,17,17,1.862674,1.793431,1.959506
+bez EN-BENCH,64K,indor-tokenizer-64k-v2.4c,1,21,3.458102,3.365549,3.555709
+bez EN-BENCH,64K,pOnczek-v3-64k,2,21,3.346075,3.252017,3.448495
+bez EN-BENCH,64K,pOnczek-v1-64k,3,21,3.302228,3.212296,3.397584
+bez EN-BENCH,64K,pOnczek-v2-64k,4,21,3.287846,3.199247,3.381882
+bez EN-BENCH,64K,grega-v5.2-64k,5,21,3.274580,3.184079,3.379430
+bez EN-BENCH,64K,grega-multi-v6.0c-64k,6,21,3.237855,3.158687,3.327277
+bez EN-BENCH,64K,slayer-tokenizer-v9.2-64k,7,21,3.230197,3.137130,3.331516
+bez EN-BENCH,64K,ania-tokv2-F3-clT,8,21,3.215134,3.123270,3.324011
+bez EN-BENCH,64K,slayer-tokenizer-v9.1-64k,9,21,3.206500,3.116654,3.307135
+bez EN-BENCH,64K,ania-tokv2-F2-kur40dr,10,21,3.144647,3.074365,3.222765
+bez EN-BENCH,64K,ania-tokv2-F0-cl,11,21,3.127293,3.040474,3.230989
+bez EN-BENCH,64K,slayer-tokenizer-v11.1-64k-pathpiece,12,21,3.120545,3.035572,3.218154
+bez EN-BENCH,64K,slayer-tokenizer-v11.1-64k-bpe,13,21,3.063495,2.979171,3.161760
+bez EN-BENCH,64K,ania-tokv2-F1-cl,14,21,3.056316,2.982452,3.141102
+bez EN-BENCH,64K,slayer-v8-64k,15,21,2.952993,2.869840,3.050902
+bez EN-BENCH,64K,ania-tok64k,16,21,2.793864,2.702305,2.902399
+bez EN-BENCH,64K,slayer-tokenizer-superbpe-64k,17,21,2.787224,2.673458,2.922767
+bez EN-BENCH,64K,aciciapla-pl-en-code-64k,18,21,2.720640,2.632310,2.828567
+bez EN-BENCH,64K,aciciapla-pl-en-code-64k-ns,19,21,2.583944,2.504778,2.679401
+bez EN-BENCH,64K,dynaword-64k-220mb,20,21,2.493497,2.391238,2.624441
+bez EN-BENCH,64K,tokenizatorex-2.2-64k-lossless,21,21,2.387112,2.273467,2.542119
+bez EN-BENCH,128K,indor-tokenizer-128k-v2.4c,1,23,3.714313,3.606623,3.834284
+bez EN-BENCH,128K,pOnczek-v3-128k,2,23,3.598544,3.486649,3.718250
+bez EN-BENCH,128K,pOnczek-v4-128k,3,23,3.572969,3.464140,3.693936
+bez EN-BENCH,128K,pOnczek-early-128k,4,23,3.548128,3.443940,3.661195
+bez EN-BENCH,128K,slayer-tokenizer-v10-128k-pathpiece,5,23,3.519343,3.413196,3.637950
+bez EN-BENCH,128K,grega-v5.2-128k,6,23,3.491894,3.388585,3.614364
+bez EN-BENCH,128K,slayer-tokenizer-v9.1-128k,7,23,3.444571,3.339763,3.561009
+bez EN-BENCH,128K,grega-multi-v6.0c-128k,8,23,3.423806,3.329349,3.531166
+bez EN-BENCH,128K,slayer-tokenizer-v11.1-128k-pathpiece,9,23,3.337351,3.241896,3.451717
+bez EN-BENCH,128K,HIP-tokenizer-128k,10,23,3.317563,3.192298,3.468716
+bez EN-BENCH,128K,slayer-tokenizer-v11.1-128k-bpe,11,23,3.275812,3.181194,3.390127
+bez EN-BENCH,128K,slayer-tokenizer-superbpe-128k,12,23,3.224501,3.101343,3.374470
+bez EN-BENCH,128K,HIP-BEAT,13,23,3.117530,2.988738,3.272489
+bez EN-BENCH,128K,ania-tok128k,14,23,2.936355,2.833043,3.058079
+bez EN-BENCH,128K,aciciapla-pl-en-code-128k,15,23,2.889215,2.790101,3.010978
+bez EN-BENCH,128K,CILLM-Splot-Multi-128K,16,23,2.709279,2.612402,2.826353
+bez EN-BENCH,128K,LFM3-1.7B,17,23,2.706786,2.653574,2.761013
+bez EN-BENCH,128K,aciciapla-pl-en-code-128k-ns,18,23,2.698371,2.612600,2.801071
+bez EN-BENCH,128K,dynaword-128k-g220mb-l50mb,19,23,2.655402,2.552561,2.792856
+bez EN-BENCH,128K,dynaword-128k-g500mb-l50mb,20,23,2.625022,2.522155,2.762670
+bez EN-BENCH,128K,tokenizatorex-2.2-128k-lossless,21,23,2.571216,2.447013,2.738783
+bez EN-BENCH,128K,dynaword-128k-gfull-l50mb,22,23,2.567666,2.463666,2.705621
+bez EN-BENCH,128K,CILLM-Splot-PL-128K,23,23,2.468972,2.363524,2.606277
+bez EN-BENCH,256K,CILLM-Splot-Multi-256K,1,7,3.775235,3.649982,3.921774
+bez EN-BENCH,256K,slayer-tokenizer-v10-256k-pathpiece,2,7,3.748389,3.634413,3.879551
+bez EN-BENCH,256K,HIP-BEAT-256k,3,7,3.588626,3.449082,3.752766
+bez EN-BENCH,256K,HIP-tokenizer,4,7,3.545216,3.406271,3.711369
+bez EN-BENCH,256K,slayer-tokenizer-superbpe-256k,5,7,3.443525,3.309470,3.608223
+bez EN-BENCH,256K,Qwen3.5-2B,6,7,2.513187,2.453508,2.578657
+bez EN-BENCH,256K,gemma-4-E2B-it,7,7,2.382998,2.327209,2.452861
+rowna waga sesji,32K,pOnczek-v3-32k,1,17,3.864791,3.783678,3.948860
+rowna waga sesji,32K,slayer-tokenizer-v10-32k-pathpiece,2,17,3.813966,3.728429,3.901676
+rowna waga sesji,32K,slayer-tokenizer-superbpe-32k,3,17,3.410208,3.328671,3.499525
+rowna waga sesji,32K,Slayer1B-1.10-Instruct-08.12,4,17,3.159263,3.089338,3.231607
+rowna waga sesji,32K,bielik-11b-v3.2,5,17,2.946202,2.863032,3.034113
+rowna waga sesji,32K,bielik-one-11b-v3.0-r1,6,17,2.935595,2.852852,3.023305
+rowna waga sesji,32K,bielik-11b-v2.6,7,17,2.935477,2.852801,3.023135
+rowna waga sesji,32K,bielik-11b-v2.3,8,17,2.864066,2.786086,2.947794
+rowna waga sesji,32K,bielik-7b-v0.1,9,17,2.864005,2.786072,2.947697
+rowna waga sesji,32K,GoLLeM-45M-PL,10,17,2.595166,2.545175,2.650833
+rowna waga sesji,32K,tokenizatorex-2.2-32k,11,17,2.496077,2.441313,2.557007
+rowna waga sesji,32K,tokenizatorex-2.2-32k-lossless,12,17,2.496055,2.441311,2.556986
+rowna waga sesji,32K,dynaword-32k-220mb,13,17,2.446120,2.400603,2.498928
+rowna waga sesji,32K,bielik-1.5b-v3.0,14,17,2.397623,2.345989,2.452367
+rowna waga sesji,32K,dynaword-32k,15,17,2.373851,2.326568,2.424651
+rowna waga sesji,32K,GoLLeM-110M-PL-v2,16,17,2.373851,2.326568,2.424651
+rowna waga sesji,32K,TokenizerTest-32m-B,17,17,2.176799,2.132029,2.223282
+rowna waga sesji,64K,ania-tokv2-F3-clT,1,21,4.528755,4.412116,4.644950
+rowna waga sesji,64K,grega-v5.2-64k,2,21,4.454437,4.348118,4.560086
+rowna waga sesji,64K,ania-tokv2-F2-kur40dr,3,21,4.444682,4.325304,4.557030
+rowna waga sesji,64K,ania-tokv2-F0-cl,4,21,4.423465,4.311406,4.538699
+rowna waga sesji,64K,indor-tokenizer-64k-v2.4c,5,21,4.380983,4.284365,4.473948
+rowna waga sesji,64K,ania-tokv2-F1-cl,6,21,4.370067,4.251329,4.486281
+rowna waga sesji,64K,pOnczek-v3-64k,7,21,4.314313,4.216916,4.418284
+rowna waga sesji,64K,slayer-tokenizer-v9.2-64k,8,21,4.280265,4.178125,4.388960
+rowna waga sesji,64K,pOnczek-v1-64k,9,21,4.270001,4.171922,4.368434
+rowna waga sesji,64K,slayer-tokenizer-v9.1-64k,10,21,4.252533,4.151171,4.359489
+rowna waga sesji,64K,pOnczek-v2-64k,11,21,4.247329,4.148775,4.350281
+rowna waga sesji,64K,grega-multi-v6.0c-64k,12,21,4.207954,4.110085,4.311079
+rowna waga sesji,64K,ania-tok64k,13,21,4.060338,3.938809,4.183640
+rowna waga sesji,64K,slayer-tokenizer-v11.1-64k-pathpiece,14,21,3.918230,3.832746,4.001608
+rowna waga sesji,64K,slayer-tokenizer-v11.1-64k-bpe,15,21,3.857122,3.772620,3.941033
+rowna waga sesji,64K,slayer-v8-64k,16,21,3.821764,3.732313,3.913746
+rowna waga sesji,64K,slayer-tokenizer-superbpe-64k,17,21,3.799778,3.705567,3.900223
+rowna waga sesji,64K,aciciapla-pl-en-code-64k,18,21,3.727419,3.622604,3.832032
+rowna waga sesji,64K,aciciapla-pl-en-code-64k-ns,19,21,3.339204,3.257160,3.420834
+rowna waga sesji,64K,tokenizatorex-2.2-64k-lossless,20,21,2.685107,2.623936,2.753527
+rowna waga sesji,64K,dynaword-64k-220mb,21,21,2.676413,2.626686,2.731042
+rowna waga sesji,128K,grega-v5.2-128k,1,23,4.839796,4.718678,4.963935
+rowna waga sesji,128K,indor-tokenizer-128k-v2.4c,2,23,4.725464,4.614678,4.837244
+rowna waga sesji,128K,pOnczek-v3-128k,3,23,4.720842,4.607939,4.836196
+rowna waga sesji,128K,pOnczek-early-128k,4,23,4.676637,4.567007,4.790976
+rowna waga sesji,128K,slayer-tokenizer-v10-128k-pathpiece,5,23,4.665138,4.552766,4.782643
+rowna waga sesji,128K,pOnczek-v4-128k,6,23,4.661168,4.554190,4.773954
+rowna waga sesji,128K,slayer-tokenizer-v9.1-128k,7,23,4.628132,4.512524,4.745513
+rowna waga sesji,128K,grega-multi-v6.0c-128k,8,23,4.545527,4.434838,4.654171
+rowna waga sesji,128K,ania-tok128k,9,23,4.392294,4.258450,4.527504
+rowna waga sesji,128K,slayer-tokenizer-v11.1-128k-pathpiece,10,23,4.263523,4.168628,4.358280
+rowna waga sesji,128K,HIP-tokenizer-128k,11,23,4.246010,4.155523,4.342428
+rowna waga sesji,128K,slayer-tokenizer-v11.1-128k-bpe,12,23,4.197042,4.102703,4.291812
+rowna waga sesji,128K,slayer-tokenizer-superbpe-128k,13,23,4.170702,4.079739,4.265781
+rowna waga sesji,128K,aciciapla-pl-en-code-128k,14,23,4.044811,3.925081,4.163127
+rowna waga sesji,128K,HIP-BEAT,15,23,3.788024,3.701283,3.879652
+rowna waga sesji,128K,LFM3-1.7B,16,23,3.598970,3.514029,3.705043
+rowna waga sesji,128K,aciciapla-pl-en-code-128k-ns,17,23,3.513059,3.426907,3.598697
+rowna waga sesji,128K,CILLM-Splot-Multi-128K,18,23,3.372334,3.291454,3.459840
+rowna waga sesji,128K,tokenizatorex-2.2-128k-lossless,19,23,2.957527,2.889105,3.033062
+rowna waga sesji,128K,dynaword-128k-g220mb-l50mb,20,23,2.893668,2.840829,2.952088
+rowna waga sesji,128K,dynaword-128k-g500mb-l50mb,21,23,2.854126,2.802746,2.911652
+rowna waga sesji,128K,CILLM-Splot-PL-128K,22,23,2.841213,2.777496,2.908740
+rowna waga sesji,128K,dynaword-128k-gfull-l50mb,23,23,2.785523,2.733774,2.844284
+rowna waga sesji,256K,CILLM-Splot-Multi-256K,1,7,5.290564,5.153249,5.433775
+rowna waga sesji,256K,slayer-tokenizer-v10-256k-pathpiece,2,7,4.946088,4.823594,5.070055
+rowna waga sesji,256K,HIP-tokenizer,3,7,4.529962,4.431265,4.633486
+rowna waga sesji,256K,HIP-BEAT-256k,4,7,4.479859,4.382283,4.585130
+rowna waga sesji,256K,slayer-tokenizer-superbpe-256k,5,7,4.447319,4.347687,4.552973
+rowna waga sesji,256K,Qwen3.5-2B,6,7,3.485665,3.394927,3.582599
+rowna waga sesji,256K,gemma-4-E2B-it,7,7,3.257258,3.170077,3.353016
+"bez EN-BENCH, rowna waga",32K,pOnczek-v3-32k,1,17,3.192758,3.130951,3.255983
+"bez EN-BENCH, rowna waga",32K,slayer-tokenizer-v10-32k-pathpiece,2,17,3.127799,3.067037,3.196491
+"bez EN-BENCH, rowna waga",32K,slayer-tokenizer-superbpe-32k,3,17,2.761440,2.686069,2.837884
+"bez EN-BENCH, rowna waga",32K,Slayer1B-1.10-Instruct-08.12,4,17,2.739908,2.677642,2.801276
+"bez EN-BENCH, rowna waga",32K,GoLLeM-45M-PL,5,17,2.586810,2.515824,2.664693
+"bez EN-BENCH, rowna waga",32K,tokenizatorex-2.2-32k,6,17,2.538114,2.458786,2.623796
+"bez EN-BENCH, rowna waga",32K,tokenizatorex-2.2-32k-lossless,7,17,2.538057,2.458735,2.623688
+"bez EN-BENCH, rowna waga",32K,dynaword-32k-220mb,8,17,2.516178,2.446943,2.590335
+"bez EN-BENCH, rowna waga",32K,dynaword-32k,9,17,2.445533,2.378995,2.518568
+"bez EN-BENCH, rowna waga",32K,GoLLeM-110M-PL-v2,10,17,2.445533,2.378995,2.518568
+"bez EN-BENCH, rowna waga",32K,bielik-11b-v3.2,11,17,2.238496,2.178854,2.304214
+"bez EN-BENCH, rowna waga",32K,bielik-one-11b-v3.0-r1,12,17,2.236260,2.176573,2.301696
+"bez EN-BENCH, rowna waga",32K,bielik-11b-v2.6,13,17,2.236259,2.176572,2.301696
+"bez EN-BENCH, rowna waga",32K,bielik-1.5b-v3.0,14,17,2.227935,2.161710,2.302032
+"bez EN-BENCH, rowna waga",32K,bielik-11b-v2.3,15,17,2.220925,2.162462,2.286042
+"bez EN-BENCH, rowna waga",32K,bielik-7b-v0.1,16,17,2.220763,2.162418,2.285762
+"bez EN-BENCH, rowna waga",32K,TokenizerTest-32m-B,17,17,2.083861,2.023962,2.147759
+"bez EN-BENCH, rowna waga",64K,indor-tokenizer-64k-v2.4c,1,21,3.616019,3.541731,3.691665
+"bez EN-BENCH, rowna waga",64K,pOnczek-v3-64k,2,21,3.482648,3.410782,3.556634
+"bez EN-BENCH, rowna waga",64K,grega-v5.2-64k,3,21,3.473295,3.397556,3.558777
+"bez EN-BENCH, rowna waga",64K,ania-tokv2-F3-clT,4,21,3.467239,3.385783,3.559886
+"bez EN-BENCH, rowna waga",64K,pOnczek-v1-64k,5,21,3.445893,3.377740,3.520178
+"bez EN-BENCH, rowna waga",64K,pOnczek-v2-64k,6,21,3.427080,3.359972,3.499350
+"bez EN-BENCH, rowna waga",64K,slayer-tokenizer-v9.2-64k,7,21,3.403782,3.332316,3.482482
+"bez EN-BENCH, rowna waga",64K,grega-multi-v6.0c-64k,8,21,3.383873,3.311676,3.462836
+"bez EN-BENCH, rowna waga",64K,slayer-tokenizer-v9.1-64k,9,21,3.379720,3.309787,3.457832
+"bez EN-BENCH, rowna waga",64K,ania-tokv2-F0-cl,10,21,3.351881,3.274195,3.439753
+"bez EN-BENCH, rowna waga",64K,ania-tokv2-F2-kur40dr,11,21,3.329564,3.253671,3.416144
+"bez EN-BENCH, rowna waga",64K,slayer-tokenizer-v11.1-64k-pathpiece,12,21,3.293083,3.224764,3.366078
+"bez EN-BENCH, rowna waga",64K,ania-tokv2-F1-cl,13,21,3.261439,3.187122,3.345320
+"bez EN-BENCH, rowna waga",64K,slayer-tokenizer-v11.1-64k-bpe,14,21,3.232056,3.164054,3.304441
+"bez EN-BENCH, rowna waga",64K,slayer-v8-64k,15,21,3.162189,3.095233,3.235379
+"bez EN-BENCH, rowna waga",64K,slayer-tokenizer-superbpe-64k,16,21,3.055678,2.971823,3.139131
+"bez EN-BENCH, rowna waga",64K,ania-tok64k,17,21,3.040315,2.954415,3.139059
+"bez EN-BENCH, rowna waga",64K,aciciapla-pl-en-code-64k,18,21,2.965415,2.883993,3.057335
+"bez EN-BENCH, rowna waga",64K,aciciapla-pl-en-code-64k-ns,19,21,2.805697,2.735956,2.880952
+"bez EN-BENCH, rowna waga",64K,tokenizatorex-2.2-64k-lossless,20,21,2.718669,2.628228,2.810665
+"bez EN-BENCH, rowna waga",64K,dynaword-64k-220mb,21,21,2.715475,2.639671,2.797971
+"bez EN-BENCH, rowna waga",128K,indor-tokenizer-128k-v2.4c,1,23,3.905967,3.818090,3.991253
+"bez EN-BENCH, rowna waga",128K,pOnczek-v3-128k,2,23,3.767957,3.685336,3.854265
+"bez EN-BENCH, rowna waga",128K,pOnczek-v4-128k,3,23,3.742889,3.661845,3.828843
+"bez EN-BENCH, rowna waga",128K,slayer-tokenizer-v10-128k-pathpiece,4,23,3.732114,3.649343,3.822037
+"bez EN-BENCH, rowna waga",128K,pOnczek-early-128k,5,23,3.724121,3.647692,3.807194
+"bez EN-BENCH, rowna waga",128K,grega-v5.2-128k,6,23,3.722811,3.635924,3.817235
+"bez EN-BENCH, rowna waga",128K,slayer-tokenizer-v9.1-128k,7,23,3.654296,3.572060,3.744920
+"bez EN-BENCH, rowna waga",128K,grega-multi-v6.0c-128k,8,23,3.626109,3.541462,3.714402
+"bez EN-BENCH, rowna waga",128K,HIP-tokenizer-128k,9,23,3.570212,3.482375,3.658132
+"bez EN-BENCH, rowna waga",128K,slayer-tokenizer-v11.1-128k-pathpiece,10,23,3.540348,3.461375,3.623678
+"bez EN-BENCH, rowna waga",128K,slayer-tokenizer-superbpe-128k,11,23,3.481961,3.394157,3.572636
+"bez EN-BENCH, rowna waga",128K,slayer-tokenizer-v11.1-128k-bpe,12,23,3.477433,3.399802,3.562593
+"bez EN-BENCH, rowna waga",128K,HIP-BEAT,13,23,3.378044,3.292378,3.467587
+"bez EN-BENCH, rowna waga",128K,ania-tok128k,14,23,3.225300,3.128351,3.336080
+"bez EN-BENCH, rowna waga",128K,aciciapla-pl-en-code-128k,15,23,3.158174,3.066139,3.260069
+"bez EN-BENCH, rowna waga",128K,CILLM-Splot-Multi-128K,16,23,2.950522,2.877021,3.026050
+"bez EN-BENCH, rowna waga",128K,tokenizatorex-2.2-128k-lossless,17,23,2.937524,2.840086,3.036466
+"bez EN-BENCH, rowna waga",128K,aciciapla-pl-en-code-128k-ns,18,23,2.935517,2.858820,3.018636
+"bez EN-BENCH, rowna waga",128K,dynaword-128k-g220mb-l50mb,19,23,2.887920,2.811286,2.970199
+"bez EN-BENCH, rowna waga",128K,dynaword-128k-g500mb-l50mb,20,23,2.862287,2.785686,2.943197
+"bez EN-BENCH, rowna waga",128K,LFM3-1.7B,21,23,2.810235,2.754344,2.871772
+"bez EN-BENCH, rowna waga",128K,dynaword-128k-gfull-l50mb,22,23,2.806503,2.729341,2.888962
+"bez EN-BENCH, rowna waga",128K,CILLM-Splot-PL-128K,23,23,2.737389,2.657658,2.821328
+"bez EN-BENCH, rowna waga",256K,CILLM-Splot-Multi-256K,1,7,4.075175,3.971808,4.187399
+"bez EN-BENCH, rowna waga",256K,slayer-tokenizer-v10-256k-pathpiece,2,7,3.977426,3.887954,4.075373
+"bez EN-BENCH, rowna waga",256K,HIP-BEAT-256k,3,7,3.852003,3.753919,3.948330
+"bez EN-BENCH, rowna waga",256K,HIP-tokenizer,4,7,3.824181,3.726465,3.922041
+"bez EN-BENCH, rowna waga",256K,slayer-tokenizer-superbpe-256k,5,7,3.724080,3.627862,3.822638
+"bez EN-BENCH, rowna waga",256K,Qwen3.5-2B,6,7,2.669618,2.600814,2.744380
+"bez EN-BENCH, rowna waga",256K,gemma-4-E2B-it,7,7,2.556077,2.490227,2.631340

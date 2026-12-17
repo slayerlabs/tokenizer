@@ -22,21 +22,27 @@ Ten folder zawiera liczby, wykresy i kod pomiaru. Nie zawiera śladów.
   i skróty SHA-256 plików wyników. Bez identyfikatorów sesji i bez treści.
 - `wyniki/strony_w_oknie.csv` — ile stron polskiego tekstu mieści okno 8K–1M
   dla wybranych tokenizerów; `wyniki/strona_bajty.json` — bajty na stronę.
-- `viz/` — 8 wykresów, każdy jako PNG i SVG:
+- `wyniki/odpornosc_rho.csv`, `wyniki/odpornosc_miejsca.csv` — zgodność i miejsca bez EN-BENCH
+  oraz przy równej wadze sesji; `wyniki/tkx_profil.csv` — TOKENIZATOREX jako procent najlepszego w klasie;
+  `wyniki/zrodla_podtypy.csv` — rodzaje tekstu w każdym źródle.
+- `LICENSES.md` i `wyniki/licencje.csv` — licencje kodu, wyników, źródeł i 81 tokenizerów.
+- `viz/` — 12 wykresów, każdy jako PNG i SVG, z danymi w `viz/dane/`:
   1. rankingi w klasach,
-  2. mapa cieplna tokenizerów × segmenty,
+  2. mapa cieplna tokenizerów × segmenty (skrócona; pełna: `02b_mapa_ciepla_pelna`),
   3. zmiana miejsca tablica → ślady,
   4. polska proza wobec JSON-a wywołań,
   5. rozmiar słownika wobec wyniku i kosztu,
   6. dokładny powrót,
   7. zbiór w liczbach,
-  8. strony polskiego tekstu w oknie 128K.
-
-  Pliki PNG 02 i 03 mają zmniejszoną liczbę kolorów, więc po ponownym
-  narysowaniu będą większe.
+  8. strony polskiego tekstu w oknie 128K,
+  9. odporność na dobór źródeł,
+  10. źródła i rodzaje tekstu,
+  11. profil TOKENIZATOREX,
+  12. algorytm i rozmiar słownika.
 - `kod/` — `mierz.py` (pomiar), `przelicz.py` (niezależne przeliczenie),
   `tabele.py` (tabele CSV/JSON), `strony.py` (strony w oknie),
-  `wykresy.py` (wykresy PNG/SVG)
+  `odpornosc.py` (dobór źródeł), `wykresy.py` (wykresy PNG/SVG),
+  `licencje.py` (kontrola licencji)
   oraz `requirements.txt`.
 
 ## Jak uruchomić
@@ -89,11 +95,16 @@ pole `segmenty[]`. Każdy segment ma pola `tekst` i `natywny` oraz etykiety
        --tablica ŚCIEŻKA/leaderboard.json --wyjscie wyniki
    ```
 
-5. Wykresy PNG i SVG:
+5. Wykresy. Z liczb, które są w tym folderze, jedną komendą:
 
    ```bash
-   python kod/wykresy.py --wyniki WYNIKI/wyniki_dedup.json \
-       --tablica ŚCIEŻKA/leaderboard.json --wyjscie viz
+   python kod/wykresy.py
+   ```
+
+   Po własnym pomiarze, gdy w `wyniki/` są już wszystkie pliki z kroków 4 i 6–8:
+
+   ```bash
+   python kod/wykresy.py --przygotuj WYNIKI/wyniki_dedup.json
    ```
 
 6. Strony w oknie (bajty na stronę z własnego polskiego korpusu JSONL):
@@ -113,5 +124,18 @@ pole `segmenty[]`. Każdy segment ma pola `tekst` i `natywny` oraz etykiety
 
    Skrypt wymaga też wyników dwóch tokenizerów z `wyniki/tokab.csv`. Dopisz je do swojej
    kopii `tokenizery.json` z podaną rewizją i sumą SHA-256.
+
+8. Odporność na dobór źródeł i profil TOKENIZATOREX:
+
+   ```bash
+   python kod/odpornosc.py --zbior ZBIOR.jsonl --wyniki WYNIKI \
+       --tokenizery tokenizery.json --tablica ŚCIEŻKA/leaderboard.json --wyjscie wyniki
+   ```
+
+9. Kontrola, czy każdy tokenizer z rankingu ma wpis o licencji:
+
+   ```bash
+   python kod/licencje.py
+   ```
 
 Publikuj tylko liczby i skróty SHA-256. Nie publikuj treści śladów.

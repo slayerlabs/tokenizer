@@ -1,0 +1,48 @@
+czesc,seria,x,wartosc,ci95_dolny,ci95_gorny
+algorytm,v10 32K: PathPiece - BPE,calosc,1.61646,1.374853,1.887521
+algorytm,v10 32K: PathPiece - BPE,polska proza,1.352575,1.284607,1.457464
+algorytm,v10 32K: PathPiece - BPE,kod,2.054906,1.91069,2.190098
+algorytm,v10 32K: PathPiece - BPE,json,1.36384,1.054296,1.88621
+algorytm,v10 32K: PathPiece - BPE,sciezki,0.909091,0.531703,2.37771
+algorytm,v10 32K: PathPiece - BPE,terminal,1.802753,1.592334,2.023099
+algorytm,v10 32K: PathPiece - BPE,md,1.918105,1.663108,2.236514
+algorytm,v11.1 64K: PathPiece - BPE,calosc,1.625646,1.38758,1.882129
+algorytm,v11.1 64K: PathPiece - BPE,polska proza,1.900155,1.824964,2.026073
+algorytm,v11.1 64K: PathPiece - BPE,kod,1.99886,1.744259,2.3243
+algorytm,v11.1 64K: PathPiece - BPE,json,1.609637,1.190991,2.323544
+algorytm,v11.1 64K: PathPiece - BPE,sciezki,1.424141,0.963463,3.54261
+algorytm,v11.1 64K: PathPiece - BPE,terminal,1.611575,1.475441,1.755415
+algorytm,v11.1 64K: PathPiece - BPE,md,1.695101,1.393319,2.155225
+algorytm,v11.1 96K: PathPiece - BPE,calosc,1.649235,1.36652,1.936307
+algorytm,v11.1 96K: PathPiece - BPE,polska proza,1.929527,1.832786,2.095861
+algorytm,v11.1 96K: PathPiece - BPE,kod,2.199244,1.934376,2.530692
+algorytm,v11.1 96K: PathPiece - BPE,json,1.605919,1.120059,2.433067
+algorytm,v11.1 96K: PathPiece - BPE,sciezki,2.315312,1.61548,3.820845
+algorytm,v11.1 96K: PathPiece - BPE,terminal,1.646603,1.495847,1.805646
+algorytm,v11.1 96K: PathPiece - BPE,md,1.751404,1.350475,2.334077
+algorytm,v11.1 128K: PathPiece - BPE,calosc,1.606975,1.318738,1.910435
+algorytm,v11.1 128K: PathPiece - BPE,polska proza,1.737586,1.655904,1.867937
+algorytm,v11.1 128K: PathPiece - BPE,kod,2.229148,1.925183,2.597125
+algorytm,v11.1 128K: PathPiece - BPE,json,1.61096,1.086708,2.500334
+algorytm,v11.1 128K: PathPiece - BPE,sciezki,1.539387,1.115917,3.314237
+algorytm,v11.1 128K: PathPiece - BPE,terminal,1.58258,1.418993,1.750325
+algorytm,v11.1 128K: PathPiece - BPE,md,1.610776,1.271346,2.088029
+algorytm,32K: SuperBPE v11.1 - BPE v10,calosc,-5.264774,-5.959863,-4.516139
+algorytm,32K: SuperBPE v11.1 - BPE v10,polska proza,-4.344752,-4.55357,-4.002024
+algorytm,32K: SuperBPE v11.1 - BPE v10,kod,-0.410833,-1.718722,0.929545
+algorytm,32K: SuperBPE v11.1 - BPE v10,json,-6.245229,-7.386869,-4.672233
+algorytm,32K: SuperBPE v11.1 - BPE v10,sciezki,-5.28616,-6.503426,-1.008551
+algorytm,32K: SuperBPE v11.1 - BPE v10,terminal,-4.411777,-4.935298,-3.854633
+algorytm,32K: SuperBPE v11.1 - BPE v10,md,-7.31827,-9.672024,-5.13326
+slownik,slayer v10 PathPiece,32768,2.971582,2.898781,3.060602
+slownik,slayer v10 PathPiece,131072,3.510085,3.408152,3.63107
+slownik,slayer v10 PathPiece,262144,3.715845,3.595846,3.859239
+slownik,slayer v11.1 BPE,65536,3.0177,2.92959,3.119245
+slownik,slayer v11.1 BPE,98304,3.1589,3.065901,3.270463
+slownik,slayer v11.1 BPE,131072,3.23476,3.136589,3.353471
+slownik,pOnczek v3,32768,3.061747,2.989092,3.1466
+slownik,pOnczek v3,65536,3.342017,3.260911,3.442017
+slownik,pOnczek v3,131072,3.576924,3.472005,3.697524
+slownik,TOKENIZATOREX 2.2,31999,2.239363,2.157841,2.333675
+slownik,TOKENIZATOREX 2.2,65535,2.36938,2.283976,2.477776
+slownik,TOKENIZATOREX 2.2,131071,2.541021,2.448113,2.662783

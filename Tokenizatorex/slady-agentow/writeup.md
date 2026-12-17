@@ -6,8 +6,10 @@ polskich poleceniach, kodzie, JSON-ie wywołań narzędzi, wynikach narzędzi,
 logach i ścieżkach plików.
 
 Wynik główny jest prosty. Kolejność z tablicy częściowo przewiduje kolejność
-na śladach. Najlepiej w klasie 32K (rho Spearmana 0,946). Słabiej w klasach
-64K i 128K (odpowiednio 0,771 i 0,765). W klasie 256K tokenizery
+na śladach. Gdy liczymy wszystkie bajty razem, najlepiej w klasie 32K (rho Spearmana
+0,946), słabiej w klasach 64K i 128K (odpowiednio 0,771 i 0,765).
+Wynik dla 32K nie jest jednak pewny: gdy każda sesja waży tyle samo,
+rho spada do 0,491 (sekcja „Źródła i ich wady”). W klasie 256K tokenizery
 zmieniają miejsce najwyżej o 1, w klasie 128K nawet o 10.
 Nasze TOKENIZATOREX 2.2 wypadają na śladach słabo, szczególnie
 w klasach 64K i 128K.
@@ -70,6 +72,57 @@ Wyniki narzędzi to 75,8% bajtów. Podtyp „terminal” to 47,1% bajtów,
 angielskie („en”) to 43,9%. Małe grupy: kod to 54 segmenty (245 448 bajtów),
 ścieżki to 33 segmenty (20 758 bajtów). Ich miejsca w rankingu są mniej stabilne.
 
+![Słupki: udział sesji, segmentów i bajtów według podzbioru, roli i języka](viz/07_zbior_w_liczbach.png)
+
+*Wykres 7. Angielskie benchmarki to 63% sesji, ale tylko 29% bajtów. Ranking liczymy z bajtów, więc najwięcej ważą długie polskie sesje. n = 319 sesji, 6903 segmenty; źródło: [viz/dane/07_zbior_w_liczbach.csv](viz/dane/07_zbior_w_liczbach.csv) (odcisk 4b33f6fd20ee). Wersja wektorowa: [SVG](viz/07_zbior_w_liczbach.svg).*
+
+## Źródła i ich wady
+
+Ślady są własne i nie pobieraliśmy cudzych zbiorów śladów. Zadania w EN-BENCH
+pochodzą jednak z publicznego benchmarku.
+
+| Źródło | Skąd | Okres | Główna wada |
+|---|---|---|---|
+| PL-DYRYGENT | 46 sesji Claude Code (w tym 30 podagentów), 4 modele Claude | 2.11–15.12.2026 | jeden zespół i jeden styl pracy |
+| PL-OPENCODE | 73 sesje OpenCode, 3 modele (w 2 sesjach model nieznany) | 14–15.12.2026 | tylko dwa dni pracy tego samego zespołu |
+| EN-BENCH | 200 sesji z dwóch uruchomień [Claw-Eval](https://github.com/claw-eval/claw-eval), 69 różnych zadań | 26–28.11.2026 | wszystko wygenerował jeden model, bielik-11b-v3.1; to nie jest prawdziwa praca |
+
+- **Nierówny skład.** Kod i ścieżki pochodzą wyłącznie z polskich sesji, a 55% bajtów JSON z EN-BENCH.
+  Różnica między rodzajami tekstu jest więc częściowo różnicą między źródłami.
+- **Duże sesje ważą najwięcej.** Największa sesja to 6,3% bajtów, pięć największych 21,9%, a dziesięć 36,3%.
+- **Powtórki.** Deduplikacja usunęła 819 segmentów, wszystkie były wynikami narzędzi.
+  Zostały szablony: wiersze powtarzające się w co najmniej 3 sesjach to około 3,6% bajtów.
+- **Czego brakuje.** W zbiorze nie ma promptów systemowych ani definicji narzędzi,
+  a w prawdziwej pracy model dostaje je w każdej sesji.
+- **Filtr prywatności** usunął większość polskich sesji roboczych, więc zbiór nie jest losową próbką naszej pracy.
+
+![Mapa: bajty i liczba sesji w każdym źródle według rodzaju tekstu](viz/10_zrodla.png)
+
+*Wykres 10. Kod i ścieżki pochodzą tylko z polskich sesji, a ponad połowa JSON z angielskiego benchmarku. Pusta kratka EN-BENCH przy kodzie oznacza, że wynik na kodzie opisuje tylko naszą pracę. n = 319 sesji; źródło: [viz/dane/10_zrodla.csv](viz/dane/10_zrodla.csv) (odcisk 0477dd0b54f9). Wersja wektorowa: [SVG](viz/10_zrodla.svg).*
+
+### Czy wynik zależy od doboru źródeł
+
+Policzyliśmy ranking jeszcze trzy razy. Próg przyjęliśmy przed liczeniem: wynik jest odporny, gdy rho
+zmienia się o mniej niż 0,05, a miejsce TOKENIZATOREX najwyżej o 2.
+
+| Wariant | rho 32K | rho 64K | rho 128K | rho 256K | TOKENIZATOREX 32K / 64K / 128K |
+|---|---:|---:|---:|---:|---|
+| główny (suma bajtów) | 0,946 | 0,771 | 0,765 | 0,929 | 7/17, 21/21, 20/23 |
+| bez EN-BENCH | 0,940 | 0,771 | 0,790 | 0,964 | 9/17, 21/21, 21/23 |
+| każda sesja waży tyle samo | 0,491 | 0,743 | 0,713 | 1,000 | 11/17, 20/21, 19/23 |
+| bez EN-BENCH i równa waga | 0,967 | 0,789 | 0,829 | 0,964 | 6/17, 20/21, 17/23 |
+
+**Usunięcie benchmarku nie zmienia wniosków. Równa waga sesji zmienia je w klasie 32K.**
+Przy równej wadze EN-BENCH to 63% wyniku, bo ma 200 z 319 sesji. W krótkich angielskich
+sesjach tokenizery Bielików 11B i 7B awansują, a tokenizery uczone głównie na polskim spadają.
+Niezależne przeliczenie innym kodem dało ten sam obraz (0,385 wobec 0,384 na 15 tokenizerach, bez pOnczek-v3-32k).
+Dlatego zgodność w 32K podajemy tylko dla długich, w większości polskich sesji.
+Słaby wynik TOKENIZATOREX w klasach 64K i 128K powtarza się w każdym wariancie.
+
+![Punkty: rho i miejsce TOKENIZATOREX w czterech wariantach liczenia](viz/09_odpornosc.png)
+
+*Wykres 9. Bez benchmarków wynik się utrzymuje, ale przy równej wadze sesji zgodność w 32K spada z 0,95 do 0,49. Linie to przedziały 95%; pokazują tylko zmienność doboru sesji. n = 319 sesji (119 bez EN-BENCH); źródło: [viz/dane/09_odpornosc.csv](viz/dane/09_odpornosc.csv) (odcisk 5009db7ebc6e). Wersja wektorowa: [SVG](viz/09_odpornosc.svg).*
+
 ## Wyniki
 
 ### Czy tablica przewiduje ślady?
@@ -82,8 +135,13 @@ angielskie („en”) to 43,9%. Małe grupy: kod to 54 segmenty (245 448 bajtów
 | 256K | 7 | 0,929 | [0,929; 0,964] |
 | poza | 11 | 0,845 | [0,809; 0,891] |
 
-Tablica dobrze przewiduje kolejność w klasie 32K i, przy małym n=7,
-w klasie 256K. Słabiej przewiduje klasy 64K i 128K.
+Przy liczeniu z bajtów tablica dobrze przewiduje kolejność w klasie 32K i, przy małym n=7,
+w klasie 256K. Słabiej przewiduje klasy 64K i 128K. Zgodność w 32K zależy od wagi
+sesji (sekcja „Źródła i ich wady”).
+
+![Linie łączące miejsce na tablicy z miejscem na śladach, osobno w każdej klasie](viz/03_tablica_do_sladow.png)
+
+*Wykres 3. Przy liczeniu z bajtów tablica najlepiej zgadza się ze śladami w klasie 32K, słabiej w 64K i 128K. Naszych 16k, 24k, 64k i 128k nie ma jeszcze na tablicy, więc nie ma ich na wykresie. n = 70 tokenizerów obecnych na tablicy; źródło: [viz/dane/03_tablica_do_sladow.csv](viz/dane/03_tablica_do_sladow.csv) (odcisk dda0fd1aa085). Wersja wektorowa: [SVG](viz/03_tablica_do_sladow.svg).*
 
 Największe awanse i spadki (tablica → ślady, wersja główna):
 
@@ -93,6 +151,16 @@ Największe awanse i spadki (tablica → ślady, wersja główna):
 - 256K: tylko ruchy o 1 miejsce (`slayer-tokenizer-v10-256k-pathpiece`
   i `HIP-BEAT-256k` w górę; `CILLM-Splot-Multi-256K` i `HIP-tokenizer` w dół).
 - poza: awans `pOnczek-96k` o 4; spadki o 2 (`ania-tok200k`, `polish-gpt2-medium`).
+
+### Ranking w klasach
+
+![Słupki: bajty na token 81 tokenizerów w pięciu grupach według rozmiaru słownika](viz/01_ranking_klas.png)
+
+*Wykres 1. W 64K i 128K prowadzi indor, a TOKENIZATOREX jest na końcu stawki. Przedziały pierwszych miejsc zachodzą na siebie, więc różnice w czołówce są niepewne. n = 319 sesji, 81 tokenizerów; źródło: [viz/dane/01_ranking_klas.csv](viz/dane/01_ranking_klas.csv) (odcisk c5f69a1cb349). Wersja wektorowa: [SVG](viz/01_ranking_klas.svg).*
+
+![Mapa cieplna: bajty na token według tokenizera i rodzaju tekstu](viz/02_mapa_ciepla.png)
+
+*Wykres 2. Największe różnice są na kodzie: najlepszy tokenizer mieści w tokenie 2,7 raza więcej bajtów niż najsłabszy. Pokazane: 5 najlepszych, 5 najsłabszych i wszystkie nasze; pełna mapa jest w [załączniku](viz/02b_mapa_ciepla_pelna.png). n = 6903 segmenty, w tym kod 54 i ścieżki 33; źródło: [viz/dane/02_mapa_ciepla.csv](viz/dane/02_mapa_ciepla.csv) (odcisk 9ea8f08bf9ed). Wersja wektorowa: [SVG](viz/02_mapa_ciepla.svg).*
 
 ### TOKENIZATOREX 2.2 na śladach
 
@@ -126,6 +194,14 @@ Najlepsze wyniki w klasach (całość, wersja główna):
 128K `indor-tokenizer-128k-v2.4c` 3,719; 256K `slayer-tokenizer-v10-256k-pathpiece` 3,716;
 poza `pOnczek-96k` 3,418 bajta/token.
 
+![Słupki: TOKENIZATOREX jako procent najlepszego wyniku w klasie dla sześciu rodzajów tekstu](viz/11_tokenizatorex_profil.png)
+
+*Wykres 11. TOKENIZATOREX 2.2 jest najbliżej czołówki na prozie, a najdalej na kodzie. „Proza” obejmuje tu wszystkie języki, dlatego wynik jest niższy niż na samej polskiej prozie. n = 6903 segmenty; źródło: [viz/dane/11_tokenizatorex_profil.csv](viz/dane/11_tokenizatorex_profil.csv) (odcisk 133383ffa954). Wersja wektorowa: [SVG](viz/11_tokenizatorex_profil.svg).*
+
+![Wykres punktowy: wynik na polskiej prozie wobec wyniku na JSON wywołań narzędzi](viz/04_proza_vs_json.png)
+
+*Wykres 4. Dobra polska proza nie gwarantuje dobrego JSON: nasze tokenizery są mocniejsze w prozie. Punkty nad linią wypadają lepiej w prozie niż w JSON. n = 81 tokenizerów; źródło: [viz/dane/04_proza_vs_json.csv](viz/dane/04_proza_vs_json.csv) (odcisk 2c872244f47d). Wersja wektorowa: [SVG](viz/04_proza_vs_json.svg).*
+
 ### Dokładny powrót
 
 68 z 81 tokenizerów odtwarza każdy segment bez błędu (postać „tekst”,
@@ -142,6 +218,10 @@ Przyczyna, sprawdzona na wersji v2.6: po znaczniku kończącym się `>`
 i znaku nowej linii przed `{` pojawia się dodatkowa spacja
 (token specjalny traktowany jest jak osobny). Opisujemy to jako cechę
 plików tokenizera w naszym formacie, nie jako wadę modeli.
+
+![Mapa cieplna: odsetek segmentów odtworzonych z błędem](viz/06_roundtrip.png)
+
+*Wykres 6. 68 z 81 tokenizerów odtwarza tekst bez błędu; trzy Bieliki psują połowę segmentów, głównie JSON. Na mapie jest tylko 13 tokenizerów, które mają błędy. n = 6903 segmenty; źródło: [viz/dane/06_roundtrip.csv](viz/dane/06_roundtrip.csv) (odcisk 2a22024cab24). Wersja wektorowa: [SVG](viz/06_roundtrip.svg).*
 
 ### Deduplikacja oraz postać „tekst” i „natywny”
 
@@ -189,6 +269,14 @@ lepszy model” i „Ograniczenia”).
 Sam duży słownik nie wystarcza. `pOnczek-v3-32k` (3,062) wyprzedza na śladach
 10 z 23 tokenizerów klasy 128K, w tym nasz TOKENIZATOREX 2.2 128K (2,541).
 
+![Góra: różnica między algorytmami; dół: wynik rodzin tokenizerów według rozmiaru słownika](viz/12_algorytm_i_slownik.png)
+
+*Wykres 12. PathPiece daje około 1,6% zysku nad BPE; większy słownik daje więcej, ale coraz mniej na krok. To kompresja, a nie jakość modelu (patrz „Ograniczenia”, projekt Marin). n = 319 sesji; źródło: [viz/dane/12_algorytm_i_slownik.csv](viz/dane/12_algorytm_i_slownik.csv) (odcisk a83af5df856b). Wersja wektorowa: [SVG](viz/12_algorytm_i_slownik.svg).*
+
+![Dwa wykresy punktowe: rozmiar słownika wobec bajtów na token i wobec kosztu uczenia](viz/05_slownik_i_koszt.png)
+
+*Wykres 5. Większy słownik zwykle pomaga, ale w tej samej klasie różnice między tokenizerami są duże. Koszt liczymy wzorem z tablicy, z głowicą rosnącą ze słownikiem; to szacunek, a nie rachunek. n = 81 tokenizerów; źródło: [viz/dane/05_slownik_i_koszt.csv](viz/dane/05_slownik_i_koszt.csv) (odcisk 2d96edb06757). Wersja wektorowa: [SVG](viz/05_slownik_i_koszt.svg).*
+
 **Gdzie tokenizery się różnią.** W klasach 64K i 128K najbardziej na kodzie:
 najlepszy wynik jest 2,03 razy wyższy od najsłabszego. W klasie 64K
 na polskiej prozie ten stosunek to tylko 1,26 (`wyniki/rozrzut_segmentow.csv`).
@@ -208,8 +296,9 @@ krok 32K → 64K daje 5,8%, a u pOnczka 9,2%. Możliwa przyczyna: nasz tokenizer
 tnie tekst na każdej kropce i dwukropku, a tych w kodzie i ścieżkach jest dużo.
 Nie zmierzyliśmy tego osobno. Do pracy agentów go nie polecamy.
 
-**Czy wystarczy tablica.** W klasie 32K raczej tak (rho 0,946). W klasach 64K
-i 128K (0,771 i 0,765) daje tylko ogólny obraz, a pojedynczy tokenizer może zmienić
+**Czy wystarczy tablica.** Do wstępnego wyboru tak, do ostatecznego nie. W klasie 32K zgodność jest
+wysoka (rho 0,946), ale tylko wtedy, gdy przeważają długie polskie sesje; przy równej wadze sesji spada do 0,491.
+W klasach 64K i 128K (0,771 i 0,765) tablica daje tylko ogólny obraz, a pojedynczy tokenizer może zmienić
 miejsce nawet o 10. Przed wyborem warto zmierzyć własne ślady.
 
 ### Mniej tokenów nie znaczy lepszy model
@@ -296,6 +385,10 @@ Pełna lista powodów włączenia wiersza jest w `wyniki/strony_w_oknie.csv`.
 | Slayer149-balanced | poza | 1,977 | 9 | 34 | 137 | 549 | 1 097 |
 | pollock-mini-lm-125m | poza | 1,875 | 8 | 33 | 130 | 520 | 1 041 |
 
+![Słupki: liczba stron polskiej prozy w oknie 128K dla wybranych tokenizerów](viz/08_strony_w_oknie.png)
+
+*Wykres 8. W oknie 128K mieści się od 130 do 307 stron polskiej prozy, zależnie od tokenizera. Strona to 1800 znaków. W kodzie i JSON kolejność jest inna. n = 41 wybranych tokenizerów; źródło: [viz/dane/08_strony_w_oknie.csv](viz/dane/08_strony_w_oknie.csv) (odcisk 2ac71ced95ff). Wersja wektorowa: [SVG](viz/08_strony_w_oknie.svg).*
+
 Okno liczy się w tokenach, więc lepszy polski tokenizer = więcej stron w tym
 samym oknie, mniej pamięci KV i krótsze wczytywanie.
 
@@ -336,6 +429,7 @@ Zastrzeżenia:
   wynik zależy od sposobu liczenia remisów: 0,946 ze średnimi rangami,
   0,935 bez nich. Przedziały pokazują tylko zmienność doboru sesji,
   a nie doboru tokenizerów.
+- Wynik dla klasy 32K nie jest odporny na sposób ważenia sesji (rho 0,946 wobec 0,491).
 - Przedziałów ufności nie da się odtworzyć z samego pakietu, bo wymagają
   śladów. Na własnych śladach można je policzyć od nowa.
 
@@ -369,9 +463,12 @@ Zastrzeżenia:
 - `wyniki/pary.csv`, `wyniki/rozrzut_segmentow.csv`, `wyniki/powrot_przyczyny.csv`
   i `wyniki/tokab.csv` — dane do sekcji
   „Co działa, a co nie”.
-- `viz/` — wykresy rankingów, mapy cieplnej, zgodności tablicy,
-  polskiej prozy wobec JSON-a, słownika i kosztu, dokładnego powrotu,
-  zbioru w liczbach oraz stron w oknie 128K (PNG i SVG).
-- `kod/` — `mierz.py`, `co_dziala.py`, `przelicz.py`, `tabele.py`, `strony.py`, `wykresy.py`
+- `wyniki/odpornosc_rho.csv`, `wyniki/odpornosc_miejsca.csv`, `wyniki/tkx_profil.csv`
+  i `wyniki/zrodla_podtypy.csv` — dane do sekcji „Źródła i ich wady” i wykresów 9–11.
+- `wyniki/licencje.csv` — licencja każdego z 81 tokenizerów; opis w `LICENSES.md`.
+- `viz/` — 12 wykresów i pełna mapa cieplna (PNG i SVG). Liczby każdego wykresu
+  są w `viz/dane/` pod tą samą nazwą.
+- `kod/` — `mierz.py`, `co_dziala.py`, `przelicz.py`, `tabele.py`, `strony.py`, `odpornosc.py`,
+  `wykresy.py`, `licencje.py`
   i `requirements.txt`.
 
