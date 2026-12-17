@@ -171,13 +171,13 @@ jest istotna statystycznie (przedział różnicy wyklucza 0).
 W klasie 128K lossless jest 20. na 23, z wynikiem 2,541.
 Jest istotnie gorszy od 16 rywali i istotnie lepszy tylko od jednego
 (`CILLM-Splot-PL-128K`). W klasie 32K jest w środku stawki:
-7. miejsce na 17. Wersje 32k i 32k-lossless mają ten sam wynik
-(2,239 bajta/token), więc dzielą to miejsce.
+7. miejsce na 17 (wersja 32k-lossless jest 8.). Obie wersje mają
+niemal ten sam wynik (2,239 bajta/token), więc stoją obok siebie.
 
 | Wariant | Całość | Kod | Ścieżki | Polska proza |
 |---|---|---|---|---|
 | 2.2-32k (32K) | 7/17 | 14/17 | 14/17 | 3/17 |
-| 2.2-32k-lossless | 7/17 | 14/17 | 14/17 | 3/17 |
+| 2.2-32k-lossless | 8/17 | 15/17 | 15/17 | 4/17 |
 | 2.2-64k-lossless | 21/21 | 21/21 | 21/21 | 16/21 |
 | 2.2-128k-lossless | 20/23 | 23/23 | 23/23 | 14/23 |
 
