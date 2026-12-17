@@ -98,7 +98,7 @@ Największe awanse i spadki (tablica → ślady, wersja główna):
 
 TOKENIZATOREX 2.2 wypada na śladach słabo w klasach 64K i 128K.
 W klasie 64K lossless jest ostatni: 21. miejsce na 21 tokenizerów,
-2,369 bajta/token przy najlepszym wyniku 3,448. Różnica wobec 19 rywali
+2,369 bajta/token przy najlepszym wyniku 3,448. Różnica wobec 19 z 20 rywali
 jest istotna statystycznie (przedział różnicy wyklucza 0).
 W klasie 128K lossless jest 20. na 23, z wynikiem 2,541.
 Jest istotnie gorszy od 16 rywali i istotnie lepszy tylko od jednego
@@ -159,6 +159,78 @@ bo niesie klucze JSON i otoczki bloków. Mediana różnicy wyniku
 Zgodność z tablicą w postaci „natywny” jest równa lub niższa:
 32K rho 0,813 wobec 0,946; 64K 0,757 wobec 0,771; 128K 0,745 wobec 0,765;
 256K i „poza” bez zmiany.
+
+## Co działa, a co nie
+
+Wszystkie liczby to bajty na token na śladach (wersja główna, postać „tekst”).
+Porównania par i kroki słownika: `wyniki/pary.csv`. W nawiasach przedział 95% różnicy.
+
+**Rodzaj algorytmu.** PathPiece wygrywa ze zwykłym BPE z tej samej serii
+w każdej z czterech zmierzonych par (v10 32K oraz v11.1 64K, 96K i 128K),
+za każdym razem o 1,6%. Przy 64K różnica to 0,049 [0,042; 0,057].
+Zysk jest mały, ale powtarza się w każdym rodzaju segmentu.
+SuperBPE v11.1 32K daje wynik o 5,3% niższy niż BPE v10 32K
+(−0,154 [−0,174; −0,132]); na samym kodzie różnica jest w granicach rozrzutu.
+Ta para różni się też wersją, więc nie jest to czyste porównanie algorytmów.
+To porównanie kompresji, a nie jakości modeli (patrz „Mniej tokenów nie znaczy
+lepszy model” i „Ograniczenia”).
+
+**Rozmiar słownika.** Większy słownik pomaga, ale coraz mniej:
+
+| Rodzina | Krok | Całe ślady | Polska proza |
+|---|---|---:|---:|
+| pOnczek v3 | 32K → 64K | +9,2% | +9,3% |
+| pOnczek v3 | 64K → 128K | +7,0% | +8,7% |
+| slayer v11.1 BPE | 64K → 96K | +4,7% | +5,9% |
+| slayer v11.1 BPE | 96K → 128K | +2,4% | +3,3% |
+| slayer v10 PathPiece | 32K → 128K | +18,1% | +20,8% |
+| slayer v10 PathPiece | 128K → 256K | +5,9% | +6,8% |
+
+Sam duży słownik nie wystarcza. `pOnczek-v3-32k` (3,062) wyprzedza na śladach
+10 z 23 tokenizerów klasy 128K, w tym nasz TOKENIZATOREX 2.2 128K (2,541).
+
+**Gdzie tokenizery się różnią.** W klasach 64K i 128K najbardziej na kodzie:
+najlepszy wynik jest 2,03 razy wyższy od najsłabszego. W klasie 64K
+na polskiej prozie ten stosunek to tylko 1,26 (`wyniki/rozrzut_segmentow.csv`).
+Kod to jednak tylko 54 segmenty.
+
+**Bezstratność.** 68 z 81 tokenizerów odtwarza wszystko. Nasze wersje
+`16k`, `24k` i `32k` psują 10 z 6094 różnych tekstów. W 7 z nich jest twarda spacja
+(NBSP), którą zamieniają na zwykłą. Każdy tekst z NBSP wraca zmieniony.
+Tabulatory nie są tu problemem: z 52 tekstów z tabulatorem wraca bez zmian 51
+(`wyniki/powrot_przyczyny.csv`).
+Wersja 32k-lossless nie ma tej wady i kompresuje tak samo.
+
+**TOKENIZATOREX 2.2.** Mocny tylko na polskiej prozie, i to w klasie 32K
+(3. miejsce na 17). Na kodzie i ścieżkach jest ostatni w klasach 64K i 128K,
+a w całości 21. na 21 i 20. na 23. Powiększanie słownika tego nie naprawia:
+krok 32K → 64K daje 5,8%, a u pOnczka 9,2%. Możliwa przyczyna: nasz tokenizer
+tnie tekst na każdej kropce i dwukropku, a tych w kodzie i ścieżkach jest dużo.
+Nie zmierzyliśmy tego osobno. Do pracy agentów go nie polecamy.
+
+**Czy wystarczy tablica.** W klasie 32K raczej tak (rho 0,946). W klasach 64K
+i 128K (0,771 i 0,765) daje tylko ogólny obraz, a pojedynczy tokenizer może zmienić
+miejsce nawet o 10. Przed wyborem warto zmierzyć własne ślady.
+
+### Mniej tokenów nie znaczy lepszy model
+
+SlayerLab wytrenował trzy modele po ok. 250 mln parametrów, które różnią się tylko tokenizerem
+(TOK-AB-250M). Zmierzyliśmy te tokenizery na śladach. Wariant A używa
+pliku identycznego ze `Slayer1B-1.10` (ta sama suma SHA-256, `wyniki/tokab.csv`). B i C nie ma na tablicy,
+dlatego nie wchodzą do rankingu 81. W klasie 32K zajęłyby 4. i 3. miejsce na 19.
+
+| Wariant | Tokenizer | Ślady: bajty/token | BPB polski | BPB angielski | BPB kod | BPB agent |
+|---|---|---:|---:|---:|---:|---:|
+| A | Slayer1B | 2,573 | 1,0014 | 0,9660 | 1,2743 | 1,1623 |
+| B | SuperBPE v11.1 32K | 2,770 | 1,0217 | 0,9868 | 1,4703 | 1,2704 |
+| C | BPE v10 32K | 2,924 | 1,0187 | 0,9828 | 1,3333 | 1,2267 |
+
+BPB (bity na bajt, mniej = lepiej) pochodzi z kart modeli SlayerLab, przy tej samej
+liczbie bajtów uczących. C mieści na śladach o 13,6% więcej bajtów w tokenie
+niż A, a mimo to najlepiej przewiduje tekst model A. Autorzy zaznaczają,
+że to jedno ziarno losowe, małe modele i tokenizer A dopasowany do podobnych danych,
+a kod i teksty agentów były poza rozkładem uczącym. Nasz ranking mówi więc o koszcie i długości
+kontekstu, a nie o jakości modelu.
 
 ## Ile polskiego tekstu mieści okno modelu
 
@@ -239,6 +311,16 @@ Zastrzeżenia:
 
 ## Ograniczenia
 
+- Mierzymy kompresję (bajty na token), a nie jakość modelu. Mniej tokenów nie musi
+  oznaczać lepszego modelu. W projekcie Marin SuperBPE zapisywał ten sam tekst
+  przy użyciu o 17–21% mniej tokenów niż tokenizer Llama 3. Mimo to przy dłuższym treningu modele
+  z SuperBPE 128K miały o 1,9–2,7% wyższe, czyli gorsze, bity na bajt
+  w siedmiu zbiorach tekstów angielskich i kodu. Mniejszy SuperBPE 64K miał
+  przy krótkim treningu wynik o 0,8% lepszy w mierze uwzględniającej koszt użycia modelu
+  ([„SuperBPE w projekcie Marin”](https://huggingface.co/blog/cpral/superbpe-w-projekcie-marin-czy-mniej-tokenw-oznacz),
+  17.12.2026; [opis eksperymentu](https://github.com/marin-community/marin/pull/6916)).
+  Nasze wyniki mówią, ile tekstu mieści się w tokenach na prawdziwych śladach,
+  a nie który tokenizer da lepszy model.
 - Zbiór ma 319 sesji i 12,6 MB tekstu zamiast celu 50 MB.
 - 200 sesji to angielskie benchmarki (EN-BENCH), mimo że to tylko 28,6% bajtów.
 - Większość polskich sesji roboczych odpadła przez filtr prywatności.
@@ -284,9 +366,12 @@ Zastrzeżenia:
   plików wyników, bez identyfikatorów sesji.
 - `wyniki/strony_w_oknie.csv` i `wyniki/strona_bajty.json` — strony polskiego
   tekstu w oknach 8K–1M oraz bajty na stronę.
+- `wyniki/pary.csv`, `wyniki/rozrzut_segmentow.csv`, `wyniki/powrot_przyczyny.csv`
+  i `wyniki/tokab.csv` — dane do sekcji
+  „Co działa, a co nie”.
 - `viz/` — wykresy rankingów, mapy cieplnej, zgodności tablicy,
   polskiej prozy wobec JSON-a, słownika i kosztu, dokładnego powrotu,
   zbioru w liczbach oraz stron w oknie 128K (PNG i SVG).
-- `kod/` — `mierz.py`, `przelicz.py`, `tabele.py`, `strony.py`, `wykresy.py`
+- `kod/` — `mierz.py`, `co_dziala.py`, `przelicz.py`, `tabele.py`, `strony.py`, `wykresy.py`
   i `requirements.txt`.
 

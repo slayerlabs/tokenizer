@@ -1,0 +1,14 @@
+nazwa,tekstow,tekstow_z_bledem,NBSP_wsrod_bledow,NBSP_wsrod_dobrych,tabulator_wsrod_bledow,tabulator_wsrod_dobrych,CR_wsrod_bledow,CR_wsrod_dobrych,dwie_spacje_wsrod_bledow,dwie_spacje_wsrod_dobrych,spacja_zerowa_wsrod_bledow,spacja_zerowa_wsrod_dobrych
+Qwen3.5-2B,6094,1,0,7,0,52,0,988,1,1673,0,4
+gemma-4-E2B-it,6094,2,0,7,0,52,0,988,2,1672,0,4
+slayer-tokenizer-v9.2-64k,6094,1,0,7,0,52,0,988,1,1673,0,4
+bielik-7b-v0.1,6094,12,0,7,1,51,4,984,12,1662,0,4
+bielik-11b-v2.3,6094,21,0,7,2,50,7,981,19,1655,0,4
+bielik-1.5b-v3.0,6094,2998,0,7,2,50,7,981,749,925,1,3
+bielik-11b-v2.6,6094,3006,0,7,2,50,7,981,751,923,1,3
+bielik-one-11b-v3.0-r1,6094,2992,0,7,2,50,6,982,744,930,1,3
+TokenizerTest-32m-B,6094,1,0,7,0,52,0,988,1,1673,0,4
+bielik-11b-v3.2,6094,2,0,7,0,52,0,988,2,1672,0,4
+tokenizatorex-2.2-32k,6094,10,7,0,1,51,2,986,7,1667,1,3
+tokenizatorex-2.2-16k,6094,10,7,0,1,51,2,986,7,1667,1,3
+tokenizatorex-2.2-24k,6094,10,7,0,1,51,2,986,7,1667,1,3

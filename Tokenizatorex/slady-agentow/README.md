@@ -13,6 +13,11 @@ Ten folder zawiera liczby, wykresy i kod pomiaru. Nie zawiera śladów.
   i dla wersji bez deduplikacji.
 - `wyniki/zgodnosc.csv` — miejsce na tablicy i miejsce na śladach,
   awans, rho Spearmana i przedział dla każdej klasy i wariantu.
+- `wyniki/pary.csv`, `wyniki/rozrzut_segmentow.csv` — porównania par, kroki słownika
+  i rozrzut w segmentach (sekcja „Co działa, a co nie”, skrypt `kod/co_dziala.py`).
+- `wyniki/powrot_przyczyny.csv` — które znaki są w tekstach odtworzonych z błędem (same liczby).
+- `wyniki/tokab.csv` — trzy tokenizery z ablacji TOK-AB-250M z sumami SHA-256;
+  B i C są poza rankingiem 81.
 - `wyniki/statystyki_zbioru.json` — liczby zbioru (sesje, segmenty, bajty)
   i skróty SHA-256 plików wyników. Bez identyfikatorów sesji i bez treści.
 - `wyniki/strony_w_oknie.csv` — ile stron polskiego tekstu mieści okno 8K–1M
@@ -98,5 +103,15 @@ pole `segmenty[]`. Każdy segment ma pola `tekst` i `natywny` oraz etykiety
    python kod/strony.py tabela --wyniki WYNIKI/wyniki_dedup.json \
        --strona wyniki/strona_bajty.json --wyjscie wyniki
    ```
+
+7. Porównania par i kroki słownika (nazwy par są wpisane na początku skryptu):
+
+   ```bash
+   python kod/co_dziala.py --zbior ZBIOR.jsonl --wyniki WYNIKI \
+       --tokenizery tokenizery.json --cel WYNIKI/co_dziala.json
+   ```
+
+   Skrypt wymaga też wyników dwóch tokenizerów z `wyniki/tokab.csv`. Dopisz je do swojej
+   kopii `tokenizery.json` z podaną rewizją i sumą SHA-256.
 
 Publikuj tylko liczby i skróty SHA-256. Nie publikuj treści śladów.
