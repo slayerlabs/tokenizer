@@ -48,7 +48,9 @@ Założenia pomiaru:
   narzędzi, tekst szablonu). **Skąd 0,4:** w obu zbiorach razem definicje to 39,4% bajtów w formacie `slayer`, 40,9%
   w `lfm2` i 39,1% w `lfm3`, średnio 39,8%; 0,4 to ta wartość zaokrąglona. To wybór, nie wielkość mierzona przy
   każdym przebiegu: dzięki temu waga definicji w wyniku nie zależy od tego, ile sesji z której grupy weszło do
-  próbki. Części łączy się przez tokeny, nie przez średnią z BPT: wynik to BPT sesji złożonej w 40% z definicji i w
+  próbki. Wartość opisuje skład tych dwóch zbiorów, nie typową sesję agenta: prawie połowa bajtów definicji (49%)
+  pochodzi z jednego środowiska, AppWorld, w którym definicje to 88% tekstu sesji (grupy różnią się od 11% w
+  BrowseComp-Plus do 88% w AppWorld). Części łączy się przez tokeny, nie przez średnią z BPT: wynik to BPT sesji złożonej w 40% z definicji i w
   60% z reszty. Średnia arytmetyczna z BPT zawyżałaby część, która już kompresuje się
   najlepiej. Przykład na 1000 bajtach: poprawa definicji z 6 do 7 BPT oszczędza 400/6 − 400/7 ≈ 9,5 tokena, a
   poprawa reszty z 4 do 4,25 BPT oszczędza 600/4 − 600/4,25 ≈ 8,8 tokena. Oszczędność jest prawie ta sama, a średnia
@@ -348,28 +350,40 @@ Hubie.
 
 ## Tokenizery GregA (v5.2, v6.0c) w ChatOutEval
 
-Autor ChatOutEval jest też autorem tokenizerów GregA, a v6.0c i v5.2 mają w ChatOutEval dobre wyniki. Zmierzone
-zostały tokenizery 64K i 128K z leaderboardu: Slayer v10 i v11.1, pOnczek-v3-64k i pOnczek-v4-128k, indor v2.4c
-(64K i 128K) i HIP-BEAT. Wśród nich v6.0c ma najwyższy wynik w obu rozmiarach: 4,569 w 64K i 4,935 w 128K. Za nim
-są v5.2 (4,521 i 4,864), pOnczek-v3-64k (4,504) i pOnczek-v4-128k (4,830). Przedziały ufności tych trzech
-tokenizerów nakładają się w każdym rozmiarze, więc kolejność w czołówce nie jest pewna. Dwie sprawy wymagają
-komentarza.
+Autor ChatOutEval jest też autorem tokenizerów GregA, a v6.0c i v5.2 mają w ChatOutEval dobre wyniki. W pomiarze
+wszystkich 72 tokenizerów Slayer of Tokenizers Leaderboard ([`board/`](board/README.md)) v6.0c ma najwyższy wynik w
+64K i w 128K, ale z minimalną przewagą: 4,569 wobec 4,567 pOnczek-v1-64k i 4,935 wobec 4,924 pOnczek-early-128k.
+v5.2, którego nie ma na tablicy, ma 4,521 i 4,864. Na tablicy tokenizery GregA mają status `own benchmark`, więc
+przy ChatOutEval nie zajmują miejsca w rankingu.
 
-**Wspólne fragmenty z treningiem nie tłumaczą wyniku.** Żaden z obu zbiorów sesji nie był w danych treningowych, ale
+Pierwsze miejsce zależy od ustaleń benchmarku, nie tylko od tokenizera (przeliczone z sum zapisanych w
+`results.json`, bez nowego pomiaru):
+
+- Waga definicji narzędzi: v6.0c-64k i pOnczek-v1-64k remisują przy wadze 0,41; przy wyższej wadze prowadzi
+  pOnczek-v1-64k. Przy wadze poniżej 0,15 (64K) i 0,11 (128K) prowadzi indor v2.4c, najlepszy na reszcie sesji.
+- Skład zbiorów: gdy każde z 7 środowisk ma równą wagę albo gdy pominie się SWE-bench lub Toolathlon, pierwsze
+  miejsce w obu rozmiarach przechodzi do pOnczka (v1-64k, early-128k). Dalsza kolejność prawie się nie zmienia.
+
+Przedziały ufności v6.0c i jego najbliższych sąsiadów się nakładają, ale to nie rozstrzyga, czy różnica jest
+prawdziwa: wszystkie tokenizery mierzone są na tych samych sesjach, a narzędzie nie liczy przedziału dla różnicy
+dwóch tokenizerów. Kolejności w czołówce nie należy więc traktować jako ustalonej. Dwie sprawy wymagają komentarza.
+
+**Wspólne fragmenty z treningiem: ich wpływ nie jest rozstrzygnięty.** Żaden z obu zbiorów sesji nie był w danych treningowych, ale
 4,5% dokumentów sesji ma choć jeden 13-wyrazowy ciąg wspólny z tekstem treningowym v6.0c. Trzeba uczciwie powiedzieć,
 skąd się to bierze. Najczęściej dotyczy to definicji narzędzi: trafienie ma 44% zestawów definicji, a wyników
 narzędzi tylko 8%. Definicje nie są unikalne. JSON Schema ma te same klucze i tę samą budowę w każdym narzędziu, a
 popularne narzędzia mają te same opisy w wielu publicznych źródłach. W samych sesjach definicje też się powtarzają:
-około 63 MB definicji to 2,35 MB unikalnego tekstu, a jedna definicja występuje średnio około 24 razy. Mimo to te
-trafienia nie decydują o wyniku:
+około 63 MB definicji to 2,35 MB unikalnego tekstu, a jedna definicja występuje średnio około 24 razy. Co wiadomo
+o wpływie trafień:
 
 - Na definicjach narzędzi v6.0c nie jest najlepszy. BPT definicji w 64K (średnia formatów): v5.2 6,32,
-  pOnczek-v3-64k 6,09 (9% jego korpusu to dane agentowe), v6.0c 6,03.
-- W sesjach, których definicje mają trafienie (493 sesje), przewaga v6.0c nie rośnie względem sesji bez trafienia
-  (623 sesje; BPT definicji w formacie `slayer`). Względem pOnczek-v3-64k to +1,3% z trafieniem i −0,3% bez
-  trafienia. Względem indor-tokenizer-64k-v2.4c to +24% z trafieniem i +31% bez trafienia. Względem v5.2, który
-  uczył się na podobnych źródłach, v6.0c jest gorszy w obu grupach (−3,8% z trafieniem, −8,6% bez trafienia).
-- v6.0c wygrywa, bo jest dobry w obu częściach naraz. Na reszcie sesji w 64K lepszy jest tylko
+  pOnczek-v1-64k 6,20, pOnczek-v2-64k i pOnczek-v3-64k 6,09 (9% korpusu v3 to dane agentowe), v6.0c 6,03.
+- Podział sesji na te, których definicje mają trafienie (493 sesje), i te bez trafienia (623 sesje) nie rozstrzyga
+  sprawy (BPT definicji w formacie `slayer`, 64K). Względem pOnczek-v3-64k v6.0c ma +1,3% z trafieniem i −0,3% bez
+  trafienia, względem v5.2 −3,8% i −8,6%: w obu porównaniach v6.0c wypada relatywnie lepiej na sesjach z
+  trafieniem. Względem indor-tokenizer-64k-v2.4c jest odwrotnie (+24% i +31%). Obie grupy sesji różnią się przy tym
+  składem środowisk, więc różnic nie da się przypisać samym trafieniom.
+- v6.0c jest w czołówce, bo jest dobry w obu częściach naraz. Na reszcie sesji w 64K lepszy jest tylko
   indor-tokenizer-64k-v2.4c (4,05 wobec 3,93), który z kolei słabo kompresuje definicje (4,83).
 
 **Prawdopodobna przyczyna: tokenizery GregA uczyły się na sesjach agentowych w tej postaci, w jakiej czyta je
