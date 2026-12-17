@@ -1,0 +1,875 @@
+{
+ "domeny": {
+  "pl_biblioteka_nauki": [
+   6,
+   127386
+  ],
+  "pl_dziennik_ustaw": [
+   13,
+   127363
+  ],
+  "pl_eurlex": [
+   31,
+   128581
+  ],
+  "pl_global_voices": [
+   24,
+   133638
+  ],
+  "pl_govpl": [
+   48,
+   128414
+  ],
+  "pl_parliamentary": [
+   7,
+   136685
+  ],
+  "pl_plwiki_talk": [
+   22,
+   130806
+  ],
+  "pl_sejm_committee_transcripts": [
+   204,
+   128663
+  ],
+  "pl_ted_pl": [
+   38,
+   134703
+  ],
+  "pl_wikinews": [
+   87,
+   127843
+  ],
+  "pl_wikipedia": [
+   129,
+   128213
+  ],
+  "pl_wolne_lektury": [
+   35,
+   149480
+  ],
+  "nasze_bzp_ogloszenia": [
+   150,
+   3151770
+  ],
+  "nasze_bzp_json": [
+   150,
+   74545
+  ],
+  "nasze_ocr_prasa1900": [
+   175,
+   272407
+  ],
+  "en_flores": [
+   204,
+   26614
+  ],
+  "kod_python": [
+   60,
+   927968
+  ]
+ },
+ "wyniki": {
+  "NASZ TKX V0-32k": {
+   "vocab": 32063,
+   "pl_biblioteka_nauki": {
+    "bpt": 3.9423743500866553,
+    "fert": 1.8285326240733406,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 4.0322611283480025,
+    "fert": 1.765369997764364,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.8227197050778927,
+    "fert": 1.8641099534471293,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 4.323874850357524,
+    "fert": 1.8228841049837805,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 5.798780763151953,
+    "fert": 1.394258011710634,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 5.119863655092333,
+    "fert": 1.46501673709049,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 4.3626721809025115,
+    "fert": 1.6876618259596983,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 5.690031841500089,
+    "fert": 1.2935926773455377,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 5.207724425887265,
+    "fert": 1.4753593429158112,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 5.35939465079232,
+    "fert": 1.5024248913522706,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.067026169706582,
+    "fert": 1.9560091828504065,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.275743707093821,
+    "fert": 1.6496791241978106,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 5.32976974796737,
+    "fert": 1.5040083014568242,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 3.208720730027548,
+    "fert": 2.9047261815453864,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.219177870020445,
+    "fert": 1.7122550189619965,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 2.7279622796227962,
+    "fert": 2.2238431730111694,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 2.397837737272676,
+    "fert": 4.035095767863287,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.6564335135763708
+  },
+  "Slayer1B-1.10 (32k)": {
+   "vocab": 32768,
+   "pl_biblioteka_nauki": {
+    "bpt": 3.687644742936545,
+    "fert": 1.9548412653500085,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 3.5229862801504757,
+    "fert": 2.020567851553767,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.3701412732943674,
+    "fert": 2.1144424739525602,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 4.017496392496392,
+    "fert": 1.9618991447950458,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 4.748336044963763,
+    "fert": 1.7027010010703267,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 4.336177907493179,
+    "fert": 1.7297920210722713,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 3.862001771479185,
+    "fert": 1.9064505234718,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 4.6279989928419845,
+    "fert": 1.590446224256293,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 4.2471623155505105,
+    "fert": 1.8090349075975358,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 4.530387327687019,
+    "fert": 1.7773508849278832,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 3.7259306617070123,
+    "fert": 2.1350747657752684,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 3.7729372270880135,
+    "fert": 1.869526236315591,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 4.232665887756335,
+    "fert": 1.8938461381948402,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 2.920126919460984,
+    "fert": 3.191797949487372,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 3.6540174379611,
+    "fert": 1.97708648261596,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 4.550179517866302,
+    "fert": 1.3332573512651014,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.0575451151726023,
+    "fert": 3.164468402339718,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.5321213842730672
+  },
+  "slayer-tokenizer-v9.2-64k": {
+   "vocab": 65536,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.337430624127482,
+    "fert": 1.661988568841605,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 4.0774426943270585,
+    "fert": 1.7458081824279008,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.8129707609275845,
+    "fert": 1.8688760806916427,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 4.625432645715077,
+    "fert": 1.7040401061633736,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 5.5456037312143724,
+    "fert": 1.4579109739973557,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 4.9998171043968105,
+    "fert": 1.5001920649728364,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 4.516313917757138,
+    "fert": 1.6302487898232578,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 5.522965315934066,
+    "fert": 1.3327231121281464,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 5.1254898976446865,
+    "fert": 1.4990303445128907,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 5.210213147491543,
+    "fert": 1.5454430937834605,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.153051308629179,
+    "fert": 1.9154929577464788,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.26099598073031,
+    "fert": 1.6553888259720648,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 5.050193161552278,
+    "fert": 1.5872695735330025,
+    "lossless": 0.9933333333333333
+   },
+   "nasze_bzp_json": {
+    "bpt": 3.790552222109224,
+    "fert": 2.4588647161790447,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.189136820090116,
+    "fert": 1.724533906171268,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 5.636171113934774,
+    "fert": 1.0763619785730567,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.4556558524741563,
+    "fert": 2.7999040757384606,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.0
+  },
+  "slayer-tokenizer-v11.1-64k-bpe": {
+   "vocab": 65536,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.125060716945695,
+    "fert": 1.7475524871257992,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 3.86334819668153,
+    "fert": 1.8425553319919517,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.5596312496539504,
+    "fert": 2.00188428286411,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 4.444230129697373,
+    "fert": 1.7735181362429961,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 5.296733212341198,
+    "fert": 1.5264118869231253,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 4.736632359566136,
+    "fert": 1.5835482631838884,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 4.293507516575855,
+    "fert": 1.7148485871890127,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 5.185097122592085,
+    "fert": 1.4195652173913043,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 4.722609823651089,
+    "fert": 1.626910791695186,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 4.969794744207744,
+    "fert": 1.620205328462556,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.034138820716128,
+    "fert": 1.9719550784885524,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.122107933706533,
+    "fert": 1.711164590411476,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 4.531198109179365,
+    "fert": 1.7690724953202572,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 3.444459846594585,
+    "fert": 2.705926481620405,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.020945576925915,
+    "fert": 1.7966690534913943,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 5.334535979154139,
+    "fert": 1.1372236152268065,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.5604530525798825,
+    "fert": 2.717492623215757,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.2278481012658229
+  },
+  "slayer-tokenizer-v11.1-64k-pathpiece": {
+   "vocab": 65536,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.211107438016529,
+    "fert": 1.71184426461434,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 3.898946917284026,
+    "fert": 1.8257321708025933,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.594459353684446,
+    "fert": 1.982487253380625,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 4.554650489076718,
+    "fert": 1.7305219699203775,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 5.391242285570343,
+    "fert": 1.4996537178114966,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 4.865966536133856,
+    "fert": 1.5414585962794272,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 4.397875130282755,
+    "fert": 1.6741528762805358,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 5.272209473856745,
+    "fert": 1.3961098398169336,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 4.807044465063164,
+    "fert": 1.5983344741044947,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 5.071726107827191,
+    "fert": 1.5876425017320652,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.153454922414072,
+    "fert": 1.9153068188868896,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.231803640687371,
+    "fert": 1.6668082295205737,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 4.569530950972546,
+    "fert": 1.7542321152437537,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 3.553484602917342,
+    "fert": 2.622905726431608,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.1311970154233455,
+    "fert": 1.7487203967433103,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 5.42699836867863,
+    "fert": 1.1178481878276727,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.6617210682492582,
+    "fert": 2.642338049609526,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.21703636070680488
+  },
+  "slayer-tokenizer-v11.1-128k-bpe": {
+   "vocab": 131072,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.488267211612994,
+    "fert": 1.6061343444060892,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 4.239498036082817,
+    "fert": 1.6790744466800804,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.890146128944423,
+    "fert": 1.8318000443360674,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 5.040280606472052,
+    "fert": 1.5637864936596875,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 6.025431681681682,
+    "fert": 1.3418120002518417,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 5.286189426460919,
+    "fert": 1.418921143609724,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 4.714919078686515,
+    "fert": 1.5615782956208488,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 5.77326572736247,
+    "fert": 1.2749427917620137,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 5.305356439543127,
+    "fert": 1.4482089892767511,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 5.664288879042977,
+    "fert": 1.4215531901492726,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.5010707389854305,
+    "fert": 1.7673884717999628,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.560236736935233,
+    "fert": 1.5467629294073235,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 4.9969004906895815,
+    "fert": 1.6041980345080167,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 3.776916451335056,
+    "fert": 2.467741935483871,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.416097916835535,
+    "fert": 1.6359031479566128,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 5.878948531036007,
+    "fert": 1.0319124686573968,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.8351490304342795,
+    "fert": 2.522849784691739,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.24163814327748745
+  },
+  "slayer-tokenizer-v11.1-128k-pathpiece": {
+   "vocab": 131072,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.569081779053085,
+    "fert": 1.5777262180974478,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 4.268340091826134,
+    "fert": 1.6677285937849318,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 3.960115802765715,
+    "fert": 1.799434715140767,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 5.14784283513097,
+    "fert": 1.531111766440578,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 6.108843537414966,
+    "fert": 1.3234905244601145,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 5.419276821822218,
+    "fert": 1.3840750699665259,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 4.815594742848728,
+    "fert": 1.5289316672295397,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 5.844067950581396,
+    "fert": 1.2594965675057208,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 5.389844750320102,
+    "fert": 1.4255076431667808,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 5.757137710528686,
+    "fert": 1.3986269446368962,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.6257892268283,
+    "fert": 1.7197369237451139,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.675340923307894,
+    "fert": 1.5086825217063042,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 5.037423821784932,
+    "fert": 1.5912931350207535,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 3.9012455516014235,
+    "fert": 2.3890972743185794,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.53739423012859,
+    "fert": 1.5921712148937863,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 5.947262569832402,
+    "fert": 1.0200592660132208,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.959583546680321,
+    "fert": 2.443566297219239,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.2276076234549107
+  },
+  "slayer-tokenizer-v10-128k-pathpiece": {
+   "vocab": 131072,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.861504407892226,
+    "fert": 1.4828249674608116,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 4.469818207341897,
+    "fert": 1.5925553319919517,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 4.190490157736932,
+    "fert": 1.7005098647749946,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 5.472705680003276,
+    "fert": 1.4402241226776762,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 6.499342038667882,
+    "fert": 1.243971541900145,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 5.771683134870366,
+    "fert": 1.2995664819184547,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 5.1478158205430935,
+    "fert": 1.4302600472813238,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 6.213502680253055,
+    "fert": 1.1846109839816934,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 5.9403333921326515,
+    "fert": 1.2934063426876568,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 6.114257018508776,
+    "fert": 1.3169364489513131,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 4.929752383881882,
+    "fert": 1.613699820065769,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.852459016393443,
+    "fert": 1.4536145715364288,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 5.691663416114073,
+    "fert": 1.408378774314316,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 4.552088422081094,
+    "fert": 2.0475118779694923,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.758533347308109,
+    "fert": 1.5181796483411567,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 6.210968494749125,
+    "fert": 0.9767494871210395,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 3.787006203068887,
+    "fert": 2.554921853006496,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.6534775288175108
+  },
+  "pOnczek-v4-128k": {
+   "vocab": 131072,
+   "pl_biblioteka_nauki": {
+    "bpt": 4.916859657248726,
+    "fert": 1.4661309490125063,
+    "lossless": 1.0
+   },
+   "pl_dziennik_ustaw": {
+    "bpt": 4.725373798835009,
+    "fert": 1.5064274536105522,
+    "lossless": 1.0
+   },
+   "pl_eurlex": {
+    "bpt": 4.409650536712507,
+    "fert": 1.6159942363112392,
+    "lossless": 1.0
+   },
+   "pl_global_voices": {
+    "bpt": 5.298679671702153,
+    "fert": 1.4875258035977588,
+    "lossless": 1.0
+   },
+   "pl_govpl": {
+    "bpt": 6.4226267880364105,
+    "fert": 1.2588301958068375,
+    "lossless": 1.0
+   },
+   "pl_parliamentary": {
+    "bpt": 5.735355824102047,
+    "fert": 1.3077978378971629,
+    "lossless": 1.0
+   },
+   "pl_plwiki_talk": {
+    "bpt": 5.210564053537285,
+    "fert": 1.4130361364403918,
+    "lossless": 1.0
+   },
+   "pl_sejm_committee_transcripts": {
+    "bpt": 6.158776506629649,
+    "fert": 1.1951372997711671,
+    "lossless": 1.0
+   },
+   "pl_ted_pl": {
+    "bpt": 5.932223543400713,
+    "fert": 1.2951745379876796,
+    "lossless": 1.0
+   },
+   "pl_wikinews": {
+    "bpt": 6.078499429440852,
+    "fert": 1.3246835044403855,
+    "lossless": 1.0
+   },
+   "pl_wikipedia": {
+    "bpt": 5.097324374826065,
+    "fert": 1.560650245082832,
+    "lossless": 1.0
+   },
+   "pl_wolne_lektury": {
+    "bpt": 4.8356625258799175,
+    "fert": 1.4586636466591167,
+    "lossless": 1.0
+   },
+   "nasze_bzp_ogloszenia": {
+    "bpt": 5.738984606308246,
+    "fert": 1.396765890778872,
+    "lossless": 1.0
+   },
+   "nasze_bzp_json": {
+    "bpt": 4.496350805235539,
+    "fert": 2.0728932233058264,
+    "lossless": 1.0
+   },
+   "nasze_ocr_prasa1900": {
+    "bpt": 4.706816414686825,
+    "fert": 1.534860901158936,
+    "lossless": 1.0
+   },
+   "en_flores": {
+    "bpt": 6.135085292761642,
+    "fert": 0.988830635969911,
+    "lossless": 1.0
+   },
+   "kod_python": {
+    "bpt": 4.134334874851863,
+    "fert": 2.3402808912615085,
+    "lossless": 1.0
+   },
+   "nfd_kara": 0.08028683014277482
+  }
+ }
+}

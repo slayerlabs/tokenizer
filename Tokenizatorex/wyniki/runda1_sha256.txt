@@ -1,0 +1,8 @@
+357d2ea394c9d94b481e610dd793fcb56a43a3aa7c786e3782a3024ed7fcd264 *pOnczek-v4-128k/tokenizer.json
+d111d5afc2ca6510da3718a81d98a83f50113a64d8fa0f0c61e6beabdfa17431 *slayer-tokenizer-v10-128k-pathpiece/tokenizer.json
+60372d4b7c83c2cbbe34ef3c4bbf7ae3eb4de47cb8b4cbf0cea748216d98aa72 *slayer-tokenizer-v11.1-128k-bpe/tokenizer.json
+5cfca8a039ec6c009372a82d1f582ccddf6dc057e8f3709ee587f9cfcdd2208c *slayer-tokenizer-v11.1-128k-pathpiece/tokenizer.json
+049e7419dc0fe659f3ec17de77cead247bbe1e13bc54387bef792b15d14d3bc8 *slayer-tokenizer-v11.1-64k-bpe/tokenizer.json
+973ba246111eab76e282adbadf860eef1e925d83d990715e417cc3f8f48008dd *slayer-tokenizer-v11.1-64k-pathpiece/tokenizer.json
+d5dd92cf592ed26e9cc16a6a707077d010bde59e5164460c7a6adca909f7699e *slayer-tokenizer-v9.2-64k/tokenizer.json
+2660069af1c0a994f4bd91f03d7960385ab2ab0f95c381091b63fb25903ee093 *tokenizatorex-V0-32k/tokenizer.json
