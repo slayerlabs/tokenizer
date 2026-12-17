@@ -2,8 +2,8 @@
 
 Wynik ChatOutEval dla wszystkich 72 tokenizerów
 [Slayer of Tokenizers Leaderboard](https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard)
-(rewizja Space'a `dd45860d`) w schemacie danych tablicy (v0.4), w jednym pliku: `chatouteval-dd45860d.json`. Jak
-liczony jest ChatOutEval: [`../README.md`](../README.md).
+(rewizja Space'a `dd45860d`) i dwóch spoza niej (`HIP-agent-128k`, `o200k`) w schemacie danych tablicy (v0.4),
+w jednym pliku: `chatouteval-dd45860d.json`. Jak liczony jest ChatOutEval: [`../README.md`](../README.md).
 
 ## Co wziąć z pliku
 
@@ -12,8 +12,10 @@ zmian:
 
 - `datasets[0]` na koniec listy `datasets`: nazwa „ChatOutEval · agent sessions”, źródło i rewizja narzędzia
   (`921dbba`), licencje zbiorów sesji, `text: true` i `experimental: true`;
-- `cells.chatouteval` jako nowy klucz `cells`: dla każdego z 72 tokenizerów `value` (ChatOutEval), `ci` (przedział
-  ufności 95%), `status` i `overlap`.
+- `cells.chatouteval` jako nowy klucz `cells`: dla każdego z 72 tokenizerów i dwóch spoza tablicy `value`
+  (ChatOutEval), `ci` (przedział ufności 95%), `status` i `overlap`. Strona pokazuje komórkę tylko dla `id` z listy
+  `tokenizers`, więc komórki `HIP-agent-128k` i `o200k` są niewidoczne, dopóki te tokenizery nie dostaną wiersza na
+  tablicy.
 
 `generated_by` opisuje pochodzenie pomiaru i do tablicy nie trafia.
 
@@ -44,6 +46,12 @@ Po wklejeniu trzeba przeliczyć SHA-256 danych w `index.html` (`leaderboard-sha2
 - `lossy`: 11 tokenizerów nie oddaje dokładnie co najmniej jednej sesji. NFC (Qwen3.5-2B, slayer-v9.2-64k,
   TokenizerTest-32m-B) i normalizator Bielików oraz gemma-4 zmieniają 1–3 sesje Toolathlonu; tokenizatorex-2.2-32k
   zamienia nietypowe spacje i zmienia 9 sesji Exgentic i 54 Toolathlonu.
+- Dwa tokenizery spoza tablicy, zmierzone osobno narzędziem @ `35b758b` (te same zbiory, formaty i losowanie
+  przedziałów ufności); `HIP-tokenizer` zmierzony przy tym ponownie dał komórkę identyczną co do bitu:
+  - `HIP-agent-128k`: `PiotrSty/HIP-agent-128k@54599220`, 128 000 tokenów (na tablicy klasa 128K);
+  - `o200k`: tokenizer GPT-4o (o200k_base), plik `tokenizer.json` z `openai/gpt-oss-20b@6cee5e81`, 200 019 tokenów
+    (na tablicy klasa „poza”). Na wszystkich mierzonych tekstach daje te same tokeny co `tiktoken` o200k_base;
+    dodatkowe tokeny specjalne gpt-oss nie mają znaczenia, bo znaczniki czatu w tekście są kodowane jako zwykły tekst.
 - `overlap` jest wszędzie `false`: narzędzie nie zna źródeł treningowych tokenizerów. Zbiory sesji (Exgentic,
   Toolathlon) nie są źródłem korpusu tokenizerów GregA.
 
@@ -51,7 +59,8 @@ Po wklejeniu trzeba przeliczyć SHA-256 danych w `index.html` (`leaderboard-sha2
 
 ChatOutEval: średnia trzech formatów czatu (Slayer, LFM2, LFM3), w każdym BPT z wagą 0,4 dla definicji narzędzi
 i 0,6 dla reszty sesji; więcej = lepiej. Wartości cząstkowe (formaty, definicje narzędzi i reszta, zbiory) daje
-`run` w `results/NAZWA/RESULTS.md` i `results.json`.
+`run` w `results/NAZWA/RESULTS.md` i `results.json`. `#`: miejsce wśród 72 tokenizerów tablicy; tokenizery spoza
+tablicy stoją w miejscu wynikającym z wartości, bez numeru.
 
 | # | tokenizer (`id`) | klasa | ChatOutEval | 95% PU | uwagi |
 |---:|---|---|---:|---|---|
@@ -86,11 +95,13 @@ i 0,6 dla reszty sesji; więcej = lepiej. Wartości cząstkowe (formaty, definic
 | 29 | `pOnczek-v3-32k` | 32K | 4,075 | 4,012–4,132 |  |
 | 30 | `ania-tok64k` | 64K | 4,057 | 3,975–4,131 |  |
 | 31 | `slayer-tokenizer-v11.1-64k-pathpiece` | 64K | 4,055 | 3,992–4,116 |  |
+| — | `HIP-agent-128k` | 128K | 4,035 | 3,945–4,117 | spoza tablicy |
 | 32 | `aciciapla-pl-en-code-128k` | 128K | 4,024 | 3,939–4,100 |  |
 | 33 | `slayer-tokenizer-v10-32k-pathpiece` | 32K | 4,023 | 3,962–4,082 |  |
 | 34 | `slayer-tokenizer-v11.1-64k-bpe` | 64K | 3,974 | 3,914–4,033 |  |
 | 35 | `HIP-tokenizer-128k` | 128K | 3,921 | 3,847–3,986 |  |
 | 36 | `slayer-tokenizer-superbpe-128k` | 128K | 3,831 | 3,758–3,892 |  |
+| — | `o200k` | poza | 3,758 | 3,714–3,799 | spoza tablicy |
 | 37 | `LFM3-1.7B` | 128K | 3,680 | 3,638–3,720 |  |
 | 38 | `aciciapla-pl-en-code-64k` | 64K | 3,678 | 3,602–3,746 |  |
 | 39 | `slayer-v8-64k` | 64K | 3,666 | 3,611–3,717 |  |
