@@ -1,0 +1,32 @@
+{
+  "nazwa": "publiczne-pl-mocny",
+  "status": "przyklad",
+  "opis": "Nacisk na polski: pl 50% (4 zestawy po 12,5%), en 20%, kod 20%, matematyka 10%. Brak grupy agent (nie mamy publicznego zestawu testowego agenta); kod to wylacznie Python, wiec grupa kod jest jednym jezykiem.",
+  "pochodzenie": "Wariant roboczy E-002 (2026-12-07) na 7 publicznych zestawach testowych; udzialy nie sa decyzja zespolu.",
+  "wagi": {
+    "pl_finepdfs_edu": 12.5,
+    "pl_fineweb2_late": 12.5,
+    "pl_wolne_lektury": 12.5,
+    "pl_dziennik_ustaw": 12.5,
+    "en_fineweb_edu": 20.0,
+    "math_finemath": 10.0,
+    "code_python": 20.0
+  },
+  "grupy": {
+    "pl": [
+      "pl_finepdfs_edu",
+      "pl_fineweb2_late",
+      "pl_wolne_lektury",
+      "pl_dziennik_ustaw"
+    ],
+    "en": [
+      "en_fineweb_edu"
+    ],
+    "math": [
+      "math_finemath"
+    ],
+    "kod": [
+      "code_python"
+    ]
+  }
+}

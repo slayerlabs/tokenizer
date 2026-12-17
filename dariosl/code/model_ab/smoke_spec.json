@@ -1,0 +1,15 @@
+{
+  "_status": "SMOKE: lokalne zestawy testowe i dev repo uzyte jako 'korpus' tylko do sprawdzenia kodu. Wynikow nie wolno interpretowac jako E-005.",
+  "budget_bytes": 8000000,
+  "shard_bytes": 1000000,
+  "eval_bytes_per_domain": 200000,
+  "mix": {"pl": 35, "en": 28, "code": 25, "agent": 7, "math": 5},
+  "domains": {
+    "pl":    {"train": [{"path": "data/raw/test/pl_finepdfs_edu.jsonl", "kind": "jsonl_local", "weight": 1}, {"path": "data/raw/test/pl_fineweb2_late.jsonl", "kind": "jsonl_local", "weight": 1}],
+              "eval":  [{"path": "data/raw/test/pl_finepdfs_edu.jsonl", "kind": "jsonl_local"}], "eval_same_file_ok": true},
+    "en":    {"train": [{"path": "data/raw/test/en_fineweb_edu.jsonl", "kind": "jsonl_local"}], "eval": [{"path": "data/raw/test/en_fineweb_edu.jsonl", "kind": "jsonl_local"}], "eval_same_file_ok": true},
+    "code":  {"train": [{"path": "data/raw/test/code_python.jsonl", "kind": "jsonl_local"}], "eval": [{"path": "data/raw/test/code_python.jsonl", "kind": "jsonl_local"}], "eval_same_file_ok": true},
+    "math":  {"train": [{"path": "data/raw/test/math_finemath.jsonl", "kind": "jsonl_local"}], "eval": [{"path": "data/raw/test/math_finemath.jsonl", "kind": "jsonl_local"}], "eval_same_file_ok": true},
+    "agent": {"train": [{"path": "data/raw/dev/agent_dev.jsonl", "kind": "jsonl_local"}], "eval": [{"path": "data/raw/dev/agent_dev.jsonl", "kind": "jsonl_local"}], "eval_same_file_ok": true}
+  }
+}

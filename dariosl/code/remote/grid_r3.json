@@ -1,0 +1,135 @@
+{
+  "round": "r3",
+  "opis": "Runda 3: baza L = E15C10N10 + limit 8. Scisly filtr z dozwolonymi czystymi ciagami nowych linii (nlruns) oraz wiekszy udzial PL w czesci bazowej (pula PL 350 MB = sufit 35% miksu). 128k zagniezdzone dla kandydatow.",
+  "reference": {
+    "name": "v01",
+    "tokenizer": "ref/v01/tokenizer.json",
+    "sha256_prefix": "7681a765"
+  },
+  "compare_to": [
+    "v01",
+    "L"
+  ],
+  "defaults": {
+    "mb": 1000,
+    "total_vocab": 65536,
+    "base_vocab": 49152,
+    "scope": "line",
+    "digits": "single",
+    "pretokenizer": "o200k-nl",
+    "nfd_frac": 0.2,
+    "stage2_sample_every": 1,
+    "max_token_bytes": 32,
+    "max_super_parts": 8
+  },
+  "base_mix": {
+    "eu": 10,
+    "chat": 5,
+    "notation": 10
+  },
+  "variants": [
+    {
+      "name": "L",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "note": "= E15C10N10 z r2 (sha 739f4c43 oczekiwany)",
+      "expect_sha256_prefix": "739f4c43"
+    },
+    {
+      "name": "L_nl",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns"
+    },
+    {
+      "name": "L_PL45",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "base_ratio": {
+        "pl": 45,
+        "en": 23,
+        "code": 20,
+        "agent": 7,
+        "math": 5
+      },
+      "note": "PL 29.25% miksu"
+    },
+    {
+      "name": "L_PL50",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "base_ratio": {
+        "pl": 50,
+        "en": 20,
+        "code": 18,
+        "agent": 7,
+        "math": 5
+      },
+      "note": "PL 32.5% miksu"
+    },
+    {
+      "name": "L_nl_PL45",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "base_ratio": {
+        "pl": 45,
+        "en": 23,
+        "code": 20,
+        "agent": 7,
+        "math": 5
+      }
+    },
+    {
+      "name": "L_nl_PL50",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "base_ratio": {
+        "pl": 50,
+        "en": 20,
+        "code": 18,
+        "agent": 7,
+        "math": 5
+      }
+    },
+    {
+      "name": "L_nl_128k",
+      "nest_from": "L_nl",
+      "total_vocab": 131072
+    },
+    {
+      "name": "L_PL45_128k",
+      "nest_from": "L_PL45",
+      "total_vocab": 131072
+    },
+    {
+      "name": "L_nl_PL45_128k",
+      "nest_from": "L_nl_PL45",
+      "total_vocab": 131072
+    },
+    {
+      "name": "L_nl_PL50_128k",
+      "nest_from": "L_nl_PL50",
+      "total_vocab": 131072
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "nazwa": "rowne",
+  "status": "referencyjne",
+  "opis": "Po rowno na GRUPE (pl, en, kod, agent, matematyka po 20%), wewnatrz grupy po rowno. Kod to jedna pozycja (20%), niezaleznie od liczby jezykow.",
+  "pochodzenie": "Wartosc referencyjna bez decyzji zespolu.",
+  "wagi": {
+    "flores-pl": 4.0,
+    "pl-dziennik-ustaw": 4.0,
+    "pl-fineweb2": 4.0,
+    "pl-pdf-edu": 4.0,
+    "pl-wolne-lektury": 4.0,
+    "flores-en": 20.0,
+    "matematyka": 20.0,
+    "agent-json": 20.0,
+    "kod-python": 2.0,
+    "kod-javascript": 2.0,
+    "kod-typescript": 2.0,
+    "kod-java": 2.0,
+    "kod-c": 2.0,
+    "kod-cpp": 2.0,
+    "kod-go": 2.0,
+    "kod-rust": 2.0,
+    "kod-sql": 2.0,
+    "kod-shell": 2.0
+  },
+  "grupy": {
+    "pl": [
+      "flores-pl",
+      "pl-dziennik-ustaw",
+      "pl-fineweb2",
+      "pl-pdf-edu",
+      "pl-wolne-lektury"
+    ],
+    "en": [
+      "flores-en"
+    ],
+    "math": [
+      "matematyka"
+    ],
+    "agent": [
+      "agent-json"
+    ],
+    "kod": [
+      "kod-python",
+      "kod-javascript",
+      "kod-typescript",
+      "kod-java",
+      "kod-c",
+      "kod-cpp",
+      "kod-go",
+      "kod-rust",
+      "kod-sql",
+      "kod-shell"
+    ]
+  }
+}

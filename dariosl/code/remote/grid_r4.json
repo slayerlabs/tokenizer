@@ -1,0 +1,89 @@
+{
+  "round": "r4",
+  "opis": "Runda 4: domkniecie kandydatow na czwartek. Rodzina L_nl 64k/96k/128k, posredni udzial PL (40), wiecej superwordow (3/8) na L_nl.",
+  "reference": {
+    "name": "v01",
+    "tokenizer": "ref/v01/tokenizer.json",
+    "sha256_prefix": "7681a765"
+  },
+  "compare_to": [
+    "v01",
+    "L_nl"
+  ],
+  "defaults": {
+    "mb": 1000,
+    "total_vocab": 65536,
+    "base_vocab": 49152,
+    "scope": "line",
+    "digits": "single",
+    "pretokenizer": "o200k-nl",
+    "nfd_frac": 0.2,
+    "stage2_sample_every": 1,
+    "max_token_bytes": 32,
+    "max_super_parts": 8
+  },
+  "base_mix": {
+    "eu": 10,
+    "chat": 5,
+    "notation": 10
+  },
+  "variants": [
+    {
+      "name": "L_nl",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "note": "oczekiwane sha 2bd3fd60"
+    },
+    {
+      "name": "L_nl_96k",
+      "nest_from": "L_nl",
+      "total_vocab": 98304
+    },
+    {
+      "name": "L_nl_128k",
+      "nest_from": "L_nl",
+      "total_vocab": 131072,
+      "note": "oczekiwane sha 49975b80"
+    },
+    {
+      "name": "L_nl_PL40",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "base_ratio": {
+        "pl": 40,
+        "en": 25,
+        "code": 23,
+        "agent": 7,
+        "math": 5
+      }
+    },
+    {
+      "name": "L_nl_PL40_128k",
+      "nest_from": "L_nl_PL40",
+      "total_vocab": 131072
+    },
+    {
+      "name": "L_nl_S38",
+      "mix": {
+        "eu": 15,
+        "chat": 10,
+        "notation": 10
+      },
+      "strict_ws": "nlruns",
+      "base_vocab": 40960
+    },
+    {
+      "name": "L_nl_S38_128k",
+      "nest_from": "L_nl_S38",
+      "total_vocab": 131072
+    }
+  ]
+}

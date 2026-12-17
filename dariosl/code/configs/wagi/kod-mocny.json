@@ -1,0 +1,56 @@
+{
+  "nazwa": "kod-mocny",
+  "status": "przyklad",
+  "opis": "Kod 40% lacznie (10 jezykow po 4%), polski 25%, angielski 20%, agent 10%, matematyka 5%. Odpowiedz na prosbe szefa projektu o nacisk na kod.",
+  "pochodzenie": "Propozycja robocza (przyklad) wg decyzji koordynatora z 2026-12-07; podzial do zatwierdzenia przez szefa projektu, nie wynika z pomiaru.",
+  "wagi": {
+    "flores-pl": 5.0,
+    "pl-dziennik-ustaw": 5.0,
+    "pl-fineweb2": 5.0,
+    "pl-pdf-edu": 5.0,
+    "pl-wolne-lektury": 5.0,
+    "flores-en": 20.0,
+    "matematyka": 5.0,
+    "agent-json": 10.0,
+    "kod-python": 4.0,
+    "kod-javascript": 4.0,
+    "kod-typescript": 4.0,
+    "kod-java": 4.0,
+    "kod-c": 4.0,
+    "kod-cpp": 4.0,
+    "kod-go": 4.0,
+    "kod-rust": 4.0,
+    "kod-sql": 4.0,
+    "kod-shell": 4.0
+  },
+  "grupy": {
+    "pl": [
+      "flores-pl",
+      "pl-dziennik-ustaw",
+      "pl-fineweb2",
+      "pl-pdf-edu",
+      "pl-wolne-lektury"
+    ],
+    "en": [
+      "flores-en"
+    ],
+    "math": [
+      "matematyka"
+    ],
+    "agent": [
+      "agent-json"
+    ],
+    "kod": [
+      "kod-python",
+      "kod-javascript",
+      "kod-typescript",
+      "kod-java",
+      "kod-c",
+      "kod-cpp",
+      "kod-go",
+      "kod-rust",
+      "kod-sql",
+      "kod-shell"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "round": "r2-przyklad",
+  "opis": "Przyklad kolejnej rundy: 128k zagniezdzony na wybranym 64k (nest_from = nazwa wariantu z rundy 1, ktorego wyniki sa w results/ albo zbudowany w tej samej siatce). Zmien parent i uruchom: GRID=remote/grid_r2.json remote/run_v02.sh",
+  "reference": {"name": "v01", "tokenizer": "ref/v01/tokenizer.json", "sha256_prefix": "7681a765"},
+  "compare_to": ["v01", "V1"],
+  "defaults": {
+    "mb": 1000, "total_vocab": 65536, "base_vocab": 49152, "scope": "line", "digits": "single",
+    "pretokenizer": "o200k-nl", "nfd_frac": 0.2, "stage2_sample_every": 1, "max_token_bytes": 32, "max_super_parts": null
+  },
+  "base_mix": {"eu": 10, "chat": 5, "notation": 10},
+  "variants": [
+    {"name": "V1", "note": "rodzic: potrzebny w tej siatce, bo 128k zagniezdza sie na 64k"},
+    {"name": "V1_128k", "nest_from": "V1", "total_vocab": 131072, "note": "128k zagniezdzony na V1 (dane jak rodzic)"}
+  ]
+}

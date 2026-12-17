@@ -1,0 +1,32 @@
+{
+  "nazwa": "publiczne-rowne",
+  "status": "przyklad",
+  "opis": "Po rowno na GRUPE: pl (4 zestawy po rowno), en, matematyka, kod po 25%. Brak grupy agent (nie mamy publicznego zestawu testowego agenta); kod to wylacznie Python, wiec grupa kod jest jednym jezykiem.",
+  "pochodzenie": "Wariant roboczy E-002 (2026-12-07) na 7 publicznych zestawach testowych; udzialy nie sa decyzja zespolu.",
+  "wagi": {
+    "pl_finepdfs_edu": 6.25,
+    "pl_fineweb2_late": 6.25,
+    "pl_wolne_lektury": 6.25,
+    "pl_dziennik_ustaw": 6.25,
+    "en_fineweb_edu": 25.0,
+    "math_finemath": 25.0,
+    "code_python": 25.0
+  },
+  "grupy": {
+    "pl": [
+      "pl_finepdfs_edu",
+      "pl_fineweb2_late",
+      "pl_wolne_lektury",
+      "pl_dziennik_ustaw"
+    ],
+    "en": [
+      "en_fineweb_edu"
+    ],
+    "math": [
+      "math_finemath"
+    ],
+    "kod": [
+      "code_python"
+    ]
+  }
+}

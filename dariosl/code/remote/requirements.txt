@@ -1,0 +1,10 @@
+# Wersje z maszyny, na ktorej zbudowano v0.1 (config.json: tokenizers 0.23.3, regex 2026.12.2, tiktoken 0.14.0, python 3.12.6).
+# Kontrola K0 (sha 7681a765...) ma sens tylko przy tych samych wersjach tokenizers i regex.
+tokenizers==0.23.3
+regex==2026.12.6
+tiktoken==0.14.0
+pyarrow==26.0.1
+huggingface_hub==2.6.0
+hf_xet==1.8.0
+numpy==2.5.5
+pytest==9.2.0

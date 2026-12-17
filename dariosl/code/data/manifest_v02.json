@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "created": "2026-12-07",
+  "opis": "zestaw rozwojowy 7 osi v0.2 (EU, CHAT, NOTATION nowe; PL, EN, CODE, MATH = data/manifest.json test)",
+  "skipped_notations": {
+    "gcode": "brak czystego zrodla: commitpackft 'g-code' to 35 KB glownie plikow .g (Genyris), nie G-code maszyn CNC",
+    "emoji": "nie znaleziono zbioru z jasna licencja i naturalnym tekstem z emoji (zbiory emoji to grafiki, tweety maja warunki platformy)",
+    "tex_dokumenty": "commitpackft 'tex' to 0,5 MB, za malo na udzial w osi; LaTeX pokrywa NuminaMath"
+  },
+  "dev_sets": {
+    "eu_deu": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/deu_Latn/test/000_00000.parquet",
+        "size": 104264728,
+        "sha256": "f370564f527a10cf125f267d8f10175d6a6366390480620e90a469bbf80a2a46",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1364383,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 501,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_deu.jsonl",
+        "sha256": "fba86aee6947e549abbee2594a61e760ef0562a84101996bd0638b8e269dfeb2",
+        "bytes": 1401795
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_deu.txt",
+        "sha256": "28cdecc565c0970ccf3132f0911ee61a180775f81c655b55fe12b6e4cc868cc9",
+        "bytes": 1364880
+      },
+      "seconds": 4.2,
+      "doc_text_sha256_list_sha256": "8ff33ce252194ff4bf163a92ace632ccb9781cf51e6c50da1984a4db679e33c6"
+    },
+    "eu_fra": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/fra_Latn/test/000_00000.parquet",
+        "size": 67031593,
+        "sha256": "11092a613abd05127de63c3d8f859811b656138dbc007c259fc5dd275e626daa",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1672294,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 501,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_fra.jsonl",
+        "sha256": "fd8e226a9109ac136c89e307bc1e09c2d77737fab11c369b49092bcc0c1fea91",
+        "bytes": 1708471
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_fra.txt",
+        "sha256": "f6da3641d50616624f1126aad0f21e3c8550f94de969a54e88340915abdb6d0a",
+        "bytes": 1672794
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "518c52a00af6f47e599ccd1f3586d5e59a73f55517723a7822c51505e186c0a0"
+    },
+    "eu_spa": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/spa_Latn/test/000_00000.parquet",
+        "size": 59698497,
+        "sha256": "c191b0aee83970d38a37a940e34ff28c5f964796ec7c33929dda50da8ebde98f",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1481161,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 501,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_spa.jsonl",
+        "sha256": "021662d6fd9b707974bd8039d52adc1033c7eed765662fe6b7add511029e1dd8",
+        "bytes": 1516085
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_spa.txt",
+        "sha256": "36607fb186ef1f030a356e726645d25305d6ebe06c121d434382c60c440ca1c5",
+        "bytes": 1481661
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "dbd38f3c13f3dbe6e939820e919a617fd5a2628254799ffa0aef642e8aca9041"
+    },
+    "eu_ita": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/ita_Latn/test/000_00000.parquet",
+        "size": 63821346,
+        "sha256": "2daa4433781837cb71c9d2caa23ac89c0f6c2228fe4366ad54df3002b7e40c42",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1642076,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 501,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_ita.jsonl",
+        "sha256": "45e8c2ac0b3c78811be95a14a8a01b5d0241c2139520190cb0d676b3270f00ea",
+        "bytes": 1677732
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_ita.txt",
+        "sha256": "6195dfaedd8049155c9a022d304443ed9f2427ae77aced03beae148c040f1471",
+        "bytes": 1642575
+      },
+      "seconds": 1.8,
+      "doc_text_sha256_list_sha256": "e9b6a77465cfa19e71edb1b8e2f7de4dbb88663f5cc64902c72c9deb685b3cf8"
+    },
+    "eu_ces": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/ces_Latn/test/000_00000.parquet",
+        "size": 48052080,
+        "sha256": "a0749362cb51bfa0fad1819bf656d84c08630c0849332c5b879c3bc18e08f95b",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1538020,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 500,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_ces.jsonl",
+        "sha256": "625003fd03bdab38c4abd439cb42392b1d4a64d716420d0b65c3928ee316ba24",
+        "bytes": 1574506
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_ces.txt",
+        "sha256": "c3a3635d452985eb805db7c9dd423a6a84dcbf04e869753e64bcf08cf9670e0d",
+        "bytes": 1538519
+      },
+      "seconds": 2.1,
+      "doc_text_sha256_list_sha256": "eba592203b93d1df1fb8e3c15867b703959d12abfd52033e73263eea0eb2cd33"
+    },
+    "eu_nld": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/nld_Latn/test/000_00000.parquet",
+        "size": 43884680,
+        "sha256": "a41f864de27c6e716f3f47334273899bcb21829d01369f9e3eb36fa9f7857fcf",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1263431,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 500,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_nld.jsonl",
+        "sha256": "f255f3a3e43b962569d3d5e1d79f681132c96dbf8bc749d64dba2ac97db8fc1e",
+        "bytes": 1299194
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_nld.txt",
+        "sha256": "9254351423373f7056f19b0fa921a9dec4f36aea458b37f53e036fd821d709e6",
+        "bytes": 1263931
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "038b47d74c44876f45679ad0cbd15b70bc331b9b19b7a4cd2c4437a5cf814405"
+    },
+    "eu_por": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/por_Latn/test/000_00000.parquet",
+        "size": 48754285,
+        "sha256": "04d0acdf0507c749951a8a7ee7b416ba845e32dd05de4f98371434aaf770846e",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1433207,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 501,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_por.jsonl",
+        "sha256": "8adcdb35adfaa767f7d83f83f9c1b5b81c2c0a7d1055bd077f13fce29473bde0",
+        "bytes": 1468711
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_por.txt",
+        "sha256": "8aa046b7ebb05c677eb4bbf118b37a344289c2fe931eef10efbb47d79cd85d4e",
+        "bytes": 1433707
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "8df944a4935409c85954c5b30ae0bb4e758f6a9f3e4835bd3b8c3b60f4278bb8"
+    },
+    "eu_slk": {
+      "axis": "EU",
+      "kind": "fw2",
+      "repo_id": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "odc-by",
+      "license_source": "karta zbioru (front matter: license: odc-by); warunki Common Crawl: do sprawdzenia",
+      "file": {
+        "path": "data/slk_Latn/test/000_00000.parquet",
+        "size": 51796934,
+        "sha256": "d35e892776a24493b3733f1ba379c30253e879af17a424ba9c011e44e037f9d7",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "split test vs train zbioru (inne pliki)",
+      "docs": 500,
+      "bytes_utf8": 1449175,
+      "target": {
+        "n_docs": 500,
+        "byte_quota": null
+      },
+      "scanned_records": 502,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/eu_slk.jsonl",
+        "sha256": "fcf1248ad38234d9d969fe986fe1d6e075606e0299ebb69978972efcf218f54b",
+        "bytes": 1486064
+      },
+      "txt": {
+        "path": "data/raw/dev7/eu_slk.txt",
+        "sha256": "1bc547e5c66c2e0df47ac0aea2f87ae4e8a530dbfdc220ea463e20b716f4acde",
+        "bytes": 1449673
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "e9bfc9461b2b3239c48a2ee68cf4840337f7308fc356861d8cf880102ba5edda"
+    },
+    "chat_ultrachat": {
+      "axis": "CHAT",
+      "kind": "ultrachat",
+      "repo_id": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "license": "mit",
+      "license_source": "karta zbioru (front matter: license: mit, gated: false)",
+      "file": {
+        "path": "data/test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet",
+        "size": 81176553,
+        "sha256": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "angielskie rozmowy wieloturowe; split test_sft vs train_sft",
+      "docs": 1049,
+      "bytes_utf8": 6002279,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 6000000
+      },
+      "scanned_records": 1049,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/chat_ultrachat.jsonl",
+        "sha256": "4e257fa6b78beea0731eb5bf0ce67678f820d771278909aff099a38b4f2a6e28",
+        "bytes": 6125262
+      },
+      "txt": {
+        "path": "data/raw/dev7/chat_ultrachat.txt",
+        "sha256": "2cfde8055a05335b4915be6a26634017bb77b390493c5317f60bf2b0b49c46be",
+        "bytes": 6002279
+      },
+      "seconds": 3.5,
+      "doc_text_sha256_list_sha256": "a423c83a71bb49e85b250c50ac73a764bf9d50c8934b97634df07df502d4e4e0"
+    },
+    "chat_oasst2": {
+      "axis": "CHAT",
+      "kind": "oasst2",
+      "repo_id": "OpenAssistant/oasst2",
+      "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+      "license": "apache-2.0",
+      "license_source": "karta zbioru (front matter: license: apache-2.0, gated: false)",
+      "file": {
+        "path": "data/validation-00000-of-00001-1deeef95c3248fe0.parquet",
+        "size": 3180111,
+        "sha256": "fd46c63babc0756909a957ee40975bcf5610d58c5d1ab5ff2c57c0f57be1f273",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "rozmowy wielojezyczne (w tym PL); watek = sciezka korzen-lisc wg rankingu; split validation vs train",
+      "docs": 687,
+      "bytes_utf8": 1182471,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 4000000
+      },
+      "scanned_records": 692,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/chat_oasst2.jsonl",
+        "sha256": "f5e971b27e8c089ffac6f957ab7e69ad4c8b7c9539085b3248e0e622b773b7b4",
+        "bytes": 1235199
+      },
+      "txt": {
+        "path": "data/raw/dev7/chat_oasst2.txt",
+        "sha256": "b0bbb4e967d865051c93764dc9553fe17983c939341dcf049a58f1de8689ea63",
+        "bytes": 1182471
+      },
+      "seconds": 1.1,
+      "doc_text_sha256_list_sha256": "e7edd1f772626a03d271a0c8464cc4675612ce255dc4c2a4eba6743328c7f881"
+    },
+    "notation_latex": {
+      "axis": "NOTATION",
+      "kind": "numina",
+      "repo_id": "AI-MO/NuminaMath-CoT",
+      "revision": "9d8d210c9f6a36c8f3cd84045668c9b7800ef517",
+      "license": "apache-2.0",
+      "license_source": "karta zbioru (front matter: license: apache-2.0, gated: false)",
+      "file": {
+        "path": "data/train-00004-of-00005.parquet",
+        "size": 246931989,
+        "sha256": "e3929523d643d93c705444c349b3cc6467cfd27ce8fe502211279889d9b753b9",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "zadania i rozwiazania z LaTeX-em; inne pliki dev i trening",
+      "docs": 4073,
+      "bytes_utf8": 5762017,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 5760000
+      },
+      "scanned_records": 4073,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_latex.jsonl",
+        "sha256": "afa6f93131352834835bfb345a55894c0051587959f0ac9f2e5e1d8461464e1b",
+        "bytes": 6276742
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_latex.txt",
+        "sha256": "0120ccb8566ba1aad6b613a29ac8f6641e76cc3eb9ad927187e0e0747ae34664",
+        "bytes": 5766055
+      },
+      "seconds": 7.5,
+      "doc_text_sha256_list_sha256": "42c68edfabbb76c5471ab54e3953566a0027548693e18db1f5c0ad2ac898f500"
+    },
+    "notation_json": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/json/data.jsonl",
+        "size": 88810965,
+        "sha256": "9e9964243ae783e283f5c93f62457f703c4e1e96c22bb204635c2ac1e4c95729",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 3657,
+      "bytes_utf8": 2614683,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 4080000
+      },
+      "scanned_records": 3672,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_json.jsonl",
+        "sha256": "143a40f93088cdebbd857dfa556b2a513694a4f9ae9d99e9fc1ec904ef6d41a8",
+        "bytes": 3191842
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_json.txt",
+        "sha256": "07ce82a7f9d55edd8ad0c637c3ff81ab116c859e5c850113cb032a27b0aa5b41",
+        "bytes": 2615013
+      },
+      "seconds": 5.4,
+      "doc_text_sha256_list_sha256": "99476ccee23e298942b661483b217967764c52e3037f4b7bcb514f1cb43478a9"
+    },
+    "notation_yaml": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/yaml/data.jsonl",
+        "size": 195446115,
+        "sha256": "24498cafc55c1723a899c2c99e9e3b31cec60b1a590e3a2bc18e76bbf11e22f5",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 4497,
+      "bytes_utf8": 2640488,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 2640000
+      },
+      "scanned_records": 4546,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_yaml.jsonl",
+        "sha256": "8067adb2f0543ad09eb0da918ace4ef657c97fa3b3b72ec75539dd011af03c98",
+        "bytes": 3013756
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_yaml.txt",
+        "sha256": "def224d4bd057ed69d000a65e5a0ead13b56a72fa835bf17745c3776d42c398d",
+        "bytes": 2640875
+      },
+      "seconds": 5.9,
+      "doc_text_sha256_list_sha256": "e74990f557cc424fdb6a002cc636f4068eeb101dda1be5f12f360e2d5563b7ce"
+    },
+    "notation_toml": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/toml/data.jsonl",
+        "size": 5711825,
+        "sha256": "b8de38e5c6ccded79a85ea78ba4d44cc432c90825dc5965fe704a5e776db2b2c",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 310,
+      "bytes_utf8": 175945,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 720000
+      },
+      "scanned_records": 310,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_toml.jsonl",
+        "sha256": "20e24c0067b75dfbdc0a4d19722e23643db96b2232cd4f26150fb378a0f0bffe",
+        "bytes": 209597
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_toml.txt",
+        "sha256": "cd57374902b5e37def1ca395bba63fcbdc7c40d503d244cc345333c97f228b1d",
+        "bytes": 175964
+      },
+      "seconds": 0.7,
+      "doc_text_sha256_list_sha256": "79d0b29406221d32b3628a945f302970c1dcb360cc9c114a66a7b05a54195ecc"
+    },
+    "notation_xml": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/xml/data.jsonl",
+        "size": 24236984,
+        "sha256": "07388220c681de66ffefe6a7389268ae8bc4a7bcc4f45d5dc9e44eaedc0c6146",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 865,
+      "bytes_utf8": 781225,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 2160000
+      },
+      "scanned_records": 877,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_xml.jsonl",
+        "sha256": "3e4eda6d644c3e5bb7e826dd5f600a8a01bcde8ecc9d25aa508b830ae3826bc3",
+        "bytes": 875238
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_xml.txt",
+        "sha256": "584d8d238c13025b24e9b8e0f0533ee85e62492bc99642ddba6bda8ea439bba3",
+        "bytes": 781493
+      },
+      "seconds": 1.8,
+      "doc_text_sha256_list_sha256": "0e8b504fd2e51c83f4b53f081e458ae1f05563ed967dcd6ad48453293bceaa61"
+    },
+    "notation_ini": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/ini/data.jsonl",
+        "size": 21537724,
+        "sha256": "28dcd560d92c6f44ec0614dd72cdb53118434e75f3ffc34c7c28be903a99f752",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 850,
+      "bytes_utf8": 497945,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 1200000
+      },
+      "scanned_records": 952,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_ini.jsonl",
+        "sha256": "22278f402616b3f048a78c1a15f016428f2302aa69ae5da7cf419baf2b95391a",
+        "bytes": 562860
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_ini.txt",
+        "sha256": "a7d4012dfc203deba97e126a86cce36842ca288ec55c5eede03ba506145ae2a3",
+        "bytes": 498020
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "54be00c2e9266f3dcc4b8ed14e3dda507c5443c63b3b7f91987d6d9d5bab3768"
+    },
+    "notation_makefile": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/makefile/data.jsonl",
+        "size": 2581414,
+        "sha256": "883b1d1ead3d7f43c298913007db07a9b11dabc1641aa44e043323d59eee9d20",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 73,
+      "bytes_utf8": 47759,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 360000
+      },
+      "scanned_records": 73,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_makefile.jsonl",
+        "sha256": "38c36e1c6888636ea0493856e31f93fb7d4ba7569aa4d74d75b8a2020ee56a41",
+        "bytes": 53914
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_makefile.txt",
+        "sha256": "0ce2ebe984c4730251a7eb8de638b0cbfbfd9612d22333c3de9a62acda9dd322",
+        "bytes": 47759
+      },
+      "seconds": 0.8,
+      "doc_text_sha256_list_sha256": "12b193f2f125120bfd1d0c84d0248093b9ac9085b5312dba04f39ed2f3788f84"
+    },
+    "notation_dockerfile": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/dockerfile/data.jsonl",
+        "size": 91341,
+        "sha256": "60ca7398b984049c3c820612d01766aa43afb84faaec9cd11746feabb05751cb",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 3,
+      "bytes_utf8": 1519,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 120000
+      },
+      "scanned_records": 3,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_dockerfile.jsonl",
+        "sha256": "8bed08f9a177b045f5c5f9aefec29cc8736b9392cdc6c033dc104df7db363521",
+        "bytes": 1729
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_dockerfile.txt",
+        "sha256": "f646f35824ca143372febd61e9655a74d474cf9e7e5422b5e74ae6d7e3748f86",
+        "bytes": 1519
+      },
+      "seconds": 0.6,
+      "doc_text_sha256_list_sha256": "cc167ccb4bc9cf77863b984b9ddc572d16f8cea2ae71286448ed632fef6e03b9"
+    },
+    "notation_csv": {
+      "axis": "NOTATION",
+      "kind": "commitpack",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/csv/data.jsonl",
+        "size": 537572,
+        "sha256": "c9e00e51346165fd1cf23fc8b58d22881f7362f48c84c7a1143a939d1bd85693",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "",
+      "docs": 50,
+      "bytes_utf8": 20063,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 240000
+      },
+      "scanned_records": 52,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_csv.jsonl",
+        "sha256": "36f4ae1642b86cade50de0d423e68b83cc979f27ec3c5b85ca7066f476df6d2e",
+        "bytes": 24102
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_csv.txt",
+        "sha256": "edb200a345ef0018d48fcf953ec514831ffff0fdb6ce5ba35e1e73ec47db2bab",
+        "bytes": 20073
+      },
+      "seconds": 0.7,
+      "doc_text_sha256_list_sha256": "b236a50584d4ae134cc600d7cdee3bac97b500835a8b9247196a9122a6a15490"
+    },
+    "notation_pgn": {
+      "axis": "NOTATION",
+      "kind": "lichess",
+      "repo_id": "Lichess/standard-chess-games",
+      "revision": "de4e636eddf568a9394cc01fb0b9e1da04a6babf",
+      "license": "cc0-1.0",
+      "license_source": "karta zbioru (front matter: license: cc0-1.0, gated: false)",
+      "file": {
+        "path": "data/year=2018/month=01/train-00000-of-00071.parquet",
+        "size": 166332371,
+        "sha256": "87513a4a81167d61d5e8d30a0e79cd60adfef1b32fe6135032555955b619db76",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "partie PGN bez nazw graczy (nagłówki + ruchy z zegarem); inny miesiac dev i trening",
+      "docs": 1169,
+      "bytes_utf8": 2402514,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 2400000
+      },
+      "scanned_records": 1169,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_pgn.jsonl",
+        "sha256": "89db2945c95db39a20b74091bbb56b86b6037220ea3d0cccf6b4829a802bd415",
+        "bytes": 2514738
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_pgn.txt",
+        "sha256": "5305736ff269f470b4b6a92bae0d32d64da64f3e4799314d641a84308dfec84a",
+        "bytes": 2402514
+      },
+      "seconds": 3.2,
+      "doc_text_sha256_list_sha256": "3c49b2f30f3019f9176bcaf0cee9f43d86ed003709c3d42d5d7d8c3228317c20"
+    },
+    "notation_smiles": {
+      "axis": "NOTATION",
+      "kind": "smiles",
+      "repo_id": "hheiden/PubChem-124M-SMILES-SELFIES-InChI-IUPAC",
+      "revision": "d4240af10be3a99139ae33e240afcd1807dcb52d",
+      "license": "cc0-1.0",
+      "license_source": "karta zbioru (front matter: license: cc0-1.0, gated: false)",
+      "file": {
+        "path": "data/shard_100.parquet",
+        "size": 167717607,
+        "sha256": "ebc6c93bf413587265d5238c169f27bb44fe974dd42740f82dc5f9749a4d3e22",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": null,
+      "note": "linie SMILES (kolumna SMILES); inny szard dev i trening",
+      "docs": 263,
+      "bytes_utf8": 962204,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 960000
+      },
+      "scanned_records": 263,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_smiles.jsonl",
+        "sha256": "597764060e0b21c29525a0fe8eaafe2942890cb6ee6444b749217e1b7a054ba1",
+        "bytes": 1000334
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_smiles.txt",
+        "sha256": "f9a763b6b9c6c915b838524a77493eb08486e2350cebc53b74bdff3602247301",
+        "bytes": 962204
+      },
+      "seconds": 1.6,
+      "doc_text_sha256_list_sha256": "0c721bb9ba843c3b9ec7ce44c66632458a21c7a6f5760b3d2a062a59f7b78118"
+    },
+    "notation_ipa": {
+      "axis": "NOTATION",
+      "kind": "ipa",
+      "repo_id": "StephanAkkerman/open-dict-words-ipa",
+      "revision": "df46a5186988a425e38745b50c184fb855e5c92d",
+      "license": "mit",
+      "license_source": "karta zbioru (front matter: license: mit, gated: false)",
+      "file": null,
+      "split": "line-hash%10==0",
+      "note": "slowo + transkrypcja IPA, jezyki europejskie; podzial po hashu linii",
+      "docs": 571,
+      "bytes_utf8": 720887,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 720000
+      },
+      "scanned_records": 571,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_ipa.jsonl",
+        "sha256": "dd74bf832e7ad786fdf09aa05e262e9126e6eb28cde623b90845581c0a7a905c",
+        "bytes": 805395
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_ipa.txt",
+        "sha256": "a157cfe0ccaa8ebbc9fe6db07b110b45cbc4311c9a57dbe32a9ce182b4494ec8",
+        "bytes": 720887
+      },
+      "seconds": 2.2,
+      "doc_text_sha256_list_sha256": "3b92448eddaca34c642512c3880520e73a9dca38c3eba8c7338fe5f709c2650a"
+    },
+    "notation_synth": {
+      "axis": "NOTATION",
+      "kind": "synth",
+      "repo_id": "(wlasny generator)",
+      "revision": "src/tokenizer_lab/fetch_eval7.py",
+      "license": "MIT (wygenerowane tym repozytorium)",
+      "license_source": "syntetyczne: daty ISO, UUID, IP, IBAN z poprawna suma, hashe, MAC, semver",
+      "file": null,
+      "split": null,
+      "note": "losowe identyfikatory w wierszach logow; rozne ziarna",
+      "docs": 909,
+      "bytes_utf8": 2401568,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 2400000
+      },
+      "scanned_records": 909,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_synth.jsonl",
+        "sha256": "9f29d94c70768495204098c111f83542a352ec0d8deb3e2bcbd7e69ab136f4e2",
+        "bytes": 2517777
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_synth.txt",
+        "sha256": "24a805cd608a44905078e511c945eccc8f40cc90ba0d4a618c3cf4141f4e001d",
+        "bytes": 2401568
+      },
+      "seconds": 0.5,
+      "doc_text_sha256_list_sha256": "4cc4d95db3202c938f26557bc6c2123de7c943c962d0e67e05c98d03c9b5b521"
+    },
+    "notation_regex": {
+      "axis": "NOTATION",
+      "kind": "regex",
+      "repo_id": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "license": "mit (karta zbioru; per rekord permisywne licencje repozytoriow, rozklad w license_tally)",
+      "license_source": "karta zbioru bigcode/commitpackft: license mit, gated false; kolumna license per rekord",
+      "file": {
+        "path": "data/python/data.jsonl",
+        "size": 135858935,
+        "sha256": "d167da37e1058371c48e057cd8815d03700c867dd8bcf58e61420d4dcd288d73",
+        "sha256_kind": "metadane LFS z Hub (nie liczone lokalnie)"
+      },
+      "split": "repo-hash%10==0",
+      "note": "wiersze z literalami regex wyciagniete z plikow Pythona (re.compile/match/search/sub/...)",
+      "docs": 4,
+      "bytes_utf8": 11348,
+      "target": {
+        "n_docs": null,
+        "byte_quota": 240000
+      },
+      "scanned_records": 4,
+      "special_like_strings_replaced_with_newline": 0,
+      "jsonl": {
+        "path": "data/raw/dev7/notation_regex.jsonl",
+        "sha256": "5705e97918493679110f5456d4e6b8f4803b43bb098a677d5c0ee4f4a984e9c8",
+        "bytes": 12177
+      },
+      "txt": {
+        "path": "data/raw/dev7/notation_regex.txt",
+        "sha256": "eb60033fcc9d014ea6bc865d804157e2504ac15bb840fbc26ea8c9610e96fd65",
+        "bytes": 11348
+      },
+      "seconds": 7.4,
+      "doc_text_sha256_list_sha256": "fd87f2ef4103149898518b6706eaddf64e3b14e83b5d00163e5fd363939b6c88"
+    }
+  }
+}

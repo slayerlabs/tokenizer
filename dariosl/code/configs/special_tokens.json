@@ -1,0 +1,56 @@
+{
+  "status": "PROPOZYCJA (nierozstrzygnieta): zestaw nazw wspolny dla v8 i tok64k plus trzy nazwy z tok64k; do decyzji zespolu",
+  "block_size": 256,
+  "block_position": "ostatnie 256 ID przestrzeni ID (65280-65535 przy 64k); w 128k blok zostaje na 65280-65535",
+  "named": [
+    "<|eot|>",
+    "<|bos|>",
+    "<|pad|>",
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|fim_prefix|>",
+    "<|fim_middle|>",
+    "<|fim_suffix|>",
+    "<|think_start|>",
+    "<|think_end|>",
+    "<|tool_call_start|>",
+    "<|tool_call_end|>",
+    "<|tool_result_start|>",
+    "<|tool_result_end|>",
+    "<|untrusted_start|>",
+    "<|untrusted_end|>",
+    "<|fim_pad|>",
+    "<|repo_name|>",
+    "<|file_sep|>"
+  ],
+  "reserved_template": "<|reserved_{k}|>",
+  "comparison": {
+    "source": "added_tokens z tokenizer.json kandydatow v8 (Arek/Slayer/slayer-v8-64k) i tok64k (Ania); tylko odczyt nazw",
+    "common_named_same_id": [
+      "<|eot|>",
+      "<|bos|>",
+      "<|pad|>",
+      "<|im_start|>",
+      "<|im_end|>",
+      "<|fim_prefix|>",
+      "<|fim_middle|>",
+      "<|fim_suffix|>",
+      "<|think_start|>",
+      "<|think_end|>",
+      "<|tool_call_start|>",
+      "<|tool_call_end|>",
+      "<|tool_result_start|>",
+      "<|tool_result_end|>",
+      "<|untrusted_start|>",
+      "<|untrusted_end|>"
+    ],
+    "only_in_v8": [],
+    "only_in_tok64k": [
+      "<|fim_pad|>",
+      "<|repo_name|>",
+      "<|file_sep|>"
+    ],
+    "first_differing_id": 65296,
+    "note": "ID 65280-65295 (16 nazw) sa identyczne w obu. Od 65296 v8 ma <|reserved_0..2|>, tok64k ma <|fim_pad|>, <|repo_name|>, <|file_sep|>; dalej oba maja <|reserved_N|> (numeracja v8 przesunieta o 3). Proponowany uklad = tok64k (nadzbior nazw v8): zgodny z tok64k co do ID, z v8 tam, gdzie v8 ma nazwy."
+  }
+}
