@@ -31,6 +31,23 @@
   "overrides": {
    "tokenizers:polish_bpe_32k": "model:SlayerLab/slayer-scratch@8a273e6fd6e05b56d9d05e15e0de8232f8be3548:tokenizers/polish_bpe_32k.json",
    "indor-tokenizer-128k-v2": "model:kurcontko/indor-tokenizer-128k-v2@628712f9e2f81399d01e2c503ac3afd4f7aff917"
+  },
+  "extra_cells": {
+   "tokenizers": {
+    "HIP-agent-128k": {
+     "source": "model:PiotrSty/HIP-agent-128k@545992208d29f8ffe788885e46d1bd9b2427be40",
+     "sha256": "f7110f76e2f6ee118a0a6c01afeaf5ae25b98f35966521112271f35175bb589d",
+     "vocab_size": 128000
+    },
+    "o200k": {
+     "source": "model:openai/gpt-oss-20b@6cee5e81ee83917806bbde320786a8fb61efebee",
+     "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+     "vocab_size": 200019
+    }
+   },
+   "from_run": "board-dd45860d-extra",
+   "measured_at_commit": "35b758b0ce0a4c2923ace884f0ccad2a11f7ff7c",
+   "reason": "not on the leaderboard at dd45860d; the page shows a cell only for an id listed in `tokenizers`. o200k: tokenizer.json of openai/gpt-oss-20b, ids equal to tiktoken o200k_base on every measured text. Control tokenizer HIP-tokenizer re-measured in the same run gave a bit-identical cell."
   }
  },
  "datasets": [
@@ -691,6 +708,24 @@
     "ci": [
      5.008627300401235,
      5.145633985008315
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "HIP-agent-128k": {
+    "value": 4.034540104201361,
+    "ci": [
+     3.944784355720489,
+     4.11748992508279
+    ],
+    "status": null,
+    "overlap": false
+   },
+   "o200k": {
+    "value": 3.757949287647413,
+    "ci": [
+     3.7138878487313116,
+     3.798975294375703
     ],
     "status": null,
     "overlap": false
