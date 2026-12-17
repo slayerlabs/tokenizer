@@ -1,0 +1,308 @@
+{
+ "leaderboard": {
+  "space": "SlayerLab/slayer-of-tokenizers-leaderboard",
+  "space_rewizja": "f094a741fbaef48605cca26f1792ed5165f6a934",
+  "url": "https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard/resolve/f094a741fbaef48605cca26f1792ed5165f6a934/data/leaderboard.json",
+  "url_main": "https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard/resolve/main/data/leaderboard.json",
+  "bajty": 179964,
+  "sha256_pliku": "654a829b4d20425344daef195fe73d9fd849f74545fa3b3c829da58dfa7a841e"
+ },
+ "tokenizery": {
+  "slayer-tokenizer-superbpe-32k": {
+   "id": "slayer-tokenizer-superbpe-32k",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-32k",
+   "rewizja": "be24624c75d40386197cf46370711cbdf5d6a593",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "be24624c75d40386197cf46370711cbdf5d6a593",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "slayer-tokenizer-superbpe-32k",
+   "leaderboard_vocab_size": 32732,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-32k/resolve/be24624c75d40386197cf46370711cbdf5d6a593/tokenizer.json",
+     "bajty": 1200598,
+     "sha256": "08a2489cd97b7768fffa9d076f0075d3f8431e2992211910ff2c8a2504ade96c"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-32k/resolve/be24624c75d40386197cf46370711cbdf5d6a593/tokenizer_config.json",
+     "bajty": 237,
+     "sha256": "44b6a7db064206b4463b2d7d7c750b3e23158e884603b418207847c2b33a90ce"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-32k/resolve/be24624c75d40386197cf46370711cbdf5d6a593/tokenizer.json",
+   "bajty": 1200598,
+   "sha256": "08a2489cd97b7768fffa9d076f0075d3f8431e2992211910ff2c8a2504ade96c"
+  },
+  "slayer-tokenizer-superbpe-64k": {
+   "id": "slayer-tokenizer-superbpe-64k",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-64k",
+   "rewizja": "913f2a7f147b69c50ca561f5969d69793c2acd81",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "913f2a7f147b69c50ca561f5969d69793c2acd81",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "slayer-tokenizer-superbpe-64k",
+   "leaderboard_vocab_size": 63964,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-64k/resolve/913f2a7f147b69c50ca561f5969d69793c2acd81/tokenizer.json",
+     "bajty": 2455748,
+     "sha256": "9758987b13bac12eb09e8d1daf55b739783b27a7f78e4b6e8d66a3badd7c5ec5"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-64k/resolve/913f2a7f147b69c50ca561f5969d69793c2acd81/tokenizer_config.json",
+     "bajty": 237,
+     "sha256": "44b6a7db064206b4463b2d7d7c750b3e23158e884603b418207847c2b33a90ce"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-64k/resolve/913f2a7f147b69c50ca561f5969d69793c2acd81/tokenizer.json",
+   "bajty": 2455748,
+   "sha256": "9758987b13bac12eb09e8d1daf55b739783b27a7f78e4b6e8d66a3badd7c5ec5"
+  },
+  "slayer-tokenizer-superbpe-128k": {
+   "id": "slayer-tokenizer-superbpe-128k",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-128k",
+   "rewizja": "e4b2bf8933faba82815570c28606cc3e8cb00255",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "e4b2bf8933faba82815570c28606cc3e8cb00255",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "slayer-tokenizer-superbpe-128k",
+   "leaderboard_vocab_size": 131017,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-128k/resolve/e4b2bf8933faba82815570c28606cc3e8cb00255/tokenizer.json",
+     "bajty": 5168880,
+     "sha256": "00dfc9e47527817bddc12564ac79167cf27d92df4f31f63cbed4cbe452ee4189"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-128k/resolve/e4b2bf8933faba82815570c28606cc3e8cb00255/tokenizer_config.json",
+     "bajty": 128,
+     "sha256": "1d6f38e00204cd767824cafbe74e9f059b43ba16b7b43b7b675c425296a4ab54"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-128k/resolve/e4b2bf8933faba82815570c28606cc3e8cb00255/tokenizer.json",
+   "bajty": 5168880,
+   "sha256": "00dfc9e47527817bddc12564ac79167cf27d92df4f31f63cbed4cbe452ee4189"
+  },
+  "slayer-tokenizer-superbpe-256k": {
+   "id": "slayer-tokenizer-superbpe-256k",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-256k",
+   "rewizja": "dd16e2217577b0003d992d698f62608645fd8366",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "dd16e2217577b0003d992d698f62608645fd8366",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "slayer-tokenizer-superbpe-256k",
+   "leaderboard_vocab_size": 262089,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-256k/resolve/dd16e2217577b0003d992d698f62608645fd8366/tokenizer.json",
+     "bajty": 10840666,
+     "sha256": "8f9279ee3b90629fcb06b47437437785383683b58ed027706cd4e57277755a5d"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-256k/resolve/dd16e2217577b0003d992d698f62608645fd8366/tokenizer_config.json",
+     "bajty": 128,
+     "sha256": "1d6f38e00204cd767824cafbe74e9f059b43ba16b7b43b7b675c425296a4ab54"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/slayer-tokenizer-superbpe-256k/resolve/dd16e2217577b0003d992d698f62608645fd8366/tokenizer.json",
+   "bajty": 10840666,
+   "sha256": "8f9279ee3b90629fcb06b47437437785383683b58ed027706cd4e57277755a5d"
+  },
+  "HIP-tokenizer": {
+   "id": "HIP-tokenizer",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-tokenizer",
+   "rewizja": "20b448b04f11f442411813a3e5cadf8b9064db55",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "20b448b04f11f442411813a3e5cadf8b9064db55",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "HIP-tokenizer",
+   "leaderboard_vocab_size": 262089,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-tokenizer/resolve/20b448b04f11f442411813a3e5cadf8b9064db55/tokenizer.json",
+     "bajty": 5740427,
+     "sha256": "8376a7d7cff8d518ea4e70a2513794b2c1dce0610fee1d1a73d5ca1d4b98d694"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-tokenizer/resolve/20b448b04f11f442411813a3e5cadf8b9064db55/tokenizer_config.json",
+     "bajty": 133,
+     "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/HIP-tokenizer/resolve/20b448b04f11f442411813a3e5cadf8b9064db55/tokenizer.json",
+   "bajty": 5740427,
+   "sha256": "8376a7d7cff8d518ea4e70a2513794b2c1dce0610fee1d1a73d5ca1d4b98d694"
+  },
+  "HIP-tokenizer-128k": {
+   "id": "HIP-tokenizer-128k",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-tokenizer-128k",
+   "rewizja": "7b7615c8afb7117d6369a7ab37e8f754c00eb50e",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "7b7615c8afb7117d6369a7ab37e8f754c00eb50e",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "HIP-tokenizer-128k",
+   "leaderboard_vocab_size": 131017,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-tokenizer-128k/resolve/7b7615c8afb7117d6369a7ab37e8f754c00eb50e/tokenizer.json",
+     "bajty": 2773462,
+     "sha256": "92430158af9403120812a9e3edb1c2347e4ed09f31591b3afceb67b26739aff8"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-tokenizer-128k/resolve/7b7615c8afb7117d6369a7ab37e8f754c00eb50e/tokenizer_config.json",
+     "bajty": 133,
+     "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/HIP-tokenizer-128k/resolve/7b7615c8afb7117d6369a7ab37e8f754c00eb50e/tokenizer.json",
+   "bajty": 2773462,
+   "sha256": "92430158af9403120812a9e3edb1c2347e4ed09f31591b3afceb67b26739aff8"
+  },
+  "HIP-BEAT": {
+   "id": "HIP-BEAT",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-BEAT",
+   "rewizja": "bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "HIP-BEAT",
+   "leaderboard_vocab_size": 131072,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-BEAT/resolve/bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6/tokenizer.json",
+     "bajty": 2728696,
+     "sha256": "32303b4d21c26bf38b9ca3ea044c5ba0b58e4b0a3547eb479287ed51302d3fa7"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-BEAT/resolve/bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6/tokenizer_config.json",
+     "bajty": 133,
+     "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/HIP-BEAT/resolve/bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6/tokenizer.json",
+   "bajty": 2728696,
+   "sha256": "32303b4d21c26bf38b9ca3ea044c5ba0b58e4b0a3547eb479287ed51302d3fa7"
+  },
+  "HIP-BEAT-256k": {
+   "id": "HIP-BEAT-256k",
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-BEAT-256k",
+   "rewizja": "4a9e511ca9960bd73f08b22b7b5649d84f804368",
+   "rewizja_zrodlo": "leaderboard.json",
+   "aktualny_commit_hf": "4a9e511ca9960bd73f08b22b7b5649d84f804368",
+   "zgodna_z_aktualnym": true,
+   "sciezka": "tokenizer.json",
+   "leaderboard_id": "HIP-BEAT-256k",
+   "leaderboard_vocab_size": 262144,
+   "licencja_karty": "apache-2.0",
+   "pliki": {
+    "tokenizer.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-BEAT-256k/resolve/4a9e511ca9960bd73f08b22b7b5649d84f804368/tokenizer.json",
+     "bajty": 5867115,
+     "sha256": "0cd799d761e147c4bbda524c31212f215b4640cabdfad11d3b2fef361814a63c"
+    },
+    "tokenizer_config.json": {
+     "obecny": true,
+     "url": "https://huggingface.co/PiotrSty/HIP-BEAT-256k/resolve/4a9e511ca9960bd73f08b22b7b5649d84f804368/tokenizer_config.json",
+     "bajty": 133,
+     "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba"
+    },
+    "special_tokens_map.json": {
+     "obecny": false
+    }
+   },
+   "ok": true,
+   "url": "https://huggingface.co/PiotrSty/HIP-BEAT-256k/resolve/4a9e511ca9960bd73f08b22b7b5649d84f804368/tokenizer.json",
+   "bajty": 5867115,
+   "sha256": "0cd799d761e147c4bbda524c31212f215b4640cabdfad11d3b2fef361814a63c"
+  }
+ }
+}

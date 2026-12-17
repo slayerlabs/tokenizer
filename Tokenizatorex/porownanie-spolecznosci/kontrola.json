@@ -1,0 +1,602 @@
+{
+ "opis": "transformers.PreTrainedTokenizerFast, dokument po dokumencie; porównanie z wyniki.json",
+ "porownania": [
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "PL_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 146914,
+    "tokeny": 27447,
+    "bajty_na_token": 5.3526,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 146914,
+    "tokeny": 27447,
+    "bajty_na_token": 5.3526,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "EN_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 129813,
+    "tokeny": 47956,
+    "bajty_na_token": 2.7069,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 129813,
+    "tokeny": 47956,
+    "bajty_na_token": 2.7069,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "PL_dynaword_dziennik_ustaw",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 127363,
+    "tokeny": 30724,
+    "bajty_na_token": 4.1454,
+    "roundtrip_dokladny": 0
+   },
+   "pomiar": {
+    "bajty": 127363,
+    "tokeny": 30724,
+    "bajty_na_token": 4.1454,
+    "roundtrip_dokladny": 0
+   }
+  },
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "PL_dynaword_wikipedia",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 128213,
+    "tokeny": 31667,
+    "bajty_na_token": 4.0488,
+    "roundtrip_dokladny": 122
+   },
+   "pomiar": {
+    "bajty": 128213,
+    "tokeny": 31667,
+    "bajty_na_token": 4.0488,
+    "roundtrip_dokladny": 122
+   }
+  },
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "KOD_python",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 192744,
+    "tokeny": 108769,
+    "bajty_na_token": 1.772,
+    "roundtrip_dokladny": 12
+   },
+   "pomiar": {
+    "bajty": 192744,
+    "tokeny": 108769,
+    "bajty_na_token": 1.772,
+    "roundtrip_dokladny": 12
+   }
+  },
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "KOD_c",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 79269,
+    "tokeny": 49228,
+    "bajty_na_token": 1.6102,
+    "roundtrip_dokladny": 4
+   },
+   "pomiar": {
+    "bajty": 79269,
+    "tokeny": 49228,
+    "bajty_na_token": 1.6102,
+    "roundtrip_dokladny": 4
+   }
+  },
+  {
+   "tokenizer": "TOKENIZATOREX-2.2-32k",
+   "korpus": "BZP_800",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 17529669,
+    "tokeny": 3503083,
+    "bajty_na_token": 5.0041,
+    "roundtrip_dokladny": 711
+   },
+   "pomiar": {
+    "bajty": 17529669,
+    "tokeny": 3503083,
+    "bajty_na_token": 5.0041,
+    "roundtrip_dokladny": 711
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "PL_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 146914,
+    "tokeny": 27971,
+    "bajty_na_token": 5.2524,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 146914,
+    "tokeny": 27971,
+    "bajty_na_token": 5.2524,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "EN_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 129813,
+    "tokeny": 23670,
+    "bajty_na_token": 5.4843,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 129813,
+    "tokeny": 23670,
+    "bajty_na_token": 5.4843,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "PL_dynaword_dziennik_ustaw",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 127363,
+    "tokeny": 31572,
+    "bajty_na_token": 4.034,
+    "roundtrip_dokladny": 13
+   },
+   "pomiar": {
+    "bajty": 127363,
+    "tokeny": 31572,
+    "bajty_na_token": 4.034,
+    "roundtrip_dokladny": 13
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "PL_dynaword_wikipedia",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 128213,
+    "tokeny": 31252,
+    "bajty_na_token": 4.1026,
+    "roundtrip_dokladny": 129
+   },
+   "pomiar": {
+    "bajty": 128213,
+    "tokeny": 31252,
+    "bajty_na_token": 4.1026,
+    "roundtrip_dokladny": 129
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "KOD_python",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 192744,
+    "tokeny": 45226,
+    "bajty_na_token": 4.2618,
+    "roundtrip_dokladny": 12
+   },
+   "pomiar": {
+    "bajty": 192744,
+    "tokeny": 45226,
+    "bajty_na_token": 4.2618,
+    "roundtrip_dokladny": 12
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "KOD_c",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 79269,
+    "tokeny": 21760,
+    "bajty_na_token": 3.6429,
+    "roundtrip_dokladny": 4
+   },
+   "pomiar": {
+    "bajty": 79269,
+    "tokeny": 21760,
+    "bajty_na_token": 3.6429,
+    "roundtrip_dokladny": 4
+   }
+  },
+  {
+   "tokenizer": "Slayer-v9.1-64k",
+   "korpus": "BZP_800",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 17529669,
+    "tokeny": 3498175,
+    "bajty_na_token": 5.0111,
+    "roundtrip_dokladny": 800
+   },
+   "pomiar": {
+    "bajty": 17529669,
+    "tokeny": 3498175,
+    "bajty_na_token": 5.0111,
+    "roundtrip_dokladny": 800
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "PL_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 146914,
+    "tokeny": 24458,
+    "bajty_na_token": 6.0068,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 146914,
+    "tokeny": 24458,
+    "bajty_na_token": 6.0068,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "EN_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 129813,
+    "tokeny": 21243,
+    "bajty_na_token": 6.1109,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 129813,
+    "tokeny": 21243,
+    "bajty_na_token": 6.1109,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "PL_dynaword_dziennik_ustaw",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 127363,
+    "tokeny": 26880,
+    "bajty_na_token": 4.7382,
+    "roundtrip_dokladny": 13
+   },
+   "pomiar": {
+    "bajty": 127363,
+    "tokeny": 26880,
+    "bajty_na_token": 4.7382,
+    "roundtrip_dokladny": 13
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "PL_dynaword_wikipedia",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 128213,
+    "tokeny": 25516,
+    "bajty_na_token": 5.0248,
+    "roundtrip_dokladny": 129
+   },
+   "pomiar": {
+    "bajty": 128213,
+    "tokeny": 25516,
+    "bajty_na_token": 5.0248,
+    "roundtrip_dokladny": 129
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "KOD_python",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 192744,
+    "tokeny": 41771,
+    "bajty_na_token": 4.6143,
+    "roundtrip_dokladny": 12
+   },
+   "pomiar": {
+    "bajty": 192744,
+    "tokeny": 41771,
+    "bajty_na_token": 4.6143,
+    "roundtrip_dokladny": 12
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "KOD_c",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 79269,
+    "tokeny": 21300,
+    "bajty_na_token": 3.7215,
+    "roundtrip_dokladny": 4
+   },
+   "pomiar": {
+    "bajty": 79269,
+    "tokeny": 21300,
+    "bajty_na_token": 3.7215,
+    "roundtrip_dokladny": 4
+   }
+  },
+  {
+   "tokenizer": "pOnczek-v3-128k",
+   "korpus": "BZP_800",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 17529669,
+    "tokeny": 3087105,
+    "bajty_na_token": 5.6784,
+    "roundtrip_dokladny": 800
+   },
+   "pomiar": {
+    "bajty": 17529669,
+    "tokeny": 3087105,
+    "bajty_na_token": 5.6784,
+    "roundtrip_dokladny": 800
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "PL_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 146914,
+    "tokeny": 26634,
+    "bajty_na_token": 5.516,
+    "roundtrip_dokladny": 999
+   },
+   "pomiar": {
+    "bajty": 146914,
+    "tokeny": 26634,
+    "bajty_na_token": 5.516,
+    "roundtrip_dokladny": 999
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "EN_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 129813,
+    "tokeny": 26519,
+    "bajty_na_token": 4.8951,
+    "roundtrip_dokladny": 1002
+   },
+   "pomiar": {
+    "bajty": 129813,
+    "tokeny": 26519,
+    "bajty_na_token": 4.8951,
+    "roundtrip_dokladny": 1002
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "PL_dynaword_dziennik_ustaw",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 127363,
+    "tokeny": 28446,
+    "bajty_na_token": 4.4774,
+    "roundtrip_dokladny": 0
+   },
+   "pomiar": {
+    "bajty": 127363,
+    "tokeny": 28446,
+    "bajty_na_token": 4.4774,
+    "roundtrip_dokladny": 0
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "PL_dynaword_wikipedia",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 128213,
+    "tokeny": 27309,
+    "bajty_na_token": 4.6949,
+    "roundtrip_dokladny": 0
+   },
+   "pomiar": {
+    "bajty": 128213,
+    "tokeny": 27309,
+    "bajty_na_token": 4.6949,
+    "roundtrip_dokladny": 0
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "KOD_python",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 192744,
+    "tokeny": 56193,
+    "bajty_na_token": 3.43,
+    "roundtrip_dokladny": 0
+   },
+   "pomiar": {
+    "bajty": 192744,
+    "tokeny": 56193,
+    "bajty_na_token": 3.43,
+    "roundtrip_dokladny": 0
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "KOD_c",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 79269,
+    "tokeny": 27621,
+    "bajty_na_token": 2.8699,
+    "roundtrip_dokladny": 0
+   },
+   "pomiar": {
+    "bajty": 79269,
+    "tokeny": 27621,
+    "bajty_na_token": 2.8699,
+    "roundtrip_dokladny": 0
+   }
+  },
+  {
+   "tokenizer": "Hipek-128k",
+   "korpus": "BZP_800",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 17529669,
+    "tokeny": 3379786,
+    "bajty_na_token": 5.1866,
+    "roundtrip_dokladny": 0
+   },
+   "pomiar": {
+    "bajty": 17529669,
+    "tokeny": 3379786,
+    "bajty_na_token": 5.1866,
+    "roundtrip_dokladny": 0
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "PL_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 146914,
+    "tokeny": 28354,
+    "bajty_na_token": 5.1814,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 146914,
+    "tokeny": 28354,
+    "bajty_na_token": 5.1814,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "EN_sib200",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 129813,
+    "tokeny": 24521,
+    "bajty_na_token": 5.294,
+    "roundtrip_dokladny": 1004
+   },
+   "pomiar": {
+    "bajty": 129813,
+    "tokeny": 24521,
+    "bajty_na_token": 5.294,
+    "roundtrip_dokladny": 1004
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "PL_dynaword_dziennik_ustaw",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 127363,
+    "tokeny": 32666,
+    "bajty_na_token": 3.8989,
+    "roundtrip_dokladny": 13
+   },
+   "pomiar": {
+    "bajty": 127363,
+    "tokeny": 32666,
+    "bajty_na_token": 3.8989,
+    "roundtrip_dokladny": 13
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "PL_dynaword_wikipedia",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 128213,
+    "tokeny": 30869,
+    "bajty_na_token": 4.1535,
+    "roundtrip_dokladny": 129
+   },
+   "pomiar": {
+    "bajty": 128213,
+    "tokeny": 30869,
+    "bajty_na_token": 4.1535,
+    "roundtrip_dokladny": 129
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "KOD_python",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 192744,
+    "tokeny": 43347,
+    "bajty_na_token": 4.4465,
+    "roundtrip_dokladny": 12
+   },
+   "pomiar": {
+    "bajty": 192744,
+    "tokeny": 43347,
+    "bajty_na_token": 4.4465,
+    "roundtrip_dokladny": 12
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "KOD_c",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 79269,
+    "tokeny": 19519,
+    "bajty_na_token": 4.0611,
+    "roundtrip_dokladny": 4
+   },
+   "pomiar": {
+    "bajty": 79269,
+    "tokeny": 19519,
+    "bajty_na_token": 4.0611,
+    "roundtrip_dokladny": 4
+   }
+  },
+  {
+   "tokenizer": "Slayer-v11.1-64k-PP",
+   "korpus": "BZP_800",
+   "zgodne": true,
+   "kontrola": {
+    "bajty": 17529669,
+    "tokeny": 3808410,
+    "bajty_na_token": 4.6029,
+    "roundtrip_dokladny": 800
+   },
+   "pomiar": {
+    "bajty": 17529669,
+    "tokeny": 3808410,
+    "bajty_na_token": 4.6029,
+    "roundtrip_dokladny": 800
+   }
+  }
+ ],
+ "zgodne": 35,
+ "wszystkie": 35
+}

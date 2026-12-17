@@ -1,0 +1,3126 @@
+{
+ "meta": {
+  "data": "2026-12-13",
+  "tokenizers": "0.23.3",
+  "python": "3.12.10",
+  "add_special_tokens": false,
+  "leaderboard": {
+   "space": "SlayerLab/slayer-of-tokenizers-leaderboard",
+   "space_rewizja": "f094a741fbaef48605cca26f1792ed5165f6a934",
+   "url": "https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard/resolve/f094a741fbaef48605cca26f1792ed5165f6a934/data/leaderboard.json",
+   "url_main": "https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard/resolve/main/data/leaderboard.json",
+   "bajty": 179964,
+   "sha256_pliku": "654a829b4d20425344daef195fe73d9fd849f74545fa3b3c829da58dfa7a841e"
+  },
+  "pomiar": "skrypty/pomiar.py:measure (niezmieniony)",
+  "korpusy": {
+   "PL_dynaword_dziennik_ustaw": {
+    "dokumenty": 13,
+    "bajty": 127363,
+    "sha256_korpusu": "cdc6cf84ce4d22cdcb6b29d5a08c4fff754c5cd6270609f57509f75a6dae214a",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_eurlex": {
+    "dokumenty": 31,
+    "bajty": 128581,
+    "sha256_korpusu": "a5785f1bc8159de2e63bca7b255f7d2c6859d77c28b07d3599999824aeadb4f7",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_global_voices": {
+    "dokumenty": 24,
+    "bajty": 133638,
+    "sha256_korpusu": "edbdd6d5a59f547e194f713b8399a0c1535cfed3e3e05015f10993bff80ef1d3",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_govpl": {
+    "dokumenty": 48,
+    "bajty": 128414,
+    "sha256_korpusu": "b93265dc900c624af274ea5963618296c960f5da3f00aad463a743f80952aae5",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_parliamentary": {
+    "dokumenty": 7,
+    "bajty": 136685,
+    "sha256_korpusu": "d1291d23996665d9a13aee6c39a6a7d5e5fca6d2dda7ede9dd3384c5c21980db",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_plwiki_talk": {
+    "dokumenty": 22,
+    "bajty": 130806,
+    "sha256_korpusu": "e9fbd4ee7b5afc1229bb3bc3cb65be2793f1f916f2e3d051f8e5176cfabec480",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_sejm_committee_transcripts": {
+    "dokumenty": 204,
+    "bajty": 128663,
+    "sha256_korpusu": "ab52ca4420abcd2bd97580bbf729200d0d02e1c642c10a5f2ffeb1d48c5eef4a",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_wikinews": {
+    "dokumenty": 87,
+    "bajty": 127843,
+    "sha256_korpusu": "8c63a9ea7c32e2fa69bae441d234ec13dbaa765d11b434a037d9679083df2aa4",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_wikipedia": {
+    "dokumenty": 129,
+    "bajty": 128213,
+    "sha256_korpusu": "868fd287fdee4cfa9da91e7a1ffdaf5cb92d4fc7412d833e86e0326fb778c04d",
+    "zestaw": "glowny"
+   },
+   "PL_dynaword_biblioteka_nauki": {
+    "dokumenty": 6,
+    "bajty": 127386,
+    "sha256_korpusu": "f1ece1644751e4f45ee4b78192d7935cce23b2dc1c3b09bafd6c6788eabe7154",
+    "zestaw": "dodatkowy"
+   },
+   "PL_dynaword_wolne_lektury": {
+    "dokumenty": 35,
+    "bajty": 149480,
+    "sha256_korpusu": "90afcac50e61e0a73bcd9a7f3c92bbead2a5d78f84fc806b6e84fa7ad23edfea",
+    "zestaw": "dodatkowy"
+   },
+   "PL_dynaword_ted_pl": {
+    "dokumenty": 38,
+    "bajty": 134703,
+    "sha256_korpusu": "2383ed619714b57d79d85c945246d06b5dd24fd3dc094991063e1afa8430b6f7",
+    "zestaw": "dodatkowy"
+   },
+   "PL_sib200": {
+    "dokumenty": 1004,
+    "bajty": 146914,
+    "sha256_korpusu": "ed567045903eee029d13c80dd052e11aebf722193c4b424aed9973c0068fce09",
+    "zestaw": "glowny"
+   },
+   "EN_sib200": {
+    "dokumenty": 1004,
+    "bajty": 129813,
+    "sha256_korpusu": "c9e20c52d9bba76455ed6ba82129c2ed8bdca0f8c5c0f0738e34fc12b68bf34d",
+    "zestaw": "glowny"
+   },
+   "KOD_python": {
+    "dokumenty": 12,
+    "bajty": 192744,
+    "sha256_korpusu": "d2a20ed9db3e96ca05ab7fae5ca9ea1df9465d92abf87d14c4a87452ebabd15f",
+    "zestaw": "glowny"
+   },
+   "KOD_c": {
+    "dokumenty": 4,
+    "bajty": 79269,
+    "sha256_korpusu": "c102f8f9072f81a0c780728c5548349f3b430366a02b97f994d9d38f41cf9f99",
+    "zestaw": "glowny"
+   },
+   "BZP_800": {
+    "dokumenty": 800,
+    "bajty": 17529669,
+    "sha256_korpusu": "976d588fe0bfa18e71e565a97e6c95c5f82267a2644486e51e6ef93de6d760dc",
+    "zestaw": "dodatkowy (nasza dziedzina, treści nie publikujemy)"
+   }
+  }
+ },
+ "tokenizery": {
+  "slayer-tokenizer-superbpe-32k": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-32k",
+   "ref": null,
+   "rewizja": "be24624c75d40386197cf46370711cbdf5d6a593",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "08a2489cd97b7768fffa9d076f0075d3f8431e2992211910ff2c8a2504ade96c",
+   "slownik": {
+    "rozmiar": 32732,
+    "bez_dodanych": 32732,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "BPE",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": true,
+    "tokeny_bajtowe_w_slowniku": 110
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 34033,
+     "bajty_na_token": 3.7423,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 134,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 35382,
+     "bajty_na_token": 3.6341,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 32356,
+     "bajty_na_token": 4.1302,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3462,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 25474,
+     "bajty_na_token": 5.041,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 36,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 29348,
+     "bajty_na_token": 4.6574,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 8,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 31802,
+     "bajty_na_token": 4.1131,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 299,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 25024,
+     "bajty_na_token": 5.1416,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 26975,
+     "bajty_na_token": 4.7393,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 29,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 33815,
+     "bajty_na_token": 3.7916,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 30,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 32699,
+     "bajty_na_token": 3.8957,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 208,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 38333,
+     "bajty_na_token": 3.8995,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 40,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 29290,
+     "bajty_na_token": 4.5989,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 28,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 30174,
+     "bajty_na_token": 4.8689,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 9,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 26005,
+     "bajty_na_token": 4.9918,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 14,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 77191,
+     "bajty_na_token": 2.497,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 98,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 37484,
+     "bajty_na_token": 2.1147,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    },
+    "BZP_800": {
+     "bajty": 17529669,
+     "tokeny": 3749239,
+     "bajty_na_token": 4.6755,
+     "roundtrip_dokladny": 793,
+     "roundtrip_po_nfc": 788,
+     "dokumenty": 800,
+     "pierwsza_roznica": {
+      "U+100000->U+FFFD": 5,
+      "U+100001->U+FFFD": 2
+     },
+     "tokeny_bajty": 4665,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 17529879
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "20",
+      "24"
+     ],
+     "liczba_7": [
+      "12",
+      "3",
+      "45",
+      "67"
+     ],
+     "liczba_10": [
+      "12",
+      "3",
+      "45",
+      "6",
+      "78",
+      "90"
+     ],
+     "kwota": [
+      "1",
+      " 23",
+      "4",
+      " 56",
+      "7",
+      ",",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "15",
+      "9"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5",
+      "%"
+     ],
+     "data_iso": [
+      "20",
+      "24",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".01",
+      ".20",
+      "24"
+     ],
+     "telefon": [
+      "+",
+      "48",
+      " 6",
+      "01",
+      " 23",
+      "4",
+      " 56",
+      "7"
+     ],
+     "nip": [
+      "5",
+      "26",
+      "10",
+      "40",
+      "8",
+      "28"
+     ],
+     "kod_pocztowy": [
+      "00",
+      "-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999",
+      " roku",
+      " było",
+      " 36",
+      "5",
+      " dni",
+      "."
+     ],
+     "pangram": [
+      "Z",
+      "aż",
+      "ół",
+      "ć",
+      " gę",
+      "śl",
+      "ą",
+      " ja",
+      "ź",
+      "ń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 1.769,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.884,
+      "4": 2.248,
+      "5": 2.884,
+      "6": 3.364,
+      "7": 3.932,
+      "8": 4.472,
+      "9": 5.056,
+      "10": 5.56,
+      "11": 6.064,
+      "12": 6.64
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.76
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 30174,
+    "tokeny_nfd": 50006,
+    "stosunek_nfd": 1.6573,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 10,
+    "pangram_nfd_tokeny": 26
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 238,
+    "brakujace_bajty": [
+     192,
+     193,
+     238,
+     241,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255
+    ],
+    "czy_wszystkie_256": false,
+    "ma_C_podwojny_newline_C": true
+   }
+  },
+  "slayer-tokenizer-superbpe-64k": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-64k",
+   "ref": null,
+   "rewizja": "913f2a7f147b69c50ca561f5969d69793c2acd81",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "9758987b13bac12eb09e8d1daf55b739783b27a7f78e4b6e8d66a3badd7c5ec5",
+   "slownik": {
+    "rozmiar": 63964,
+    "bez_dodanych": 63964,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "BPE",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": true,
+    "tokeny_bajtowe_w_slowniku": 110
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 30949,
+     "bajty_na_token": 4.1153,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 134,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 32603,
+     "bajty_na_token": 3.9438,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 28799,
+     "bajty_na_token": 4.6404,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2875,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 22168,
+     "bajty_na_token": 5.7928,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 36,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 25979,
+     "bajty_na_token": 5.2614,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 4,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 28305,
+     "bajty_na_token": 4.6213,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 204,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 22179,
+     "bajty_na_token": 5.8011,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 23475,
+     "bajty_na_token": 5.4459,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 23,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 29807,
+     "bajty_na_token": 4.3014,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 28882,
+     "bajty_na_token": 4.4106,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 208,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 33961,
+     "bajty_na_token": 4.4015,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 25723,
+     "bajty_na_token": 5.2367,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 19,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 26194,
+     "bajty_na_token": 5.6087,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 23185,
+     "bajty_na_token": 5.599,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 10,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 59168,
+     "bajty_na_token": 3.2576,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 74,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 29522,
+     "bajty_na_token": 2.6851,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    },
+    "BZP_800": {
+     "bajty": 17529669,
+     "tokeny": 3305217,
+     "bajty_na_token": 5.3036,
+     "roundtrip_dokladny": 793,
+     "roundtrip_po_nfc": 788,
+     "dokumenty": 800,
+     "pierwsza_roznica": {
+      "U+100000->U+FFFD": 5,
+      "U+100001->U+FFFD": 2
+     },
+     "tokeny_bajty": 3280,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 17529879
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "20",
+      "24"
+     ],
+     "liczba_7": [
+      "123",
+      "45",
+      "67"
+     ],
+     "liczba_10": [
+      "123",
+      "45",
+      "6",
+      "78",
+      "90"
+     ],
+     "kwota": [
+      "1",
+      " ",
+      "234",
+      " 56",
+      "7",
+      ",",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5",
+      "%"
+     ],
+     "data_iso": [
+      "20",
+      "24",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".01",
+      ".2024"
+     ],
+     "telefon": [
+      "+",
+      "48",
+      " 6",
+      "01",
+      " ",
+      "234",
+      " 56",
+      "7"
+     ],
+     "nip": [
+      "5",
+      "26",
+      "10",
+      "40",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00",
+      "-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999",
+      " roku",
+      " było",
+      " ",
+      "365",
+      " dni."
+     ],
+     "pangram": [
+      "Z",
+      "aż",
+      "ół",
+      "ć",
+      " gę",
+      "śl",
+      "ą",
+      " ja",
+      "źń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.043,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.48,
+      "4": 2.072,
+      "5": 2.424,
+      "6": 2.944,
+      "7": 3.408,
+      "8": 3.828,
+      "9": 4.336,
+      "10": 4.724,
+      "11": 5.3,
+      "12": 5.66
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.655
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 26194,
+    "tokeny_nfd": 46426,
+    "stosunek_nfd": 1.7724,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 9,
+    "pangram_nfd_tokeny": 26
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 238,
+    "brakujace_bajty": [
+     192,
+     193,
+     238,
+     241,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255
+    ],
+    "czy_wszystkie_256": false,
+    "ma_C_podwojny_newline_C": true
+   }
+  },
+  "slayer-tokenizer-superbpe-128k": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-128k",
+   "ref": null,
+   "rewizja": "e4b2bf8933faba82815570c28606cc3e8cb00255",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "00dfc9e47527817bddc12564ac79167cf27d92df4f31f63cbed4cbe452ee4189",
+   "slownik": {
+    "rozmiar": 131017,
+    "bez_dodanych": 131017,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "BPE",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": true,
+    "tokeny_bajtowe_w_slowniku": 112
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 27337,
+     "bajty_na_token": 4.659,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 28160,
+     "bajty_na_token": 4.5661,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 25191,
+     "bajty_na_token": 5.305,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 1703,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 19797,
+     "bajty_na_token": 6.4865,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 23305,
+     "bajty_na_token": 5.8651,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 25340,
+     "bajty_na_token": 5.162,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 131,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 20165,
+     "bajty_na_token": 6.3805,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 20921,
+     "bajty_na_token": 6.1107,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 26560,
+     "bajty_na_token": 4.8273,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 26196,
+     "bajty_na_token": 4.8628,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 167,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 30910,
+     "bajty_na_token": 4.836,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 22115,
+     "bajty_na_token": 6.091,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 19,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 22931,
+     "bajty_na_token": 6.4068,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 21096,
+     "bajty_na_token": 6.1534,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 50039,
+     "bajty_na_token": 3.8519,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 42,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 23903,
+     "bajty_na_token": 3.3163,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    },
+    "BZP_800": {
+     "bajty": 17529669,
+     "tokeny": 2914565,
+     "bajty_na_token": 6.0145,
+     "roundtrip_dokladny": 793,
+     "roundtrip_po_nfc": 788,
+     "dokumenty": 800,
+     "pierwsza_roznica": {
+      "U+100000->U+FFFD": 5,
+      "U+100001->U+FFFD": 2
+     },
+     "tokeny_bajty": 2636,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 17529879
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "2",
+      "024"
+     ],
+     "liczba_7": [
+      "123",
+      "45",
+      "67"
+     ],
+     "liczba_10": [
+      "123",
+      "45",
+      "67",
+      "890"
+     ],
+     "kwota": [
+      "1 ",
+      "234",
+      " ",
+      "567",
+      ",",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5%"
+     ],
+     "data_iso": [
+      "2",
+      "024",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".01",
+      ".2",
+      "024"
+     ],
+     "telefon": [
+      "+48",
+      " ",
+      "601",
+      " ",
+      "234",
+      " ",
+      "567"
+     ],
+     "nip": [
+      "526",
+      "10",
+      "40",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999",
+      " roku",
+      " było",
+      " 365",
+      " dni."
+     ],
+     "pangram": [
+      "Z",
+      "aż",
+      "ół",
+      "ć",
+      " gę",
+      "ślą",
+      " ja",
+      "źń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.316,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.98,
+      "5": 2.004,
+      "6": 2.532,
+      "7": 2.996,
+      "8": 3.368,
+      "9": 3.856,
+      "10": 4.248,
+      "11": 4.628,
+      "12": 5.06
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.37
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 22931,
+    "tokeny_nfd": 43443,
+    "stosunek_nfd": 1.8945,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 8,
+    "pangram_nfd_tokeny": 25
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 240,
+    "brakujace_bajty": [
+     192,
+     193,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255
+    ],
+    "czy_wszystkie_256": false,
+    "ma_C_podwojny_newline_C": true
+   }
+  },
+  "slayer-tokenizer-superbpe-256k": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/slayer-tokenizer-superbpe-256k",
+   "ref": null,
+   "rewizja": "dd16e2217577b0003d992d698f62608645fd8366",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "8f9279ee3b90629fcb06b47437437785383683b58ed027706cd4e57277755a5d",
+   "slownik": {
+    "rozmiar": 262089,
+    "bez_dodanych": 262089,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "BPE",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": true,
+    "tokeny_bajtowe_w_slowniku": 112
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 25524,
+     "bajty_na_token": 4.9899,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 26057,
+     "bajty_na_token": 4.9346,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 22333,
+     "bajty_na_token": 5.9839,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 954,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 17839,
+     "bajty_na_token": 7.1985,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 21128,
+     "bajty_na_token": 6.4694,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 23070,
+     "bajty_na_token": 5.67,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 74,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 18419,
+     "bajty_na_token": 6.9853,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 18912,
+     "bajty_na_token": 6.7599,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 23951,
+     "bajty_na_token": 5.3531,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 24223,
+     "bajty_na_token": 5.2589,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 156,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 28377,
+     "bajty_na_token": 5.2676,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 19837,
+     "bajty_na_token": 6.7905,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 12,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 20508,
+     "bajty_na_token": 7.1637,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 19294,
+     "bajty_na_token": 6.7282,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 1,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 46873,
+     "bajty_na_token": 4.112,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 26,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 22626,
+     "bajty_na_token": 3.5034,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    },
+    "BZP_800": {
+     "bajty": 17529669,
+     "tokeny": 2665699,
+     "bajty_na_token": 6.576,
+     "roundtrip_dokladny": 793,
+     "roundtrip_po_nfc": 788,
+     "dokumenty": 800,
+     "pierwsza_roznica": {
+      "U+100000->U+FFFD": 5,
+      "U+100001->U+FFFD": 2
+     },
+     "tokeny_bajty": 2478,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 17529879
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "2",
+      "024"
+     ],
+     "liczba_7": [
+      "123",
+      "45",
+      "67"
+     ],
+     "liczba_10": [
+      "123",
+      "45",
+      "67",
+      "890"
+     ],
+     "kwota": [
+      "1 ",
+      "234",
+      " ",
+      "567",
+      ",",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5%"
+     ],
+     "data_iso": [
+      "2",
+      "024",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19.",
+      "01",
+      ".2",
+      "024"
+     ],
+     "telefon": [
+      "+48 ",
+      "601",
+      " ",
+      "234",
+      " ",
+      "567"
+     ],
+     "nip": [
+      "526",
+      "10",
+      "40",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999 roku",
+      " było",
+      " 365",
+      " dni."
+     ],
+     "pangram": [
+      "Z",
+      "aż",
+      "ół",
+      "ć",
+      " gę",
+      "ślą",
+      " ja",
+      "źń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.322,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.972,
+      "5": 2.004,
+      "6": 2.512,
+      "7": 2.988,
+      "8": 3.364,
+      "9": 3.848,
+      "10": 4.232,
+      "11": 4.62,
+      "12": 5.052
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.36
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 20508,
+    "tokeny_nfd": 38541,
+    "stosunek_nfd": 1.8793,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 8,
+    "pangram_nfd_tokeny": 20
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 240,
+    "brakujace_bajty": [
+     192,
+     193,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255
+    ],
+    "czy_wszystkie_256": false,
+    "ma_C_podwojny_newline_C": true
+   }
+  },
+  "HIP-tokenizer": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-tokenizer",
+   "ref": null,
+   "rewizja": "20b448b04f11f442411813a3e5cadf8b9064db55",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "8376a7d7cff8d518ea4e70a2513794b2c1dce0610fee1d1a73d5ca1d4b98d694",
+   "slownik": {
+    "rozmiar": 262089,
+    "bez_dodanych": 262089,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "Unigram",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": null,
+    "tokeny_bajtowe_w_slowniku": 112
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 25293,
+     "bajty_na_token": 5.0355,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 25206,
+     "bajty_na_token": 5.1012,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 21928,
+     "bajty_na_token": 6.0944,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 940,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 17611,
+     "bajty_na_token": 7.2917,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 20759,
+     "bajty_na_token": 6.5844,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 22558,
+     "bajty_na_token": 5.7987,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 73,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 18220,
+     "bajty_na_token": 7.0616,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 18505,
+     "bajty_na_token": 6.9086,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 23353,
+     "bajty_na_token": 5.4902,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 23727,
+     "bajty_na_token": 5.3688,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 156,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 27836,
+     "bajty_na_token": 5.37,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 1,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 19447,
+     "bajty_na_token": 6.9267,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 12,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 20236,
+     "bajty_na_token": 7.26,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 19034,
+     "bajty_na_token": 6.8201,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 45626,
+     "bajty_na_token": 4.2244,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 26,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 22222,
+     "bajty_na_token": 3.5671,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "2",
+      "024"
+     ],
+     "liczba_7": [
+      "1",
+      "234",
+      "567"
+     ],
+     "liczba_10": [
+      "1",
+      "234",
+      "567",
+      "890"
+     ],
+     "kwota": [
+      "1 ",
+      "234",
+      " 5",
+      "67,",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5%"
+     ],
+     "data_iso": [
+      "2",
+      "024",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".0",
+      "1.2",
+      "024"
+     ],
+     "telefon": [
+      "+48",
+      " 60",
+      "1 ",
+      "234",
+      " ",
+      "567"
+     ],
+     "nip": [
+      "5",
+      "261",
+      "040",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999 roku",
+      " było",
+      " 365",
+      " dni."
+     ],
+     "pangram": [
+      "Za",
+      "żół",
+      "ć",
+      " gę",
+      "ślą",
+      " ",
+      "jaźń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.418,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.276,
+      "3": 1.316,
+      "4": 1.972,
+      "5": 2.228,
+      "6": 2.288,
+      "7": 2.976,
+      "8": 3.308,
+      "9": 3.32,
+      "10": 3.952,
+      "11": 4.296,
+      "12": 4.328
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.355
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 20236,
+    "tokeny_nfd": 38107,
+    "stosunek_nfd": 1.8831,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 7,
+    "pangram_nfd_tokeny": 20
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 240,
+    "brakujace_bajty": [
+     192,
+     193,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255
+    ],
+    "czy_wszystkie_256": false,
+    "ma_C_podwojny_newline_C": true
+   },
+   "bzp_blad_kodowania": {
+    "blad_pelnego_pomiaru": "Exception: Encountered an unknown token but `unk_id` is missing",
+    "dokumenty_BZP_z_bledem_kodowania": 7,
+    "indeksy_dokumentow_BZP": [
+     130,
+     435,
+     598,
+     625,
+     686,
+     740,
+     778
+    ],
+    "dokumenty_BZP": 800,
+    "pomiar_bez": "BZP_800"
+   }
+  },
+  "HIP-tokenizer-128k": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-tokenizer-128k",
+   "ref": null,
+   "rewizja": "7b7615c8afb7117d6369a7ab37e8f754c00eb50e",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "92430158af9403120812a9e3edb1c2347e4ed09f31591b3afceb67b26739aff8",
+   "slownik": {
+    "rozmiar": 131017,
+    "bez_dodanych": 131017,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "Unigram",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": null,
+    "tokeny_bajtowe_w_slowniku": 112
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 27062,
+     "bajty_na_token": 4.7063,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 27377,
+     "bajty_na_token": 4.6967,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 24648,
+     "bajty_na_token": 5.4219,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 1691,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 19468,
+     "bajty_na_token": 6.5962,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 22764,
+     "bajty_na_token": 6.0044,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 24736,
+     "bajty_na_token": 5.2881,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 124,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 19886,
+     "bajty_na_token": 6.47,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 20513,
+     "bajty_na_token": 6.2323,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 25790,
+     "bajty_na_token": 4.9714,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 25615,
+     "bajty_na_token": 4.9731,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 167,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 30151,
+     "bajty_na_token": 4.9577,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 21698,
+     "bajty_na_token": 6.2081,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 19,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 22530,
+     "bajty_na_token": 6.5208,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 20774,
+     "bajty_na_token": 6.2488,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 5,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 48643,
+     "bajty_na_token": 3.9624,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 42,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 23445,
+     "bajty_na_token": 3.3811,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "2",
+      "024"
+     ],
+     "liczba_7": [
+      "1",
+      "234",
+      "567"
+     ],
+     "liczba_10": [
+      "1",
+      "234",
+      "567",
+      "890"
+     ],
+     "kwota": [
+      "1 ",
+      "234",
+      " 56",
+      "7,",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5%"
+     ],
+     "data_iso": [
+      "2",
+      "024",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".0",
+      "1.2",
+      "024"
+     ],
+     "telefon": [
+      "+48",
+      " 60",
+      "1 ",
+      "234",
+      " ",
+      "567"
+     ],
+     "nip": [
+      "5",
+      "261",
+      "040",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999",
+      " roku",
+      " było",
+      " 365",
+      " dni."
+     ],
+     "pangram": [
+      "Za",
+      "żół",
+      "ć",
+      " gę",
+      "ślą",
+      " ja",
+      "źń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.607,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.98,
+      "5": 2.0,
+      "6": 2.0,
+      "7": 2.988,
+      "8": 3.0,
+      "9": 3.0,
+      "10": 3.956,
+      "11": 4.0,
+      "12": 4.0
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.365
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 22530,
+    "tokeny_nfd": 42904,
+    "stosunek_nfd": 1.9043,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 7,
+    "pangram_nfd_tokeny": 25
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 240,
+    "brakujace_bajty": [
+     192,
+     193,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255
+    ],
+    "czy_wszystkie_256": false,
+    "ma_C_podwojny_newline_C": true
+   },
+   "bzp_blad_kodowania": {
+    "blad_pelnego_pomiaru": "Exception: Encountered an unknown token but `unk_id` is missing",
+    "dokumenty_BZP_z_bledem_kodowania": 7,
+    "indeksy_dokumentow_BZP": [
+     130,
+     435,
+     598,
+     625,
+     686,
+     740,
+     778
+    ],
+    "dokumenty_BZP": 800,
+    "pomiar_bez": "BZP_800"
+   }
+  },
+  "HIP-BEAT": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-BEAT",
+   "ref": null,
+   "rewizja": "bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "32303b4d21c26bf38b9ca3ea044c5ba0b58e4b0a3547eb479287ed51302d3fa7",
+   "slownik": {
+    "rozmiar": 131072,
+    "bez_dodanych": 131072,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "Unigram",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": null,
+    "tokeny_bajtowe_w_slowniku": 128
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 27447,
+     "bajty_na_token": 4.6403,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 28628,
+     "bajty_na_token": 4.4914,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 25287,
+     "bajty_na_token": 5.2848,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2279,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 20286,
+     "bajty_na_token": 6.3302,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 4,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 23251,
+     "bajty_na_token": 5.8787,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 24727,
+     "bajty_na_token": 5.29,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 101,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 20415,
+     "bajty_na_token": 6.3024,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 20931,
+     "bajty_na_token": 6.1078,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 9,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 24903,
+     "bajty_na_token": 5.1485,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 25835,
+     "bajty_na_token": 4.9308,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 176,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 30959,
+     "bajty_na_token": 4.8283,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 8,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 23337,
+     "bajty_na_token": 5.7721,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 19,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 22919,
+     "bajty_na_token": 6.4101,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 21256,
+     "bajty_na_token": 6.1071,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 8,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 52619,
+     "bajty_na_token": 3.663,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 34,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 26078,
+     "bajty_na_token": 3.0397,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    },
+    "BZP_800": {
+     "bajty": 17529669,
+     "tokeny": 3095068,
+     "bajty_na_token": 5.6637,
+     "roundtrip_dokladny": 800,
+     "roundtrip_po_nfc": 795,
+     "dokumenty": 800,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2814,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 17529669
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "2",
+      "024"
+     ],
+     "liczba_7": [
+      "1",
+      "234",
+      "567"
+     ],
+     "liczba_10": [
+      "1",
+      "234",
+      "567",
+      "890"
+     ],
+     "kwota": [
+      "1 ",
+      "234",
+      " 5",
+      "67,",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5%"
+     ],
+     "data_iso": [
+      "2",
+      "024",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".0",
+      "1.2",
+      "024"
+     ],
+     "telefon": [
+      "+",
+      "48",
+      " 60",
+      "1 ",
+      "234",
+      " ",
+      "567"
+     ],
+     "nip": [
+      "5",
+      "261",
+      "040",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999 roku",
+      " było",
+      " 365",
+      " dni."
+     ],
+     "pangram": [
+      "Za",
+      "żół",
+      "ć",
+      " gę",
+      "ślą",
+      " j",
+      "aź",
+      "ń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.417,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.276,
+      "3": 1.316,
+      "4": 1.972,
+      "5": 2.228,
+      "6": 2.288,
+      "7": 2.976,
+      "8": 3.308,
+      "9": 3.32,
+      "10": 3.956,
+      "11": 4.296,
+      "12": 4.332
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.36
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 22919,
+    "tokeny_nfd": 40161,
+    "stosunek_nfd": 1.7523,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 8,
+    "pangram_nfd_tokeny": 21
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 256,
+    "brakujace_bajty": [],
+    "czy_wszystkie_256": true,
+    "ma_C_podwojny_newline_C": true
+   }
+  },
+  "HIP-BEAT-256k": {
+   "autor": "PiotrSty (Hipek)",
+   "pr": 39,
+   "rola": "HF PiotrSty (zgloszenie konkursowe)",
+   "zrodlo": "hf",
+   "repo": "PiotrSty/HIP-BEAT-256k",
+   "ref": null,
+   "rewizja": "4a9e511ca9960bd73f08b22b7b5649d84f804368",
+   "rewizja_zrodlo": "leaderboard.json",
+   "sciezka": "tokenizer.json",
+   "sha256": "0cd799d761e147c4bbda524c31212f215b4640cabdfad11d3b2fef361814a63c",
+   "slownik": {
+    "rozmiar": 262144,
+    "bez_dodanych": 262144,
+    "tokeny_dodane": 0,
+    "tokeny_specjalne": 0,
+    "model": "Unigram",
+    "normalizacja": "brak",
+    "unk_token": null,
+    "byte_fallback": null,
+    "tokeny_bajtowe_w_slowniku": 128
+   },
+   "korpusy": {
+    "PL_dynaword_dziennik_ustaw": {
+     "bajty": 127363,
+     "tokeny": 24938,
+     "bajty_na_token": 5.1072,
+     "roundtrip_dokladny": 13,
+     "roundtrip_po_nfc": 13,
+     "dokumenty": 13,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127363
+    },
+    "PL_dynaword_eurlex": {
+     "bajty": 128581,
+     "tokeny": 25055,
+     "bajty_na_token": 5.1319,
+     "roundtrip_dokladny": 31,
+     "roundtrip_po_nfc": 31,
+     "dokumenty": 31,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128581
+    },
+    "PL_dynaword_global_voices": {
+     "bajty": 133638,
+     "tokeny": 22099,
+     "bajty_na_token": 6.0472,
+     "roundtrip_dokladny": 24,
+     "roundtrip_po_nfc": 24,
+     "dokumenty": 24,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 888,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 133638
+    },
+    "PL_dynaword_govpl": {
+     "bajty": 128414,
+     "tokeny": 17782,
+     "bajty_na_token": 7.2216,
+     "roundtrip_dokladny": 48,
+     "roundtrip_po_nfc": 48,
+     "dokumenty": 48,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 8,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128414
+    },
+    "PL_dynaword_parliamentary": {
+     "bajty": 136685,
+     "tokeny": 20951,
+     "bajty_na_token": 6.524,
+     "roundtrip_dokladny": 7,
+     "roundtrip_po_nfc": 7,
+     "dokumenty": 7,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 136685
+    },
+    "PL_dynaword_plwiki_talk": {
+     "bajty": 130806,
+     "tokeny": 22557,
+     "bajty_na_token": 5.7989,
+     "roundtrip_dokladny": 22,
+     "roundtrip_po_nfc": 22,
+     "dokumenty": 22,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 128,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 130806
+    },
+    "PL_dynaword_sejm_committee_transcripts": {
+     "bajty": 128663,
+     "tokeny": 18171,
+     "bajty_na_token": 7.0807,
+     "roundtrip_dokladny": 204,
+     "roundtrip_po_nfc": 204,
+     "dokumenty": 204,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128663
+    },
+    "PL_dynaword_wikinews": {
+     "bajty": 127843,
+     "tokeny": 18685,
+     "bajty_na_token": 6.842,
+     "roundtrip_dokladny": 87,
+     "roundtrip_po_nfc": 87,
+     "dokumenty": 87,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 9,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127843
+    },
+    "PL_dynaword_wikipedia": {
+     "bajty": 128213,
+     "tokeny": 23764,
+     "bajty_na_token": 5.3953,
+     "roundtrip_dokladny": 129,
+     "roundtrip_po_nfc": 129,
+     "dokumenty": 129,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 128213
+    },
+    "PL_dynaword_biblioteka_nauki": {
+     "bajty": 127386,
+     "tokeny": 23868,
+     "bajty_na_token": 5.3371,
+     "roundtrip_dokladny": 6,
+     "roundtrip_po_nfc": 6,
+     "dokumenty": 6,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 177,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 127386
+    },
+    "PL_dynaword_wolne_lektury": {
+     "bajty": 149480,
+     "tokeny": 27961,
+     "bajty_na_token": 5.346,
+     "roundtrip_dokladny": 35,
+     "roundtrip_po_nfc": 35,
+     "dokumenty": 35,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 3,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 149480
+    },
+    "PL_dynaword_ted_pl": {
+     "bajty": 134703,
+     "tokeny": 19670,
+     "bajty_na_token": 6.8481,
+     "roundtrip_dokladny": 38,
+     "roundtrip_po_nfc": 38,
+     "dokumenty": 38,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 18,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 134703
+    },
+    "PL_sib200": {
+     "bajty": 146914,
+     "tokeny": 20417,
+     "bajty_na_token": 7.1957,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 146914
+    },
+    "EN_sib200": {
+     "bajty": 129813,
+     "tokeny": 18733,
+     "bajty_na_token": 6.9296,
+     "roundtrip_dokladny": 1004,
+     "roundtrip_po_nfc": 1004,
+     "dokumenty": 1004,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 6,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 129813
+    },
+    "KOD_python": {
+     "bajty": 192744,
+     "tokeny": 44625,
+     "bajty_na_token": 4.3192,
+     "roundtrip_dokladny": 12,
+     "roundtrip_po_nfc": 12,
+     "dokumenty": 12,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 36,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 192744
+    },
+    "KOD_c": {
+     "bajty": 79269,
+     "tokeny": 21685,
+     "bajty_na_token": 3.6555,
+     "roundtrip_dokladny": 4,
+     "roundtrip_po_nfc": 4,
+     "dokumenty": 4,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 0,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 79269
+    },
+    "BZP_800": {
+     "bajty": 17529669,
+     "tokeny": 2635785,
+     "bajty_na_token": 6.6506,
+     "roundtrip_dokladny": 800,
+     "roundtrip_po_nfc": 795,
+     "dokumenty": 800,
+     "pierwsza_roznica": {},
+     "tokeny_bajty": 2968,
+     "tokeny_unk": 0,
+     "bajty_po_decode": 17529669
+    }
+   },
+   "cyfry": {
+    "proby": {
+     "liczba_4": [
+      "2",
+      "024"
+     ],
+     "liczba_7": [
+      "1",
+      "234",
+      "567"
+     ],
+     "liczba_10": [
+      "1",
+      "234",
+      "567",
+      "890"
+     ],
+     "kwota": [
+      "1",
+      " 234",
+      " 5",
+      "67,",
+      "89",
+      " zł"
+     ],
+     "ulamek_pl": [
+      "3,",
+      "14",
+      "159"
+     ],
+     "ulamek_en": [
+      "0.",
+      "001"
+     ],
+     "procent": [
+      "12",
+      ",5%"
+     ],
+     "data_iso": [
+      "2",
+      "024",
+      "-01",
+      "-19"
+     ],
+     "data_pl": [
+      "19",
+      ".0",
+      "1.2",
+      "024"
+     ],
+     "telefon": [
+      "+48",
+      " 601",
+      " 234",
+      " ",
+      "567"
+     ],
+     "nip": [
+      "5",
+      "261",
+      "040",
+      "828"
+     ],
+     "kod_pocztowy": [
+      "00-",
+      "950"
+     ],
+     "rok_w_zdaniu": [
+      "W",
+      " 1999 roku",
+      " było",
+      " 365",
+      " dni."
+     ],
+     "pangram": [
+      "Za",
+      "żół",
+      "ć",
+      " gę",
+      "ślą",
+      " j",
+      "aź",
+      "ń"
+     ]
+    },
+    "losowe_3000": {
+     "cyfr_na_token": 2.358,
+     "srednio_tokenow_wg_dlugosci": {
+      "1": 1.0,
+      "2": 1.368,
+      "3": 1.424,
+      "4": 1.98,
+      "5": 2.34,
+      "6": 2.408,
+      "7": 2.976,
+      "8": 3.4,
+      "9": 3.432,
+      "10": 3.948,
+      "11": 4.4,
+      "12": 4.404
+     }
+    },
+    "lata_1900_2099": {
+     "min": 1,
+     "max": 2,
+     "srednio": 1.35
+    }
+   },
+   "nfd": {
+    "korpus": "PL_sib200",
+    "dokumenty": 1004,
+    "dokumenty_nie_nfc_w_oryginale": 0,
+    "tokeny_oryginal": 20417,
+    "tokeny_nfd": 40763,
+    "stosunek_nfd": 1.9965,
+    "decode_zwraca_nfd": 1004,
+    "decode_zwraca_nfc": 17,
+    "pangram_nfc_tokeny": 8,
+    "pangram_nfd_tokeny": 26
+   },
+   "tokeny_bajtowe_256": {
+    "obecne_jako_pojedyncze": 256,
+    "brakujace_bajty": [],
+    "czy_wszystkie_256": true,
+    "ma_C_podwojny_newline_C": true
+   }
+  }
+ },
+ "niezmierzone": {}
+}

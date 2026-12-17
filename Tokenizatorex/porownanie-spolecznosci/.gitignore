@@ -1,0 +1,5 @@
+# pliki tokenizerów innych autorów i teksty testowe nie są częścią repo (patrz zrodla.json / teksty.json)
+tokenizery/
+teksty/
+__pycache__/
+*.log
