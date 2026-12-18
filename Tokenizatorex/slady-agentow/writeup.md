@@ -1,9 +1,9 @@
-# Tokenizery na prawdziwych śladach pracy agentów
+# Tokenizery na śladach pracy agentów (119 sesji z prawdziwej pracy + 200 z benchmarku)
 
 Publiczna tablica tokenizerów mierzy teksty ogólne i syntetyczne czaty.
-Tu zmierzyliśmy 81 tokenizerów na prawdziwych śladach pracy agentów:
-polskich poleceniach, kodzie, JSON-ie wywołań narzędzi, wynikach narzędzi,
-logach i ścieżkach plików.
+Tu zmierzyliśmy 81 tokenizerów na śladach pracy agentów: 119 sesji z naszej
+prawdziwej pracy (polskie polecenia, kod, JSON wywołań, wyniki narzędzi, ścieżki)
+i 200 sesji z benchmarku Claw-Eval wygenerowanych przez jeden model.
 
 Wynik główny jest prosty. Kolejność z tablicy częściowo przewiduje kolejność
 na śladach. Gdy liczymy wszystkie bajty razem, najlepiej w klasie 32K (rho Spearmana
@@ -412,7 +412,7 @@ Zastrzeżenia:
   przy krótkim treningu wynik o 0,8% lepszy w mierze uwzględniającej koszt użycia modelu
   ([„SuperBPE w projekcie Marin”](https://huggingface.co/blog/cpral/superbpe-w-projekcie-marin-czy-mniej-tokenw-oznacz),
   17.12.2026; [opis eksperymentu](https://github.com/marin-community/marin/pull/6916)).
-  Nasze wyniki mówią, ile tekstu mieści się w tokenach na prawdziwych śladach,
+  Nasze wyniki mówią, ile tekstu mieści się w tokenach na śladach,
   a nie który tokenizer da lepszy model.
 - Zbiór ma 319 sesji i 12,6 MB tekstu zamiast celu 50 MB.
 - 200 sesji to angielskie benchmarki (EN-BENCH), mimo że to tylko 28,6% bajtów.

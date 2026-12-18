@@ -14,7 +14,7 @@ Nie publikujemy żadnych danych źródłowych; wszystkie publikowane pliki to na
 | Wyniki tablicy Slayer of Tokenizers | według repozytorium Space | porównanie miejsc, rewizja `dd45860d97b7c4c1ed0d4842c23ada51ecee4b1f` | [SlayerLab/slayer-of-tokenizers-leaderboard](https://huggingface.co/spaces/SlayerLab/slayer-of-tokenizers-leaderboard) |
 | Wpis o SuperBPE w projekcie Marin | prawa autora wpisu | tylko odnośnik i liczby | [wpis](https://huggingface.co/blog/cpral/superbpe-w-projekcie-marin-czy-mniej-tokenw-oznacz) |
 
-Data zrzutu Wikipedii jest nieustalona. Plik próbki pochodzi z 1.11.2026 lub wcześniej,
+Data zrzutu Wikipedii jest nieustalona; wersja zrzutu: nie później niż 1.11.2026 (SlayerLab/polish-dynaword). Plik próbki pochodzi z 1.11.2026 lub wcześniej,
 a jego suma SHA-256 jest w `wyniki/strona_bajty.json`.
 
 Repozytorium nie ma pliku LICENSE. Apache-2.0 dotyczy tylko tego folderu.
