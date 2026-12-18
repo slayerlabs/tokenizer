@@ -1,0 +1,16 @@
+{
+ "name": "slayer",
+ "repo": "SlayerLab/Slayer1B-1.10-Instruct-30.11",
+ "revision": "53d5fc64c7ef304c458d45a697c5287c939d22b6",
+ "template": "chatfmt.py (rendered by render_slayer)",
+ "upstream_sha256": {
+  "chatfmt.py": "cdde2be3bcc7e87ac529395dac914ffeb5d1f1b8ec6aaeede824e28751919ef2",
+  "tokenizer.json": "0640d3bd3674d7a6e59c540d945a2ad275a12e1bcaeb6007c37a90751f9815dd"
+ },
+ "bos_token": null,
+ "special_tokens": [
+  "<|endoftext|>",
+  "<|im_end|>",
+  "<|im_start|>"
+ ]
+}
