@@ -1,0 +1,4292 @@
+{
+  "space": {
+    "repo": "SlayerLab/slayer-of-tokenizers-leaderboard",
+    "rewizja_przypieta": "dd45860d97b7c4c1ed0d4842c23ada51ecee4b1f",
+    "leaderboard_plik_w_repo": "data/leaderboard.json",
+    "liczba_wpisow_w_tablicy": 72
+  },
+  "definicja_czy_nasz": "true tylko dla rodziny TOKENIZATOREX",
+  "definicja_klasy_dodatkowych": "z rozmiaru slownika pasmami tablicy: 32K=30000-34000, 64K=60000-68000, 128K=120000-136000, 256K=240000-272000, inaczej poza",
+  "podsumowanie": {
+    "leaderboard_gotowe": 70,
+    "leaderboard_braki": 2,
+    "dodatkowe_gotowe": 11,
+    "dodatkowe_braki": 0,
+    "duplikaty_pominiete": 16
+  },
+  "tokenizery": [
+    {
+      "nazwa": "Qwen3.5-2B",
+      "nazwa_tabeli": "Qwen/Qwen3.5-2B",
+      "repo": "Qwen/Qwen3.5-2B",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "999a2ddafcec60286030230c4f65362d5ed736d9",
+      "revision": "999a2ddafcec60286030230c4f65362d5ed736d9",
+      "measured_revision": "999a2ddafcec60286030230c4f65362d5ed736d9",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 248070,
+      "vocab_size": 248070,
+      "rozmiar_slownika_z_tablicy": 248070,
+      "rozmiar_slownika_wczytany": 248044,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\Qwen3.5-2B\\config.json",
+          "sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+          "rozmiar_bajtow": 2908
+        },
+        {
+          "plik_w_repo": "merges.txt",
+          "hf_cache": "hf_cache\\Qwen3.5-2B\\merges.txt",
+          "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+          "rozmiar_bajtow": 3353259
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\Qwen3.5-2B\\tokenizer.json",
+          "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+          "rozmiar_bajtow": 12807982
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\Qwen3.5-2B\\tokenizer_config.json",
+          "sha256": "aefe82b6d1bfb01fcb2a889986fb99e4cec84ee84327116887d883d0b9e7f1e6",
+          "rozmiar_bajtow": 15602
+        },
+        {
+          "plik_w_repo": "vocab.json",
+          "hf_cache": "hf_cache\\Qwen3.5-2B\\vocab.json",
+          "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+          "rozmiar_bajtow": 6722759
+        }
+      ],
+      "glowny_plik_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 3.60063515492358,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizers:polish_bpe_32k",
+      "nazwa_tabeli": "SlayerLab/tokenizers · polish_bpe_32k",
+      "repo": "SlayerLab/tokenizers",
+      "repo_type": "dataset",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "14fb526e8f67338e6647802b4a0693f824a41f27",
+      "revision": "14fb526e8f67338e6647802b4a0693f824a41f27",
+      "measured_revision": "14fb526e8f67338e6647802b4a0693f824a41f27",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32768,
+      "vocab_size": 32768,
+      "rozmiar_slownika_z_tablicy": 32768,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [],
+      "glowny_plik_sha256": null,
+      "sposob_wczytania": null,
+      "czy_ma_normalizacje": null,
+      "czy_nasz": false,
+      "baseline": 3.1438008779764077,
+      "baseline_z_n_zbiorow": 11,
+      "status": "brak",
+      "powod_braku": "brak pliku z listy dozwolonych w repozytorium w przypietej rewizji (tokenizer wystepuje tam tylko jako wiersz tabeli parquet, kolumna tokenizer_json — pliku tokenizer.json brak)"
+    },
+    {
+      "nazwa": "tokenizers:GollemTokenizer-49152",
+      "nazwa_tabeli": "SlayerLab/tokenizers · GollemTokenizer",
+      "repo": "SlayerLab/tokenizers",
+      "repo_type": "dataset",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "2cef0e19d63172cc0ae2b02f81073300cb798fb6",
+      "revision": "2cef0e19d63172cc0ae2b02f81073300cb798fb6",
+      "measured_revision": "2cef0e19d63172cc0ae2b02f81073300cb798fb6",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 49152,
+      "vocab_size": 49152,
+      "rozmiar_slownika_z_tablicy": 49152,
+      "rozmiar_slownika_wczytany": 49152,
+      "pliki": [
+        {
+          "plik_w_repo": "GollemTokenizer/49152/tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizers_GollemTokenizer-49152\\GollemTokenizer\\49152\\tokenizer.json",
+          "sha256": "cfa7178d8f85e00460aeaf0bd9901cf5f2e2b6da8bebd08ea805f99c059593ca",
+          "rozmiar_bajtow": 3474793
+        }
+      ],
+      "glowny_plik_sha256": "cfa7178d8f85e00460aeaf0bd9901cf5f2e2b6da8bebd08ea805f99c059593ca",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.0238232337399094,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "LFM3-1.7B",
+      "nazwa_tabeli": "LiquidAI/LFM3-1.7B",
+      "repo": "LiquidAI/LFM3-1.7B",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd",
+      "revision": "40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd",
+      "measured_revision": "40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 125033,
+      "vocab_size": 125033,
+      "rozmiar_slownika_z_tablicy": 125033,
+      "rozmiar_slownika_wczytany": 124893,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\LFM3-1.7B\\config.json",
+          "sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+          "rozmiar_bajtow": 1454
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\LFM3-1.7B\\special_tokens_map.json",
+          "sha256": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+          "rozmiar_bajtow": 92
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\LFM3-1.7B\\tokenizer.json",
+          "sha256": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+          "rozmiar_bajtow": 17908635
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\LFM3-1.7B\\tokenizer_config.json",
+          "sha256": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+          "rozmiar_bajtow": 1545
+        }
+      ],
+      "glowny_plik_sha256": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.64236729835458,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "gemma-4-E2B-it",
+      "nazwa_tabeli": "google/gemma-4-E2B-it",
+      "repo": "google/gemma-4-E2B-it",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "measured_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 262144,
+      "vocab_size": 262144,
+      "rozmiar_slownika_z_tablicy": 262144,
+      "rozmiar_slownika_wczytany": 262144,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\gemma-4-E2B-it\\config.json",
+          "sha256": "1b28f3d2c3100f6c594754b81107428bd7b822a7f48272ca681dae9d2ec38330",
+          "rozmiar_bajtow": 4954
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\gemma-4-E2B-it\\tokenizer.json",
+          "sha256": "ab26b2add729e6f645bd869f228f14190a06615538f3be6f7786f33d13d78ad2",
+          "rozmiar_bajtow": 32155733
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\gemma-4-E2B-it\\tokenizer_config.json",
+          "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+          "rozmiar_bajtow": 3082
+        }
+      ],
+      "glowny_plik_sha256": "ab26b2add729e6f645bd869f228f14190a06615538f3be6f7786f33d13d78ad2",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 3.571458009850284,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "Slayer1B-1.10-Instruct-08.12",
+      "nazwa_tabeli": "SlayerLab/Slayer1B-1.10-Instruct-08.12",
+      "repo": "SlayerLab/Slayer1B-1.10-Instruct-08.12",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "6b449e9a182138eb0f6c62a73adada715ee4d644",
+      "revision": "6b449e9a182138eb0f6c62a73adada715ee4d644",
+      "measured_revision": "6b449e9a182138eb0f6c62a73adada715ee4d644",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32768,
+      "vocab_size": 32768,
+      "rozmiar_slownika_z_tablicy": 32768,
+      "rozmiar_slownika_wczytany": 32768,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\Slayer1B-1.10-Instruct-08.12\\config.json",
+          "sha256": "418dbc1eeda80ecd9eacd686d6873248b9a8ea80389fbd4be8c1860244fae15a",
+          "rozmiar_bajtow": 1001
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\Slayer1B-1.10-Instruct-08.12\\tokenizer.json",
+          "sha256": "0640d3bd3674d7a6e59c540d945a2ad275a12e1bcaeb6007c37a90751f9815dd",
+          "rozmiar_bajtow": 2344585
+        }
+      ],
+      "glowny_plik_sha256": "0640d3bd3674d7a6e59c540d945a2ad275a12e1bcaeb6007c37a90751f9815dd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.503430011256027,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v9.1-64k",
+      "nazwa_tabeli": "SlayerLab/slayer-tokenizer-v9.1-64k",
+      "repo": "SlayerLab/slayer-tokenizer-v9.1-64k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "80ad42c77e6eb6e70dbbc487bd4f5f60f40d0a77",
+      "revision": "80ad42c77e6eb6e70dbbc487bd4f5f60f40d0a77",
+      "measured_revision": "80ad42c77e6eb6e70dbbc487bd4f5f60f40d0a77",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.1-64k\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.1-64k\\tokenizer.json",
+          "sha256": "1088a8609d6b16e5399ab99ae79c907c8408db9958558ef7c11200c90ade224d",
+          "rozmiar_bajtow": 4792546
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.1-64k\\tokenizer_config.json",
+          "sha256": "6b4ab94763136b904762f194de3645a1e6cac446712a3d54d2bf6ded648b2297",
+          "rozmiar_bajtow": 277
+        }
+      ],
+      "glowny_plik_sha256": "1088a8609d6b16e5399ab99ae79c907c8408db9958558ef7c11200c90ade224d",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.157701439593563,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v9.1-128k",
+      "nazwa_tabeli": "SlayerLab/slayer-tokenizer-v9.1-128k",
+      "repo": "SlayerLab/slayer-tokenizer-v9.1-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "4bc40642d62d02d486d62ec102cffafa0f95c17f",
+      "revision": "4bc40642d62d02d486d62ec102cffafa0f95c17f",
+      "measured_revision": "4bc40642d62d02d486d62ec102cffafa0f95c17f",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.1-128k\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.1-128k\\tokenizer.json",
+          "sha256": "e2637af23648144a486cf602cff3c8ea6ebc22cdfd5b2e78021afe72f03ae04b",
+          "rozmiar_bajtow": 9817041
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.1-128k\\tokenizer_config.json",
+          "sha256": "6b4ab94763136b904762f194de3645a1e6cac446712a3d54d2bf6ded648b2297",
+          "rozmiar_bajtow": 277
+        }
+      ],
+      "glowny_plik_sha256": "e2637af23648144a486cf602cff3c8ea6ebc22cdfd5b2e78021afe72f03ae04b",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.606390105276826,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-v3-128k",
+      "nazwa_tabeli": "SlayerLab/pOnczek-v3-128k",
+      "repo": "SlayerLab/pOnczek-v3-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "2028f9acb0359139e1871d420a0094f68fcea73d",
+      "revision": "2028f9acb0359139e1871d420a0094f68fcea73d",
+      "measured_revision": "2028f9acb0359139e1871d420a0094f68fcea73d",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 130816,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\pOnczek-v3-128k\\special_tokens_map.json",
+          "sha256": "333f5da4976ed36cc13ee8526a4787dd98fa5856d0301f0bfd0a0c0c688a5853",
+          "rozmiar_bajtow": 507
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\pOnczek-v3-128k\\tokenizer.json",
+          "sha256": "52213d0cdacbd03244ebdcb806cdb92c63544e573a5372870f1c104b38cee75f",
+          "rozmiar_bajtow": 5117185
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\pOnczek-v3-128k\\tokenizer_config.json",
+          "sha256": "5cf6b01fe1c03c86ca2dfbf1405ec55b378182795289453f2cb5f2c8fbf411ed",
+          "rozmiar_bajtow": 261
+        }
+      ],
+      "glowny_plik_sha256": "52213d0cdacbd03244ebdcb806cdb92c63544e573a5372870f1c104b38cee75f",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.789795728425869,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v9.2-64k",
+      "nazwa_tabeli": "SlayerLab/slayer-tokenizer-v9.2-64k",
+      "repo": "SlayerLab/slayer-tokenizer-v9.2-64k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "577d29b0818c507c0cb90484f2dbb0c0cedb98bd",
+      "revision": "577d29b0818c507c0cb90484f2dbb0c0cedb98bd",
+      "measured_revision": "577d29b0818c507c0cb90484f2dbb0c0cedb98bd",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.2-64k\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.2-64k\\tokenizer.json",
+          "sha256": "d5dd92cf592ed26e9cc16a6a707077d010bde59e5164460c7a6adca909f7699e",
+          "rozmiar_bajtow": 4796769
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v9.2-64k\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "d5dd92cf592ed26e9cc16a6a707077d010bde59e5164460c7a6adca909f7699e",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 4.204433236534332,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "indor-tokenizer-128k-v2",
+      "nazwa_tabeli": "kurcontko/indor-tokenizer-128k-v2",
+      "repo": "kurcontko/indor-tokenizer-128k-v2",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "db607a6f2ff5cc65ab26f1352d5fe7c0dbc19352",
+      "revision": "db607a6f2ff5cc65ab26f1352d5fe7c0dbc19352",
+      "measured_revision": "db607a6f2ff5cc65ab26f1352d5fe7c0dbc19352",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [],
+      "glowny_plik_sha256": null,
+      "sposob_wczytania": null,
+      "czy_ma_normalizacje": null,
+      "czy_nasz": false,
+      "baseline": 4.658573951853503,
+      "baseline_z_n_zbiorow": 11,
+      "status": "brak",
+      "powod_braku": "API repo: http_404"
+    },
+    {
+      "nazwa": "bielik-7b-v0.1",
+      "nazwa_tabeli": "Bielik 7B v0.1",
+      "repo": "speakleash/Bielik-7B-v0.1",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "d9f2646dce4c974b7a5b0f86876e01fae8122f77",
+      "revision": "d9f2646dce4c974b7a5b0f86876e01fae8122f77",
+      "measured_revision": "d9f2646dce4c974b7a5b0f86876e01fae8122f77",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\bielik-7b-v0.1\\config.json",
+          "sha256": "062753baec3f3ef06317ac05ba578bcdf8edb2aa8c85117afd82d4aef20ad861",
+          "rozmiar_bajtow": 593
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\bielik-7b-v0.1\\special_tokens_map.json",
+          "sha256": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+          "rozmiar_bajtow": 72
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\bielik-7b-v0.1\\tokenizer.json",
+          "sha256": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+          "rozmiar_bajtow": 1795303
+        },
+        {
+          "plik_w_repo": "tokenizer.model",
+          "hf_cache": "hf_cache\\bielik-7b-v0.1\\tokenizer.model",
+          "sha256": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+          "rozmiar_bajtow": 493443
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\bielik-7b-v0.1\\tokenizer_config.json",
+          "sha256": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b",
+          "rozmiar_bajtow": 967
+        }
+      ],
+      "glowny_plik_sha256": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 2.942346428175499,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "bielik-11b-v2.3",
+      "nazwa_tabeli": "Bielik 11B v2.3",
+      "repo": "speakleash/Bielik-11B-v2.3-Instruct",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "fc80e83e8ea8e6c92e8b07448841f42ec0e0e690",
+      "revision": "fc80e83e8ea8e6c92e8b07448841f42ec0e0e690",
+      "measured_revision": "fc80e83e8ea8e6c92e8b07448841f42ec0e0e690",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32128,
+      "vocab_size": 32128,
+      "rozmiar_slownika_z_tablicy": 32128,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.3\\config.json",
+          "sha256": "aa3d6e6a8de3069a4a7955103265aa821456259d6e673f6401057c9595c575ad",
+          "rozmiar_bajtow": 705
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.3\\special_tokens_map.json",
+          "sha256": "2767200ec523943e66b14d95bfa0676dd954d13f08d1f4f81a6573233f35b55f",
+          "rozmiar_bajtow": 3434
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.3\\tokenizer.json",
+          "sha256": "12d8d9f5d3124492bdef7ba8ac3e8f8e713d39518741d049322cc0b174041170",
+          "rozmiar_bajtow": 1819681
+        },
+        {
+          "plik_w_repo": "tokenizer.model",
+          "hf_cache": "hf_cache\\bielik-11b-v2.3\\tokenizer.model",
+          "sha256": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+          "rozmiar_bajtow": 493443
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.3\\tokenizer_config.json",
+          "sha256": "c612e151004256cfd39e9356a4c14733a4c5d8b15a5a6e511581e89ba239861f",
+          "rozmiar_bajtow": 27150
+        }
+      ],
+      "glowny_plik_sha256": "12d8d9f5d3124492bdef7ba8ac3e8f8e713d39518741d049322cc0b174041170",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 2.942346428175499,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "bielik-1.5b-v3.0",
+      "nazwa_tabeli": "Bielik 1.5B v3.0",
+      "repo": "speakleash/Bielik-1.5B-v3.0-Instruct-FP8-Dynamic",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "a9c5b293b8b5d4ca8dab3db41fc09c9fc820d34c",
+      "revision": "a9c5b293b8b5d4ca8dab3db41fc09c9fc820d34c",
+      "measured_revision": "a9c5b293b8b5d4ca8dab3db41fc09c9fc820d34c",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\bielik-1.5b-v3.0\\config.json",
+          "sha256": "4b89b67879b8bb18ce7d9a466d290275e2a4597ef9f4b59dcc92c13fbb2e2976",
+          "rozmiar_bajtow": 1734
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\bielik-1.5b-v3.0\\special_tokens_map.json",
+          "sha256": "6651158389d4e507d71d4b4eb2f8aa2e53a619f26fe10a490aaf347dfd956adb",
+          "rozmiar_bajtow": 671
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\bielik-1.5b-v3.0\\tokenizer.json",
+          "sha256": "8273157142fceac13d24235b5b9e8871de43c78a0386987a1c723af6f3b1a2fd",
+          "rozmiar_bajtow": 3705501
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\bielik-1.5b-v3.0\\tokenizer_config.json",
+          "sha256": "d79f903b4a9638e1183eee0e8cc151321d570a2af9f479543f0ca69b7512f986",
+          "rozmiar_bajtow": 2044
+        }
+      ],
+      "glowny_plik_sha256": "8273157142fceac13d24235b5b9e8871de43c78a0386987a1c723af6f3b1a2fd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 2.951486522147776,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "bielik-11b-v2.6",
+      "nazwa_tabeli": "Bielik 11B v2.6",
+      "repo": "speakleash/Bielik-11B-v2.6-Instruct-FP8-Dynamic",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "32351665ad995c291b7ad1a8416356ffe91ac407",
+      "revision": "32351665ad995c291b7ad1a8416356ffe91ac407",
+      "measured_revision": "32351665ad995c291b7ad1a8416356ffe91ac407",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32128,
+      "vocab_size": 32128,
+      "rozmiar_slownika_z_tablicy": 32128,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.6\\config.json",
+          "sha256": "939c1ce5bbf9938fa1bc4451034b5e95c06c90bd546cbf2657bab94fa9a29a0b",
+          "rozmiar_bajtow": 1762
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.6\\special_tokens_map.json",
+          "sha256": "91be16d5daab3387846d6c8c1eb7c7875a24c0d602250140b70fe9391cf24ff9",
+          "rozmiar_bajtow": 3426
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.6\\tokenizer.json",
+          "sha256": "805dd6967683614502e5f9024d58551b8c551c5b5c49e50c00f263413d8961bd",
+          "rozmiar_bajtow": 3529755
+        },
+        {
+          "plik_w_repo": "tokenizer.model",
+          "hf_cache": "hf_cache\\bielik-11b-v2.6\\tokenizer.model",
+          "sha256": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+          "rozmiar_bajtow": 493443
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\bielik-11b-v2.6\\tokenizer_config.json",
+          "sha256": "b3dc540f83179a7121d70db126cd4fb271bbddc7aa10bdab6a9789d17a1a5d6a",
+          "rozmiar_bajtow": 26923
+        }
+      ],
+      "glowny_plik_sha256": "805dd6967683614502e5f9024d58551b8c551c5b5c49e50c00f263413d8961bd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 2.942346428175499,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "bielik-one-11b-v3.0-r1",
+      "nazwa_tabeli": "Bielik One 11B v3.0 r1",
+      "repo": "speakleash/Bielik-One-11B-v3.0-r1",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "5cf3b51229c9925acce20a349b3388e7804edb9b",
+      "revision": "5cf3b51229c9925acce20a349b3388e7804edb9b",
+      "measured_revision": "5cf3b51229c9925acce20a349b3388e7804edb9b",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32651,
+      "vocab_size": 32651,
+      "rozmiar_slownika_z_tablicy": 32651,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\bielik-one-11b-v3.0-r1\\config.json",
+          "sha256": "3e910d7ebb11d2894073ce06847c84dd1cf1679e98876227e56aa255f186ad33",
+          "rozmiar_bajtow": 720
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\bielik-one-11b-v3.0-r1\\tokenizer.json",
+          "sha256": "39a17bb0b03d1a2ac5aa7c02ba6268eb19d7d6983e6ef1a3769c07a1484e31f6",
+          "rozmiar_bajtow": 3635679
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\bielik-one-11b-v3.0-r1\\tokenizer_config.json",
+          "sha256": "4110a91f57651cfb61252bf91c5881a7a08d25cbc6a549571e2c6acbbe75eea3",
+          "rozmiar_bajtow": 3307
+        }
+      ],
+      "glowny_plik_sha256": "39a17bb0b03d1a2ac5aa7c02ba6268eb19d7d6983e6ef1a3769c07a1484e31f6",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 2.9423594800068518,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 19,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "polish-gpt2-medium",
+      "nazwa_tabeli": "polish-gpt2-medium",
+      "repo": "sdadas/polish-gpt2-medium",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "0ecf713847f3b61830d1ca664f26bcd32efdcba3",
+      "revision": "0ecf713847f3b61830d1ca664f26bcd32efdcba3",
+      "measured_revision": "0ecf713847f3b61830d1ca664f26bcd32efdcba3",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 51200,
+      "vocab_size": 51200,
+      "rozmiar_slownika_z_tablicy": 51200,
+      "rozmiar_slownika_wczytany": 51200,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\polish-gpt2-medium\\config.json",
+          "sha256": "12abf10dda27f17a8e6d12aa2d3f593ec026373914b8fca836639dd521f1c4c9",
+          "rozmiar_bajtow": 837
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\polish-gpt2-medium\\special_tokens_map.json",
+          "sha256": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+          "rozmiar_bajtow": 72
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\polish-gpt2-medium\\tokenizer.json",
+          "sha256": "bba8b4d29a0c0fe7f82cd2cb4fc0d5fe65767398b655b905f50b35eda1dd84f7",
+          "rozmiar_bajtow": 2335022
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\polish-gpt2-medium\\tokenizer_config.json",
+          "sha256": "25cc0e801d6523bf9de8c3eef0fe64c4a7bb5081381aeabbaf6eaf86e841353c",
+          "rozmiar_bajtow": 321
+        }
+      ],
+      "glowny_plik_sha256": "bba8b4d29a0c0fe7f82cd2cb4fc0d5fe65767398b655b905f50b35eda1dd84f7",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.2206233441127705,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "dynaword-128k-g220mb-l50mb",
+      "nazwa_tabeli": "dynaword-128k-g220mb · 128K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "measured_revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 128000,
+      "vocab_size": 128000,
+      "rozmiar_slownika_z_tablicy": 128000,
+      "rozmiar_slownika_wczytany": 128000,
+      "pliki": [
+        {
+          "plik_w_repo": "ppuzio/tokenizers/dynaword-128k-g220mb-l50mb/tokenizer.json",
+          "hf_cache": "hf_cache\\dynaword-128k-g220mb-l50mb\\ppuzio\\tokenizers\\dynaword-128k-g220mb-l50mb\\tokenizer.json",
+          "sha256": "892998654ba52f3477d15089e2528ac01df54816d6efa7e01153edcbd5217fc2",
+          "rozmiar_bajtow": 9782923
+        }
+      ],
+      "glowny_plik_sha256": "892998654ba52f3477d15089e2528ac01df54816d6efa7e01153edcbd5217fc2",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.8099668631972663,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "dynaword-128k-g500mb-l50mb",
+      "nazwa_tabeli": "dynaword-128k-g500mb · 128K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "measured_revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 128000,
+      "vocab_size": 128000,
+      "rozmiar_slownika_z_tablicy": 128000,
+      "rozmiar_slownika_wczytany": 128000,
+      "pliki": [
+        {
+          "plik_w_repo": "ppuzio/tokenizers/dynaword-128k-g500mb-l50mb/tokenizer.json",
+          "hf_cache": "hf_cache\\dynaword-128k-g500mb-l50mb\\ppuzio\\tokenizers\\dynaword-128k-g500mb-l50mb\\tokenizer.json",
+          "sha256": "aac0f56ac90aedecca997ed528a1da1076548a0bafafb167961ef4e6be31f903",
+          "rozmiar_bajtow": 9775807
+        }
+      ],
+      "glowny_plik_sha256": "aac0f56ac90aedecca997ed528a1da1076548a0bafafb167961ef4e6be31f903",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.7958206412042985,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "dynaword-128k-gfull-l50mb",
+      "nazwa_tabeli": "dynaword-128k-gfull · 128K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "measured_revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 128000,
+      "vocab_size": 128000,
+      "rozmiar_slownika_z_tablicy": 128000,
+      "rozmiar_slownika_wczytany": 128000,
+      "pliki": [
+        {
+          "plik_w_repo": "ppuzio/tokenizers/dynaword-128k-gfull-l50mb/tokenizer.json",
+          "hf_cache": "hf_cache\\dynaword-128k-gfull-l50mb\\ppuzio\\tokenizers\\dynaword-128k-gfull-l50mb\\tokenizer.json",
+          "sha256": "782fe854dfee3f7b437a4a95ffd2f77e60dc6db085053841438addafdb3e1847",
+          "rozmiar_bajtow": 9763009
+        }
+      ],
+      "glowny_plik_sha256": "782fe854dfee3f7b437a4a95ffd2f77e60dc6db085053841438addafdb3e1847",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.767452672593558,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "dynaword-32k",
+      "nazwa_tabeli": "dynaword-32k · 32K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "measured_revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "ppuzio/tokenizers/dynaword-32k/tokenizer.json",
+          "hf_cache": "hf_cache\\dynaword-32k\\ppuzio\\tokenizers\\dynaword-32k\\tokenizer.json",
+          "sha256": "9f3c469e1fdfdd2d3386ba9f2f4dd56c5f3931253885488d8a8dfb2ea238e43a",
+          "rozmiar_bajtow": 2353503
+        }
+      ],
+      "glowny_plik_sha256": "9f3c469e1fdfdd2d3386ba9f2f4dd56c5f3931253885488d8a8dfb2ea238e43a",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.1059286459809665,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "dynaword-32k-220mb",
+      "nazwa_tabeli": "dynaword-32k-220mb · 32K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "measured_revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "ppuzio/tokenizers/dynaword-32k-220mb/tokenizer.json",
+          "hf_cache": "hf_cache\\dynaword-32k-220mb\\ppuzio\\tokenizers\\dynaword-32k-220mb\\tokenizer.json",
+          "sha256": "e4c54d913394c7eb36e9dc714bad99f2b4964a0c752cdad01892be92bdfe6d88",
+          "rozmiar_bajtow": 2350271
+        }
+      ],
+      "glowny_plik_sha256": "e4c54d913394c7eb36e9dc714bad99f2b4964a0c752cdad01892be92bdfe6d88",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.184517730517831,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "dynaword-64k-220mb",
+      "nazwa_tabeli": "dynaword-64k-220mb · 64K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "measured_revision": "f7d9b630f648c789f2d9af3dee36470fd3c37136",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 64000,
+      "vocab_size": 64000,
+      "rozmiar_slownika_z_tablicy": 64000,
+      "rozmiar_slownika_wczytany": 64000,
+      "pliki": [
+        {
+          "plik_w_repo": "ppuzio/tokenizers/dynaword-64k-220mb/tokenizer.json",
+          "hf_cache": "hf_cache\\dynaword-64k-220mb\\ppuzio\\tokenizers\\dynaword-64k-220mb\\tokenizer.json",
+          "sha256": "cee1f494964dd8b762ea09815c97ac73b16a376abeec0baf1d2608f8f4bb6fd5",
+          "rozmiar_bajtow": 4804453
+        }
+      ],
+      "glowny_plik_sha256": "cee1f494964dd8b762ea09815c97ac73b16a376abeec0baf1d2608f8f4bb6fd5",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.4967811628539223,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "GoLLeM-110M-PL-v2",
+      "nazwa_tabeli": "GoLLeM 110M PL v2",
+      "repo": "SlayerLab/GoLLeM-110M-PL-v2",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "024a67c07d28c6b1c47e0b85e508bf5c21570ea4",
+      "revision": "024a67c07d28c6b1c47e0b85e508bf5c21570ea4",
+      "measured_revision": "024a67c07d28c6b1c47e0b85e508bf5c21570ea4",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\GoLLeM-110M-PL-v2\\config.json",
+          "sha256": "608415e36c5bc77e143d87b08337e1a1ac13b792acfc6188682c684a376569b5",
+          "rozmiar_bajtow": 786
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\GoLLeM-110M-PL-v2\\tokenizer.json",
+          "sha256": "60e23148ae8ee2f8b5e8e2a42d23cedbc550fdccb598e0262c15b8c6af60d9c5",
+          "rozmiar_bajtow": 2512518
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\GoLLeM-110M-PL-v2\\tokenizer_config.json",
+          "sha256": "574f583930f5966315a7256d046699b30077884a171e6aa11ce4f46bf515bc2a",
+          "rozmiar_bajtow": 131
+        }
+      ],
+      "glowny_plik_sha256": "60e23148ae8ee2f8b5e8e2a42d23cedbc550fdccb598e0262c15b8c6af60d9c5",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.1059286459809665,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pollock-mini-lm-125m",
+      "nazwa_tabeli": "Pollock Mini 125M (Slayer149)",
+      "repo": "SlayerLab/pollock-mini-lm-125m",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "99df2d0d6d1b02002e439b8ac4cdacb98828b831",
+      "revision": "99df2d0d6d1b02002e439b8ac4cdacb98828b831",
+      "measured_revision": "99df2d0d6d1b02002e439b8ac4cdacb98828b831",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 12288,
+      "vocab_size": 12288,
+      "rozmiar_slownika_z_tablicy": 12288,
+      "rozmiar_slownika_wczytany": 12285,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\pollock-mini-lm-125m\\config.json",
+          "sha256": "683a3c7486296c007a7a36a45430d8e8c5ef7c36e6af887cfa24a0158d171b4d",
+          "rozmiar_bajtow": 846
+        },
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\pollock-mini-lm-125m\\special_tokens_map.json",
+          "sha256": "8b2257a17ea997bb038f43b133aefec82344ad2b8abc2b8a02a6c0a994ed624e",
+          "rozmiar_bajtow": 99
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\pollock-mini-lm-125m\\tokenizer.json",
+          "sha256": "6cda4e5ec8293f3b821e02253f9c0e88e43ad4f7c6e1324763e1fb91749fef51",
+          "rozmiar_bajtow": 830547
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\pollock-mini-lm-125m\\tokenizer_config.json",
+          "sha256": "39a075b24f05384c6d759521563d879cab4bb80b0fe94381e6e792966ab4c2ba",
+          "rozmiar_bajtow": 266
+        }
+      ],
+      "glowny_plik_sha256": "6cda4e5ec8293f3b821e02253f9c0e88e43ad4f7c6e1324763e1fb91749fef51",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 2.6076719679560005,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "GoLLeM-45M-PL",
+      "nazwa_tabeli": "GoLLeM 45M PL",
+      "repo": "SlayerLab/GoLLeM-45M-PL",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "43b8d1fedfff6b601eba1dacf6d1ca74251d6753",
+      "revision": "43b8d1fedfff6b601eba1dacf6d1ca74251d6753",
+      "measured_revision": "43b8d1fedfff6b601eba1dacf6d1ca74251d6753",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32768,
+      "vocab_size": 32768,
+      "rozmiar_slownika_z_tablicy": 32768,
+      "rozmiar_slownika_wczytany": 32568,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\GoLLeM-45M-PL\\config.json",
+          "sha256": "147a6e2daba71b3307c10b7a8cdf6c2c78bf782bedc384dd8549a837107cc5c3",
+          "rozmiar_bajtow": 847
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\GoLLeM-45M-PL\\tokenizer.json",
+          "sha256": "4f4056b4b9528dfac30f43772720b227daf8d87788e2f299c51c69d14b6f197f",
+          "rozmiar_bajtow": 2399146
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\GoLLeM-45M-PL\\tokenizer_config.json",
+          "sha256": "bcc714b0b14eb7d6735d609bd61af982be176dab22be788c3b5ee99c9ed32b62",
+          "rozmiar_bajtow": 230
+        }
+      ],
+      "glowny_plik_sha256": "4f4056b4b9528dfac30f43772720b227daf8d87788e2f299c51c69d14b6f197f",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.184697719293392,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "Slayer149-balanced",
+      "nazwa_tabeli": "Slayer149 Balanced",
+      "repo": "SlayerLab/Slayer149-balanced",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "20f315ab0b81ed1f4c99714a0e16af2ad26bb84c",
+      "revision": "20f315ab0b81ed1f4c99714a0e16af2ad26bb84c",
+      "measured_revision": "20f315ab0b81ed1f4c99714a0e16af2ad26bb84c",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 24576,
+      "vocab_size": 24576,
+      "rozmiar_slownika_z_tablicy": 24576,
+      "rozmiar_slownika_wczytany": 24576,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\Slayer149-balanced\\config.json",
+          "sha256": "2570e9607e875d2077f20435ac7427296caa50db9d210a37fe056a3028b57989",
+          "rozmiar_bajtow": 1360
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\Slayer149-balanced\\tokenizer.json",
+          "sha256": "d1ffe47f6fd8cc19ba7c3e5d2537699d6a99d09b584d3319944f4e40fe6c44ea",
+          "rozmiar_bajtow": 1727127
+        }
+      ],
+      "glowny_plik_sha256": "d1ffe47f6fd8cc19ba7c3e5d2537699d6a99d09b584d3319944f4e40fe6c44ea",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 2.6919179799980504,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "TokenizerTest-32m-B",
+      "nazwa_tabeli": "TokenizerTest 32M B",
+      "repo": "SlayerLab/TokenizerTest-32m-B",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "98eae2811f4921661adb8f4561abefed3577ff0e",
+      "revision": "98eae2811f4921661adb8f4561abefed3577ff0e",
+      "measured_revision": "98eae2811f4921661adb8f4561abefed3577ff0e",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_10000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_10000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_10000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_10000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_20000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_20000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_20000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_20000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_30000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_30000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_30000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_30000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_40000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_40000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_40000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_40000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_50000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_50000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_50000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_50000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_60000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_60000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_60000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_60000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_70000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_70000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_70000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_70000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_80000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_80000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_80000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_80000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "step_90000/config.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_90000\\config.json",
+          "sha256": "525c8d131963e6dc92f798bc602e4367e5a26fc274016ddb08b8a87b54f7fa51",
+          "rozmiar_bajtow": 353
+        },
+        {
+          "plik_w_repo": "step_90000/tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\step_90000\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\TokenizerTest-32m-B\\tokenizer.json",
+          "sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+          "rozmiar_bajtow": 2508510
+        }
+      ],
+      "glowny_plik_sha256": "77eeebed509827f18b859ff159f29b2405d24d5b84381d6226f22e4fb6ca98d7",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": false,
+      "baseline": 2.8532866372138996,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "Slayer139-1.01",
+      "nazwa_tabeli": "Slayer139 1.01",
+      "repo": "SlayerLab/Slayer139-1.01",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "2e72c696d7c5cad73dc58606b0751b911dc94495",
+      "revision": "2e72c696d7c5cad73dc58606b0751b911dc94495",
+      "measured_revision": "2e72c696d7c5cad73dc58606b0751b911dc94495",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 24576,
+      "vocab_size": 24576,
+      "rozmiar_slownika_z_tablicy": 24576,
+      "rozmiar_slownika_wczytany": 24576,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\Slayer139-1.01\\config.json",
+          "sha256": "378ca74fd61de421f3ed5960295b261c14d639d5aebf771163aa5241e32f37c7",
+          "rozmiar_bajtow": 354
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\Slayer139-1.01\\tokenizer.json",
+          "sha256": "afeb22b43cee0caabd929c493b8dbccff054c7b50aeb251640d8d61efd1fcebd",
+          "rozmiar_bajtow": 1715521
+        }
+      ],
+      "glowny_plik_sha256": "afeb22b43cee0caabd929c493b8dbccff054c7b50aeb251640d8d61efd1fcebd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 2.8027164181260136,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pollock-2.0-polishdynaword-150m",
+      "nazwa_tabeli": "Pollock 2.0 PolishDynaword 150M",
+      "repo": "SlayerLab/pollock-2.0-polishdynaword-150m",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f07d1c9bdb0ccc16921287f54d1ac8f4accfe75b",
+      "revision": "f07d1c9bdb0ccc16921287f54d1ac8f4accfe75b",
+      "measured_revision": "f07d1c9bdb0ccc16921287f54d1ac8f4accfe75b",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 49152,
+      "vocab_size": 49152,
+      "rozmiar_slownika_z_tablicy": 49152,
+      "rozmiar_slownika_wczytany": 49149,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\pollock-2.0-polishdynaword-150m\\config.json",
+          "sha256": "c083845b486f870be7b2d7d9e9f7d26dedea8b768f08bd56e5941dbe9a7672ae",
+          "rozmiar_bajtow": 929
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\pollock-2.0-polishdynaword-150m\\tokenizer.json",
+          "sha256": "3fb0614f890fcb654ea71079b8d6ab4461c8506d05f8ac980031461f1fe2227d",
+          "rozmiar_bajtow": 3641913
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\pollock-2.0-polishdynaword-150m\\tokenizer_config.json",
+          "sha256": "46d330bc8778a27a842c0b28dcfc5fa9a72570d6bb0c19bb08981b88bd03e050",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "3fb0614f890fcb654ea71079b8d6ab4461c8506d05f8ac980031461f1fe2227d",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.414468284433606,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-v8-64k",
+      "nazwa_tabeli": "slayer-v8 · 64K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "bb0e10b5334fb5ea06bf6bfc5c16254dbc5afab7",
+      "revision": "bb0e10b5334fb5ea06bf6bfc5c16254dbc5afab7",
+      "measured_revision": "bb0e10b5334fb5ea06bf6bfc5c16254dbc5afab7",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "Arek/Slayer/slayer-v8-64k/tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-v8-64k\\Arek\\Slayer\\slayer-v8-64k\\tokenizer.json",
+          "sha256": "42fd68001620360a229ab58b06ec2036b67ade70b7becacb64643122e3d67ec0",
+          "rozmiar_bajtow": 2437951
+        }
+      ],
+      "glowny_plik_sha256": "42fd68001620360a229ab58b06ec2036b67ade70b7becacb64643122e3d67ec0",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.9008623518190393,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tok128k",
+      "nazwa_tabeli": "Ania · tok128k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "measured_revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tok64k/tokenizer-128k.json",
+          "hf_cache": "hf_cache\\ania-tok128k\\Ania\\tok64k\\tokenizer-128k.json",
+          "sha256": "a1fb6e5e4e39e33571ebe1bffa8433b065bc36d7b4123acf4cb5b8807bfecb8f",
+          "rozmiar_bajtow": 9835888
+        }
+      ],
+      "glowny_plik_sha256": "a1fb6e5e4e39e33571ebe1bffa8433b065bc36d7b4123acf4cb5b8807bfecb8f",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.3250848817427245,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tok160k",
+      "nazwa_tabeli": "Ania · tok160k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "measured_revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 163840,
+      "vocab_size": 163840,
+      "rozmiar_slownika_z_tablicy": 163840,
+      "rozmiar_slownika_wczytany": 163840,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tok64k/tokenizer-160k.json",
+          "hf_cache": "hf_cache\\ania-tok160k\\Ania\\tok64k\\tokenizer-160k.json",
+          "sha256": "7328c6e6ce68026a79dd20c28a1efc4f0fbb1382223827748a254ed68de336a1",
+          "rozmiar_bajtow": 12394906
+        }
+      ],
+      "glowny_plik_sha256": "7328c6e6ce68026a79dd20c28a1efc4f0fbb1382223827748a254ed68de336a1",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.4464342526599205,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tok200k",
+      "nazwa_tabeli": "Ania · tok200k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "measured_revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 200704,
+      "vocab_size": 200704,
+      "rozmiar_slownika_z_tablicy": 200704,
+      "rozmiar_slownika_wczytany": 200704,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tok64k/tokenizer-200k.json",
+          "hf_cache": "hf_cache\\ania-tok200k\\Ania\\tok64k\\tokenizer-200k.json",
+          "sha256": "73a47ee1e44b99a999fc14aa58b1608ad7e238fdd1af367b1017b15f7feecc77",
+          "rozmiar_bajtow": 15279640
+        }
+      ],
+      "glowny_plik_sha256": "73a47ee1e44b99a999fc14aa58b1608ad7e238fdd1af367b1017b15f7feecc77",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.55091479263509,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tok64k",
+      "nazwa_tabeli": "Ania · tok64k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "measured_revision": "c196bb99c047ef9b26c4dc03d8a2179325e5a4f5",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tok64k/tokenizer.json",
+          "hf_cache": "hf_cache\\ania-tok64k\\Ania\\tok64k\\tokenizer.json",
+          "sha256": "a50a17c01607c8e2a45a23164b61efdbef271f0c045381762a5a06415899b77c",
+          "rozmiar_bajtow": 4796723
+        }
+      ],
+      "glowny_plik_sha256": "a50a17c01607c8e2a45a23164b61efdbef271f0c045381762a5a06415899b77c",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.9418912936766586,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-96k",
+      "nazwa_tabeli": "pOnczek · 96K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "1b065ffc53c2e995676943b02236b5ef8035c84f",
+      "revision": "1b065ffc53c2e995676943b02236b5ef8035c84f",
+      "measured_revision": "1b065ffc53c2e995676943b02236b5ef8035c84f",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 98304,
+      "vocab_size": 98304,
+      "rozmiar_slownika_z_tablicy": 98304,
+      "rozmiar_slownika_wczytany": 98048,
+      "pliki": [
+        {
+          "plik_w_repo": "Aleksander O/pOnczek/tokenizer-96k.json",
+          "hf_cache": "hf_cache\\pOnczek-96k\\Aleksander O\\pOnczek\\tokenizer-96k.json",
+          "sha256": "8255b233545694615a5c70936c2f656a0c0406d29198c00e27c0a4a6c0fbc4a5",
+          "rozmiar_bajtow": 3741835
+        }
+      ],
+      "glowny_plik_sha256": "8255b233545694615a5c70936c2f656a0c0406d29198c00e27c0a4a6c0fbc4a5",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.3676213007846,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-early-128k",
+      "nazwa_tabeli": "pOnczek early · 128K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "1b065ffc53c2e995676943b02236b5ef8035c84f",
+      "revision": "1b065ffc53c2e995676943b02236b5ef8035c84f",
+      "measured_revision": "1b065ffc53c2e995676943b02236b5ef8035c84f",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 130816,
+      "pliki": [
+        {
+          "plik_w_repo": "Aleksander O/pOnczek/tokenizer-128k.json",
+          "hf_cache": "hf_cache\\pOnczek-early-128k\\Aleksander O\\pOnczek\\tokenizer-128k.json",
+          "sha256": "bbc09d81876d0c1fe58184a01eb2020dd3e89fd7446a32c97d413eeca5fb478f",
+          "rozmiar_bajtow": 5126467
+        }
+      ],
+      "glowny_plik_sha256": "bbc09d81876d0c1fe58184a01eb2020dd3e89fd7446a32c97d413eeca5fb478f",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.552515787265772,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-v1-64k",
+      "nazwa_tabeli": "pOnczek v1 · 64K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "23f877cef226217f9886a091cec4a6e08c33db5c",
+      "revision": "23f877cef226217f9886a091cec4a6e08c33db5c",
+      "measured_revision": "23f877cef226217f9886a091cec4a6e08c33db5c",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "Aleksander O/pOnczek/tokenizer-v1-64k.json",
+          "hf_cache": "hf_cache\\pOnczek-v1-64k\\Aleksander O\\pOnczek\\tokenizer-v1-64k.json",
+          "sha256": "edc190297a5f43e4dbc41dbbe6e34a7befccd863b730eb2b40c7b45d4b7a5778",
+          "rozmiar_bajtow": 2430153
+        }
+      ],
+      "glowny_plik_sha256": "edc190297a5f43e4dbc41dbbe6e34a7befccd863b730eb2b40c7b45d4b7a5778",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.102874037557444,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-v2-64k",
+      "nazwa_tabeli": "pOnczek v2 · 64K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "23f877cef226217f9886a091cec4a6e08c33db5c",
+      "revision": "23f877cef226217f9886a091cec4a6e08c33db5c",
+      "measured_revision": "23f877cef226217f9886a091cec4a6e08c33db5c",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "Aleksander O/pOnczek/tokenizer-v2-64k.json",
+          "hf_cache": "hf_cache\\pOnczek-v2-64k\\Aleksander O\\pOnczek\\tokenizer-v2-64k.json",
+          "sha256": "02c1be6c917d15321465d5bf91a76ef13d2cd29075a3320eaa3fda9388899a1a",
+          "rozmiar_bajtow": 2404801
+        }
+      ],
+      "glowny_plik_sha256": "02c1be6c917d15321465d5bf91a76ef13d2cd29075a3320eaa3fda9388899a1a",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.1990309277733555,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-v3-32k",
+      "nazwa_tabeli": "pOnczek v3 · 32K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "6761e896a966722b9694e36a4d7ca987d7f789f0",
+      "revision": "6761e896a966722b9694e36a4d7ca987d7f789f0",
+      "measured_revision": "6761e896a966722b9694e36a4d7ca987d7f789f0",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32768,
+      "vocab_size": 32768,
+      "rozmiar_slownika_z_tablicy": 32768,
+      "rozmiar_slownika_wczytany": 32512,
+      "pliki": [
+        {
+          "plik_w_repo": "Aleksander O/pOnczek/tokenizer-v3-32k.json",
+          "hf_cache": "hf_cache\\pOnczek-v3-32k\\Aleksander O\\pOnczek\\tokenizer-v3-32k.json",
+          "sha256": "633c67be5096c8ea0b268852fd54d62262310eadab3339504d2c8613bc22cc03",
+          "rozmiar_bajtow": 1158793
+        }
+      ],
+      "glowny_plik_sha256": "633c67be5096c8ea0b268852fd54d62262310eadab3339504d2c8613bc22cc03",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.802053375025748,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-v3-64k",
+      "nazwa_tabeli": "pOnczek v3 · 64K",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "6761e896a966722b9694e36a4d7ca987d7f789f0",
+      "revision": "6761e896a966722b9694e36a4d7ca987d7f789f0",
+      "measured_revision": "6761e896a966722b9694e36a4d7ca987d7f789f0",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "Aleksander O/pOnczek/tokenizer-v3-64k.json",
+          "hf_cache": "hf_cache\\pOnczek-v3-64k\\Aleksander O\\pOnczek\\tokenizer-v3-64k.json",
+          "sha256": "a6d538f9e083e85f91407c6ad9f8285694a9b702caa9d6b9ed0227320c5b84c7",
+          "rozmiar_bajtow": 2425541
+        }
+      ],
+      "glowny_plik_sha256": "a6d538f9e083e85f91407c6ad9f8285694a9b702caa9d6b9ed0227320c5b84c7",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.283960306886913,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v10-128k-pathpiece",
+      "nazwa_tabeli": "Slayer v10 · 128K PathPiece",
+      "repo": "SlayerLab/slayer-tokenizer-v10-128k-pathpiece",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f9cabd23bad6a234dd8fdf437a4b965a0ec50116",
+      "revision": "f9cabd23bad6a234dd8fdf437a4b965a0ec50116",
+      "measured_revision": "f9cabd23bad6a234dd8fdf437a4b965a0ec50116",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-128k-pathpiece\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-128k-pathpiece\\tokenizer.json",
+          "sha256": "d111d5afc2ca6510da3718a81d98a83f50113a64d8fa0f0c61e6beabdfa17431",
+          "rozmiar_bajtow": 4683325
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-128k-pathpiece\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "d111d5afc2ca6510da3718a81d98a83f50113a64d8fa0f0c61e6beabdfa17431",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 5.051928892431956,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v11.1-64k-bpe",
+      "nazwa_tabeli": "Slayer v11.1 · 64K BPE",
+      "repo": "SlayerLab/slayer-tokenizer-v11.1-64k-bpe",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "31dd183da9b2d9962c407c57ae37e0f15387517b",
+      "revision": "31dd183da9b2d9962c407c57ae37e0f15387517b",
+      "measured_revision": "31dd183da9b2d9962c407c57ae37e0f15387517b",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65536,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-64k-bpe\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-64k-bpe\\tokenizer.json",
+          "sha256": "049e7419dc0fe659f3ec17de77cead247bbe1e13bc54387bef792b15d14d3bc8",
+          "rozmiar_bajtow": 4751515
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-64k-bpe\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "049e7419dc0fe659f3ec17de77cead247bbe1e13bc54387bef792b15d14d3bc8",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.223743597708604,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v11.1-64k-pathpiece",
+      "nazwa_tabeli": "Slayer v11.1 · 64K PathPiece",
+      "repo": "SlayerLab/slayer-tokenizer-v11.1-64k-pathpiece",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "044aea780fff0259c578b062a98dcedf9226d6f0",
+      "revision": "044aea780fff0259c578b062a98dcedf9226d6f0",
+      "measured_revision": "044aea780fff0259c578b062a98dcedf9226d6f0",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65536,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-64k-pathpiece\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-64k-pathpiece\\tokenizer.json",
+          "sha256": "973ba246111eab76e282adbadf860eef1e925d83d990715e417cc3f8f48008dd",
+          "rozmiar_bajtow": 4267367
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-64k-pathpiece\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "973ba246111eab76e282adbadf860eef1e925d83d990715e417cc3f8f48008dd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.315165905118665,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v11.1-96k-bpe",
+      "nazwa_tabeli": "Slayer v11.1 · 96K BPE",
+      "repo": "SlayerLab/slayer-tokenizer-v11.1-96k-bpe",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "211a85823e960e754748c2b5f2d77f7a9248c01c",
+      "revision": "211a85823e960e754748c2b5f2d77f7a9248c01c",
+      "measured_revision": "211a85823e960e754748c2b5f2d77f7a9248c01c",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 98304,
+      "vocab_size": 98304,
+      "rozmiar_slownika_z_tablicy": 98304,
+      "rozmiar_slownika_wczytany": 98304,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-96k-bpe\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-96k-bpe\\tokenizer.json",
+          "sha256": "ae058188571577c938e2bd8942f5e1134250264f1bf4d403568fe25b00b7ddb0",
+          "rozmiar_bajtow": 7214423
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-96k-bpe\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "ae058188571577c938e2bd8942f5e1134250264f1bf4d403568fe25b00b7ddb0",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.4870047346581625,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v11.1-96k-pathpiece",
+      "nazwa_tabeli": "Slayer v11.1 · 96K PathPiece",
+      "repo": "SlayerLab/slayer-tokenizer-v11.1-96k-pathpiece",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "13a77421412347d2bbffe296aa235d53fc400fc4",
+      "revision": "13a77421412347d2bbffe296aa235d53fc400fc4",
+      "measured_revision": "13a77421412347d2bbffe296aa235d53fc400fc4",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 98304,
+      "vocab_size": 98304,
+      "rozmiar_slownika_z_tablicy": 98304,
+      "rozmiar_slownika_wczytany": 98304,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-96k-pathpiece\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-96k-pathpiece\\tokenizer.json",
+          "sha256": "138366d8bfd54a73ff27345abec92aaf0b564a351e8b9318aa17500c98f818de",
+          "rozmiar_bajtow": 6424638
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-96k-pathpiece\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "138366d8bfd54a73ff27345abec92aaf0b564a351e8b9318aa17500c98f818de",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.577513888980476,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v11.1-128k-bpe",
+      "nazwa_tabeli": "Slayer v11.1 · 128K BPE",
+      "repo": "SlayerLab/slayer-tokenizer-v11.1-128k-bpe",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "97d6f76918575522ed694b1d0b622c95a890cca5",
+      "revision": "97d6f76918575522ed694b1d0b622c95a890cca5",
+      "measured_revision": "97d6f76918575522ed694b1d0b622c95a890cca5",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-128k-bpe\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-128k-bpe\\tokenizer.json",
+          "sha256": "60372d4b7c83c2cbbe34ef3c4bbf7ae3eb4de47cb8b4cbf0cea748216d98aa72",
+          "rozmiar_bajtow": 9735307
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-128k-bpe\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "60372d4b7c83c2cbbe34ef3c4bbf7ae3eb4de47cb8b4cbf0cea748216d98aa72",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.675425836020185,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v11.1-128k-pathpiece",
+      "nazwa_tabeli": "Slayer v11.1 · 128K PathPiece",
+      "repo": "SlayerLab/slayer-tokenizer-v11.1-128k-pathpiece",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "44aa2cbb3b5835c8e8f80cc363fae7603f0603b3",
+      "revision": "44aa2cbb3b5835c8e8f80cc363fae7603f0603b3",
+      "measured_revision": "44aa2cbb3b5835c8e8f80cc363fae7603f0603b3",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-128k-pathpiece\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-128k-pathpiece\\tokenizer.json",
+          "sha256": "5cfca8a039ec6c009372a82d1f582ccddf6dc057e8f3709ee587f9cfcdd2208c",
+          "rozmiar_bajtow": 8595256
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v11.1-128k-pathpiece\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "5cfca8a039ec6c009372a82d1f582ccddf6dc057e8f3709ee587f9cfcdd2208c",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.766041753570419,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "aciciapla-pl-en-code-64k",
+      "nazwa_tabeli": "DarioSL/aciciapla-pl-en-code-64k",
+      "repo": "DarioSL/aciciapla-pl-en-code-64k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "be347256fe7a8025ee88d260deb05d1a42508233",
+      "revision": "be347256fe7a8025ee88d260deb05d1a42508233",
+      "measured_revision": "be347256fe7a8025ee88d260deb05d1a42508233",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65536,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-64k\\special_tokens_map.json",
+          "sha256": "1868fac9cad3df300b8de44b14282985713ad96d2564a58cd4392a9f9d413c08",
+          "rozmiar_bajtow": 81
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-64k\\tokenizer.json",
+          "sha256": "2954d10e98de12b6ec3fc3de2e47448a5ca28229a5063c8bdc3f6e70a16b14bd",
+          "rozmiar_bajtow": 2466921
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-64k\\tokenizer_config.json",
+          "sha256": "e09f45098442674a6afcb653f64b8a9e41e7f8d58e90e567a06dcece2afb4f43",
+          "rozmiar_bajtow": 161
+        }
+      ],
+      "glowny_plik_sha256": "2954d10e98de12b6ec3fc3de2e47448a5ca28229a5063c8bdc3f6e70a16b14bd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.0651178354222175,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "aciciapla-pl-en-code-128k",
+      "nazwa_tabeli": "DarioSL/aciciapla-pl-en-code-128k",
+      "repo": "DarioSL/aciciapla-pl-en-code-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "80499385232a81ddf17843800ee2576607528c43",
+      "revision": "80499385232a81ddf17843800ee2576607528c43",
+      "measured_revision": "80499385232a81ddf17843800ee2576607528c43",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-128k\\special_tokens_map.json",
+          "sha256": "1868fac9cad3df300b8de44b14282985713ad96d2564a58cd4392a9f9d413c08",
+          "rozmiar_bajtow": 81
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-128k\\tokenizer.json",
+          "sha256": "ebed6fb624ad262da4a19e6f226a9443eaf86a2942b485fc1ccb6db282725d01",
+          "rozmiar_bajtow": 5228307
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-128k\\tokenizer_config.json",
+          "sha256": "e09f45098442674a6afcb653f64b8a9e41e7f8d58e90e567a06dcece2afb4f43",
+          "rozmiar_bajtow": 161
+        }
+      ],
+      "glowny_plik_sha256": "ebed6fb624ad262da4a19e6f226a9443eaf86a2942b485fc1ccb6db282725d01",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.486203659410354,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "aciciapla-pl-en-code-64k-ns",
+      "nazwa_tabeli": "DarioSL/aciciapla-pl-en-code-64k-ns",
+      "repo": "DarioSL/aciciapla-pl-en-code-64k-ns",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "b71364dd207930edd0de535af8d24fb69a38df42",
+      "revision": "b71364dd207930edd0de535af8d24fb69a38df42",
+      "measured_revision": "b71364dd207930edd0de535af8d24fb69a38df42",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65536,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-64k-ns\\special_tokens_map.json",
+          "sha256": "1868fac9cad3df300b8de44b14282985713ad96d2564a58cd4392a9f9d413c08",
+          "rozmiar_bajtow": 81
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-64k-ns\\tokenizer.json",
+          "sha256": "3b5d7e5df05af8d9552a8fc1c7df9bbc8e5b1e2e45e5061b1ef058b624db1cba",
+          "rozmiar_bajtow": 4756084
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-64k-ns\\tokenizer_config.json",
+          "sha256": "e09f45098442674a6afcb653f64b8a9e41e7f8d58e90e567a06dcece2afb4f43",
+          "rozmiar_bajtow": 161
+        }
+      ],
+      "glowny_plik_sha256": "3b5d7e5df05af8d9552a8fc1c7df9bbc8e5b1e2e45e5061b1ef058b624db1cba",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.726376424233688,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "aciciapla-pl-en-code-128k-ns",
+      "nazwa_tabeli": "DarioSL/aciciapla-pl-en-code-128k-ns",
+      "repo": "DarioSL/aciciapla-pl-en-code-128k-ns",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "0139675d85a2c0e50292e1fa315207de69b9ddc8",
+      "revision": "0139675d85a2c0e50292e1fa315207de69b9ddc8",
+      "measured_revision": "0139675d85a2c0e50292e1fa315207de69b9ddc8",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-128k-ns\\special_tokens_map.json",
+          "sha256": "1868fac9cad3df300b8de44b14282985713ad96d2564a58cd4392a9f9d413c08",
+          "rozmiar_bajtow": 81
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-128k-ns\\tokenizer.json",
+          "sha256": "337029ab3109047c37bf5cf943e6e923dac0f93d7b60a3f154509707f7eed825",
+          "rozmiar_bajtow": 9696756
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\aciciapla-pl-en-code-128k-ns\\tokenizer_config.json",
+          "sha256": "e09f45098442674a6afcb653f64b8a9e41e7f8d58e90e567a06dcece2afb4f43",
+          "rozmiar_bajtow": 161
+        }
+      ],
+      "glowny_plik_sha256": "337029ab3109047c37bf5cf943e6e923dac0f93d7b60a3f154509707f7eed825",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.99400545623346,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "grega-multi-v6.0c-128k",
+      "nazwa_tabeli": "gangel/grega-multi-v6.0c-128k",
+      "repo": "gangel/grega-multi-v6.0c-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "13a970adddd8c5125bdf8691c4c22f5f4f700857",
+      "revision": "13a970adddd8c5125bdf8691c4c22f5f4f700857",
+      "measured_revision": "13a970adddd8c5125bdf8691c4c22f5f4f700857",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 130816,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\grega-multi-v6.0c-128k\\special_tokens_map.json",
+          "sha256": "1868fac9cad3df300b8de44b14282985713ad96d2564a58cd4392a9f9d413c08",
+          "rozmiar_bajtow": 81
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\grega-multi-v6.0c-128k\\tokenizer.json",
+          "sha256": "77c2b3a981cea32339f8af1da94578c74549bbaf25f33d424a31067407b78c4c",
+          "rozmiar_bajtow": 9727023
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\grega-multi-v6.0c-128k\\tokenizer_config.json",
+          "sha256": "43704d4f0970fa33bfe223f4588050acc528d5c582f9b7959980eb3a1f18d3c7",
+          "rozmiar_bajtow": 331
+        }
+      ],
+      "glowny_plik_sha256": "77c2b3a981cea32339f8af1da94578c74549bbaf25f33d424a31067407b78c4c",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.555445020949644,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "bielik-11b-v3.2",
+      "nazwa_tabeli": "Bielik 11B v3.2",
+      "repo": "speakleash/Bielik-11B-v3.2-Instruct-NVFP4",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "b5c2be4df7c43774a1da24a5676e2e8ec723087f",
+      "revision": "b5c2be4df7c43774a1da24a5676e2e8ec723087f",
+      "measured_revision": "b5c2be4df7c43774a1da24a5676e2e8ec723087f",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32128,
+      "vocab_size": 32128,
+      "rozmiar_slownika_z_tablicy": 32128,
+      "rozmiar_slownika_wczytany": 32000,
+      "pliki": [
+        {
+          "plik_w_repo": "config.json",
+          "hf_cache": "hf_cache\\bielik-11b-v3.2\\config.json",
+          "sha256": "3faa27273282f79a6fe09fb9d9a867261af786fa2221af207b67c59fc7f4d3db",
+          "rozmiar_bajtow": 1883
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\bielik-11b-v3.2\\tokenizer.json",
+          "sha256": "5e5a8e929b800e36e6872414d1165c55f63949a1e79c42109078410fc116164a",
+          "rozmiar_bajtow": 3529516
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\bielik-11b-v3.2\\tokenizer_config.json",
+          "sha256": "4110a91f57651cfb61252bf91c5881a7a08d25cbc6a549571e2c6acbbe75eea3",
+          "rozmiar_bajtow": 3307
+        }
+      ],
+      "glowny_plik_sha256": "5e5a8e929b800e36e6872414d1165c55f63949a1e79c42109078410fc116164a",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 2.9423594800068518,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 19,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "indor-tokenizer-64k-v2.4c",
+      "nazwa_tabeli": "kurcontko/indor-tokenizer-64k-v2.4c",
+      "repo": "kurcontko/indor-tokenizer-64k-v2.4c",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "f4493ef8b403a3ab16c26110ee1f7bb4effbdb00",
+      "revision": "f4493ef8b403a3ab16c26110ee1f7bb4effbdb00",
+      "measured_revision": "f4493ef8b403a3ab16c26110ee1f7bb4effbdb00",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65536,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\indor-tokenizer-64k-v2.4c\\special_tokens_map.json",
+          "sha256": "5fd5ecc06f05b135824212bae9797a026b346ea3404c20bfd0d7bc8b02ba8454",
+          "rozmiar_bajtow": 95
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\indor-tokenizer-64k-v2.4c\\tokenizer.json",
+          "sha256": "df878be52e100e24cf7c7b461f3930413bfad7b9c7126b270b47e7b0baab31b7",
+          "rozmiar_bajtow": 4300701
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\indor-tokenizer-64k-v2.4c\\tokenizer_config.json",
+          "sha256": "f2a3fcf0073865bc1f50410af702a5b4e55a1271ee8b6f0eb89b429fcaf906da",
+          "rozmiar_bajtow": 252
+        }
+      ],
+      "glowny_plik_sha256": "df878be52e100e24cf7c7b461f3930413bfad7b9c7126b270b47e7b0baab31b7",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.469516036969197,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "indor-tokenizer-128k-v2.4c",
+      "nazwa_tabeli": "kurcontko/indor-tokenizer-128k-v2.4c",
+      "repo": "kurcontko/indor-tokenizer-128k-v2.4c",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "ef5ca5eeee90b188a4ff689b8973a086289c7421",
+      "revision": "ef5ca5eeee90b188a4ff689b8973a086289c7421",
+      "measured_revision": "ef5ca5eeee90b188a4ff689b8973a086289c7421",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\indor-tokenizer-128k-v2.4c\\special_tokens_map.json",
+          "sha256": "5fd5ecc06f05b135824212bae9797a026b346ea3404c20bfd0d7bc8b02ba8454",
+          "rozmiar_bajtow": 95
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\indor-tokenizer-128k-v2.4c\\tokenizer.json",
+          "sha256": "1aa001e2e8edc335e2503f9c2a146963fa2ed13ea41303a5961262ee320b3ad7",
+          "rozmiar_bajtow": 8721599
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\indor-tokenizer-128k-v2.4c\\tokenizer_config.json",
+          "sha256": "f2a3fcf0073865bc1f50410af702a5b4e55a1271ee8b6f0eb89b429fcaf906da",
+          "rozmiar_bajtow": 252
+        }
+      ],
+      "glowny_plik_sha256": "1aa001e2e8edc335e2503f9c2a146963fa2ed13ea41303a5961262ee320b3ad7",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.957646270282135,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "grega-multi-v6.0c-64k",
+      "nazwa_tabeli": "gangel/grega-multi-v6.0c-64k",
+      "repo": "gangel/grega-multi-v6.0c-64k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "8af87e5eab69002dcf3dfbc80911b48d7669ff82",
+      "revision": "8af87e5eab69002dcf3dfbc80911b48d7669ff82",
+      "measured_revision": "8af87e5eab69002dcf3dfbc80911b48d7669ff82",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65536,
+      "vocab_size": 65536,
+      "rozmiar_slownika_z_tablicy": 65536,
+      "rozmiar_slownika_wczytany": 65280,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\grega-multi-v6.0c-64k\\special_tokens_map.json",
+          "sha256": "1868fac9cad3df300b8de44b14282985713ad96d2564a58cd4392a9f9d413c08",
+          "rozmiar_bajtow": 81
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\grega-multi-v6.0c-64k\\tokenizer.json",
+          "sha256": "7780523e105e2718870560a339dc9bc4e2c579bf35e55db9f08bdbbe2ab6a032",
+          "rozmiar_bajtow": 4733777
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\grega-multi-v6.0c-64k\\tokenizer_config.json",
+          "sha256": "43704d4f0970fa33bfe223f4588050acc528d5c582f9b7959980eb3a1f18d3c7",
+          "rozmiar_bajtow": 331
+        }
+      ],
+      "glowny_plik_sha256": "7780523e105e2718870560a339dc9bc4e2c579bf35e55db9f08bdbbe2ab6a032",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.081486587923801,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "pOnczek-v4-128k",
+      "nazwa_tabeli": "SlayerLab/pOnczek-v4-128k",
+      "repo": "SlayerLab/pOnczek-v4-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "9286983853f906edeb1e0c51f446069aebf9eaa9",
+      "revision": "9286983853f906edeb1e0c51f446069aebf9eaa9",
+      "measured_revision": "9286983853f906edeb1e0c51f446069aebf9eaa9",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 130816,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\pOnczek-v4-128k\\special_tokens_map.json",
+          "sha256": "333f5da4976ed36cc13ee8526a4787dd98fa5856d0301f0bfd0a0c0c688a5853",
+          "rozmiar_bajtow": 507
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\pOnczek-v4-128k\\tokenizer.json",
+          "sha256": "357d2ea394c9d94b481e610dd793fcb56a43a3aa7c786e3782a3024ed7fcd264",
+          "rozmiar_bajtow": 5076077
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\pOnczek-v4-128k\\tokenizer_config.json",
+          "sha256": "5cf6b01fe1c03c86ca2dfbf1405ec55b378182795289453f2cb5f2c8fbf411ed",
+          "rozmiar_bajtow": 261
+        }
+      ],
+      "glowny_plik_sha256": "357d2ea394c9d94b481e610dd793fcb56a43a3aa7c786e3782a3024ed7fcd264",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.781285200347473,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "HIP-BEAT",
+      "nazwa_tabeli": "PiotrSty/HIP-BEAT",
+      "repo": "PiotrSty/HIP-BEAT",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6",
+      "revision": "bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6",
+      "measured_revision": "bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\HIP-BEAT\\tokenizer.json",
+          "sha256": "32303b4d21c26bf38b9ca3ea044c5ba0b58e4b0a3547eb479287ed51302d3fa7",
+          "rozmiar_bajtow": 2728696
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\HIP-BEAT\\tokenizer_config.json",
+          "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba",
+          "rozmiar_bajtow": 133
+        }
+      ],
+      "glowny_plik_sha256": "32303b4d21c26bf38b9ca3ea044c5ba0b58e4b0a3547eb479287ed51302d3fa7",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.991961673009246,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "HIP-BEAT-256k",
+      "nazwa_tabeli": "PiotrSty/HIP-BEAT-256k",
+      "repo": "PiotrSty/HIP-BEAT-256k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "4a9e511ca9960bd73f08b22b7b5649d84f804368",
+      "revision": "4a9e511ca9960bd73f08b22b7b5649d84f804368",
+      "measured_revision": "4a9e511ca9960bd73f08b22b7b5649d84f804368",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 262144,
+      "vocab_size": 262144,
+      "rozmiar_slownika_z_tablicy": 262144,
+      "rozmiar_slownika_wczytany": 262144,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\HIP-BEAT-256k\\tokenizer.json",
+          "sha256": "0cd799d761e147c4bbda524c31212f215b4640cabdfad11d3b2fef361814a63c",
+          "rozmiar_bajtow": 5867115
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\HIP-BEAT-256k\\tokenizer_config.json",
+          "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba",
+          "rozmiar_bajtow": 133
+        }
+      ],
+      "glowny_plik_sha256": "0cd799d761e147c4bbda524c31212f215b4640cabdfad11d3b2fef361814a63c",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 5.378923613294525,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-superbpe-32k",
+      "nazwa_tabeli": "PiotrSty/slayer-tokenizer-superbpe-32k",
+      "repo": "PiotrSty/slayer-tokenizer-superbpe-32k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "889eccd493d09ea7fe2bfde07d427053f7da5c39",
+      "revision": "889eccd493d09ea7fe2bfde07d427053f7da5c39",
+      "measured_revision": "889eccd493d09ea7fe2bfde07d427053f7da5c39",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32750,
+      "vocab_size": 32750,
+      "rozmiar_slownika_z_tablicy": 32750,
+      "rozmiar_slownika_wczytany": 32750,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-32k\\tokenizer.json",
+          "sha256": "6e3b48e191962c1bdde9dd112e8252f72d484e56109f6c473f573b1306305e5c",
+          "rozmiar_bajtow": 1547800
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-32k\\tokenizer_config.json",
+          "sha256": "44b6a7db064206b4463b2d7d7c750b3e23158e884603b418207847c2b33a90ce",
+          "rozmiar_bajtow": 237
+        }
+      ],
+      "glowny_plik_sha256": "6e3b48e191962c1bdde9dd112e8252f72d484e56109f6c473f573b1306305e5c",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.473923167897402,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-superbpe-64k",
+      "nazwa_tabeli": "PiotrSty/slayer-tokenizer-superbpe-64k",
+      "repo": "PiotrSty/slayer-tokenizer-superbpe-64k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "7e084ef4f8ad0cb82cbc354d681ecefcd9d2caca",
+      "revision": "7e084ef4f8ad0cb82cbc354d681ecefcd9d2caca",
+      "measured_revision": "7e084ef4f8ad0cb82cbc354d681ecefcd9d2caca",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 63982,
+      "vocab_size": 63982,
+      "rozmiar_slownika_z_tablicy": 63982,
+      "rozmiar_slownika_wczytany": 63982,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-64k\\tokenizer.json",
+          "sha256": "677025ee10878664a495333aac1cb02d6241da4a1fa9ae1aa3ff23f62fda66f8",
+          "rozmiar_bajtow": 3177958
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-64k\\tokenizer_config.json",
+          "sha256": "44b6a7db064206b4463b2d7d7c750b3e23158e884603b418207847c2b33a90ce",
+          "rozmiar_bajtow": 237
+        }
+      ],
+      "glowny_plik_sha256": "677025ee10878664a495333aac1cb02d6241da4a1fa9ae1aa3ff23f62fda66f8",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.951896361733409,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-superbpe-128k",
+      "nazwa_tabeli": "PiotrSty/slayer-tokenizer-superbpe-128k",
+      "repo": "PiotrSty/slayer-tokenizer-superbpe-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "b1dca41adf8e5ed9a249ef48ac33f83383c1cf18",
+      "revision": "b1dca41adf8e5ed9a249ef48ac33f83383c1cf18",
+      "measured_revision": "b1dca41adf8e5ed9a249ef48ac33f83383c1cf18",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131033,
+      "vocab_size": 131033,
+      "rozmiar_slownika_z_tablicy": 131033,
+      "rozmiar_slownika_wczytany": 131033,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-128k\\tokenizer.json",
+          "sha256": "32e047c468b2707288a94da065009694c1b7e1f636fb62e38a50ae39d9edec60",
+          "rozmiar_bajtow": 6656336
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-128k\\tokenizer_config.json",
+          "sha256": "1d6f38e00204cd767824cafbe74e9f059b43ba16b7b43b7b675c425296a4ab54",
+          "rozmiar_bajtow": 128
+        }
+      ],
+      "glowny_plik_sha256": "32e047c468b2707288a94da065009694c1b7e1f636fb62e38a50ae39d9edec60",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.785275679378722,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-superbpe-256k",
+      "nazwa_tabeli": "PiotrSty/slayer-tokenizer-superbpe-256k",
+      "repo": "PiotrSty/slayer-tokenizer-superbpe-256k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "c17f3418b8718a6205cd0e9ed1ce4b4f36526e13",
+      "revision": "c17f3418b8718a6205cd0e9ed1ce4b4f36526e13",
+      "measured_revision": "c17f3418b8718a6205cd0e9ed1ce4b4f36526e13",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 262105,
+      "vocab_size": 262105,
+      "rozmiar_slownika_z_tablicy": 262105,
+      "rozmiar_slownika_wczytany": 262105,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-256k\\tokenizer.json",
+          "sha256": "e5e3f503e9e004949c3cf56bcbb00708988d8adfef77d0151315daf384adde88",
+          "rozmiar_bajtow": 14010482
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-superbpe-256k\\tokenizer_config.json",
+          "sha256": "1d6f38e00204cd767824cafbe74e9f059b43ba16b7b43b7b675c425296a4ab54",
+          "rozmiar_bajtow": 128
+        }
+      ],
+      "glowny_plik_sha256": "e5e3f503e9e004949c3cf56bcbb00708988d8adfef77d0151315daf384adde88",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 5.289527842880337,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "HIP-tokenizer",
+      "nazwa_tabeli": "PiotrSty/HIP-tokenizer",
+      "repo": "PiotrSty/HIP-tokenizer",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "b14c5c9f49a16d217288f7f7130333e83bafa921",
+      "revision": "b14c5c9f49a16d217288f7f7130333e83bafa921",
+      "measured_revision": "b14c5c9f49a16d217288f7f7130333e83bafa921",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 262105,
+      "vocab_size": 262105,
+      "rozmiar_slownika_z_tablicy": 262105,
+      "rozmiar_slownika_wczytany": 262105,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\HIP-tokenizer\\tokenizer.json",
+          "sha256": "04e6fc5763e789036e60c19bf7c9048c44c7a43f58019fe10d0864d3ef253260",
+          "rozmiar_bajtow": 7326147
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\HIP-tokenizer\\tokenizer_config.json",
+          "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba",
+          "rozmiar_bajtow": 133
+        }
+      ],
+      "glowny_plik_sha256": "04e6fc5763e789036e60c19bf7c9048c44c7a43f58019fe10d0864d3ef253260",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 5.402260552328546,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "HIP-tokenizer-128k",
+      "nazwa_tabeli": "PiotrSty/HIP-tokenizer-128k",
+      "repo": "PiotrSty/HIP-tokenizer-128k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "dec8f16bdc4d77033719776cfc626d4bbdc84cbb",
+      "revision": "dec8f16bdc4d77033719776cfc626d4bbdc84cbb",
+      "measured_revision": "dec8f16bdc4d77033719776cfc626d4bbdc84cbb",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131033,
+      "vocab_size": 131033,
+      "rozmiar_slownika_z_tablicy": 131033,
+      "rozmiar_slownika_wczytany": 131033,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\HIP-tokenizer-128k\\tokenizer.json",
+          "sha256": "6ff7e8d43b069e17ba3f25ce254416e0d0263d9639913db604e25f8c80c30d0e",
+          "rozmiar_bajtow": 3518002
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\HIP-tokenizer-128k\\tokenizer_config.json",
+          "sha256": "a3b19ac5b47c98c30d446bb2fd11799b029ca59fe13e422e45589d2c630f0aba",
+          "rozmiar_bajtow": 133
+        }
+      ],
+      "glowny_plik_sha256": "6ff7e8d43b069e17ba3f25ce254416e0d0263d9639913db604e25f8c80c30d0e",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.902251186090589,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "CILLM-Splot-PL-128K",
+      "nazwa_tabeli": "ciborro/CILLM-Splot-PL-128K",
+      "repo": "ciborro/CILLM-Splot-PL-128K",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "2b86a50c2fccb4b9990b0393a1ead22acb58cca5",
+      "revision": "2b86a50c2fccb4b9990b0393a1ead22acb58cca5",
+      "measured_revision": "2b86a50c2fccb4b9990b0393a1ead22acb58cca5",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\CILLM-Splot-PL-128K\\tokenizer.json",
+          "sha256": "b25458ee93c7657730d4b8ed8b34e8772219c81c3101a3bab912d6319b0eb718",
+          "rozmiar_bajtow": 4987753
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\CILLM-Splot-PL-128K\\tokenizer_config.json",
+          "sha256": "3dc7363775096806849716e9f59ffacbffa70ed2d0f0b611531a14b82b51fe7e",
+          "rozmiar_bajtow": 92
+        }
+      ],
+      "glowny_plik_sha256": "b25458ee93c7657730d4b8ed8b34e8772219c81c3101a3bab912d6319b0eb718",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 3.66684371535479,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "CILLM-Splot-Multi-128K",
+      "nazwa_tabeli": "ciborro/CILLM-Splot-Multi-128K",
+      "repo": "ciborro/CILLM-Splot-Multi-128K",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "6d6137f53cdce0d2daf6a1ccb77eaf4314c65e1b",
+      "revision": "6d6137f53cdce0d2daf6a1ccb77eaf4314c65e1b",
+      "measured_revision": "6d6137f53cdce0d2daf6a1ccb77eaf4314c65e1b",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131072,
+      "vocab_size": 131072,
+      "rozmiar_slownika_z_tablicy": 131072,
+      "rozmiar_slownika_wczytany": 131072,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\CILLM-Splot-Multi-128K\\tokenizer.json",
+          "sha256": "1aece5eaaee1ae5e78eebc255ef8530a455ea588a1e7b644a7cc9f11a16afa5c",
+          "rozmiar_bajtow": 4786687
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\CILLM-Splot-Multi-128K\\tokenizer_config.json",
+          "sha256": "3dc7363775096806849716e9f59ffacbffa70ed2d0f0b611531a14b82b51fe7e",
+          "rozmiar_bajtow": 92
+        }
+      ],
+      "glowny_plik_sha256": "1aece5eaaee1ae5e78eebc255ef8530a455ea588a1e7b644a7cc9f11a16afa5c",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.029469622000665,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizatorex-2.2-32k",
+      "nazwa_tabeli": "SlayerLab/tokenizatorex-2.2-32k",
+      "repo": "SlayerLab/tokenizatorex-2.2-32k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "91a3e21c0b650e09afa7da3294e4e0a1222a7547",
+      "revision": "91a3e21c0b650e09afa7da3294e4e0a1222a7547",
+      "measured_revision": "91a3e21c0b650e09afa7da3294e4e0a1222a7547",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32000,
+      "vocab_size": 32000,
+      "rozmiar_slownika_z_tablicy": 32000,
+      "rozmiar_slownika_wczytany": 31999,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-32k\\tokenizer.json",
+          "sha256": "8b5282f413e0fbef69303dddd1c9d07098da82adb100ee2d033deb34b8e7a5fa",
+          "rozmiar_bajtow": 2436745
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-32k\\tokenizer_config.json",
+          "sha256": "8a351e5381dfe8c1ca60ddda87c04e91f63a26b2157b98abd8c0344c3e6c4b69",
+          "rozmiar_bajtow": 124
+        }
+      ],
+      "glowny_plik_sha256": "8b5282f413e0fbef69303dddd1c9d07098da82adb100ee2d033deb34b8e7a5fa",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": true,
+      "baseline": 3.121119037025061,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 17,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "CILLM-Splot-Multi-256K",
+      "nazwa_tabeli": "ciborro/CILLM-Splot-Multi-256K",
+      "repo": "ciborro/CILLM-Splot-Multi-256K",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "81acd16be66b0c029c566a34d78123ca4e622444",
+      "revision": "81acd16be66b0c029c566a34d78123ca4e622444",
+      "measured_revision": "81acd16be66b0c029c566a34d78123ca4e622444",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 262144,
+      "vocab_size": 262144,
+      "rozmiar_slownika_z_tablicy": 262144,
+      "rozmiar_slownika_wczytany": 262144,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\CILLM-Splot-Multi-256K\\tokenizer.json",
+          "sha256": "a6f2773bc87de446992c0fcdea25afb7c87420dda4c339bfce1729cf8411148f",
+          "rozmiar_bajtow": 5923161
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\CILLM-Splot-Multi-256K\\tokenizer_config.json",
+          "sha256": "3dc7363775096806849716e9f59ffacbffa70ed2d0f0b611531a14b82b51fe7e",
+          "rozmiar_bajtow": 92
+        }
+      ],
+      "glowny_plik_sha256": "a6f2773bc87de446992c0fcdea25afb7c87420dda4c339bfce1729cf8411148f",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 5.764735656970066,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v10-32k-pathpiece",
+      "nazwa_tabeli": "Slayer v10 · 32K PathPiece",
+      "repo": "SlayerLab/slayer-tokenizer-v10-32k-pathpiece",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "d0ef0ab796a2cbcd4a73a26becd14fadf9344ad3",
+      "revision": "d0ef0ab796a2cbcd4a73a26becd14fadf9344ad3",
+      "measured_revision": "d0ef0ab796a2cbcd4a73a26becd14fadf9344ad3",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 32768,
+      "vocab_size": 32768,
+      "rozmiar_slownika_z_tablicy": 32768,
+      "rozmiar_slownika_wczytany": 32512,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-32k-pathpiece\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-32k-pathpiece\\tokenizer.json",
+          "sha256": "8de19ba5868c9047b57401cecf8e9ac1f72fad1d8552e8652f1a74309f73bc1d",
+          "rozmiar_bajtow": 1135870
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-32k-pathpiece\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "8de19ba5868c9047b57401cecf8e9ac1f72fad1d8552e8652f1a74309f73bc1d",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 4.0225576894455894,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "slayer-tokenizer-v10-256k-pathpiece",
+      "nazwa_tabeli": "Slayer v10 · 256K PathPiece",
+      "repo": "SlayerLab/slayer-tokenizer-v10-256k-pathpiece",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": null,
+      "rewizja": "5889fb373bff98db8e46b1ca5b97f3a7e2525ead",
+      "revision": "5889fb373bff98db8e46b1ca5b97f3a7e2525ead",
+      "measured_revision": "5889fb373bff98db8e46b1ca5b97f3a7e2525ead",
+      "klasa": "256K",
+      "class": "256K",
+      "rozmiar_slownika": 262144,
+      "vocab_size": 262144,
+      "rozmiar_slownika_z_tablicy": 262144,
+      "rozmiar_slownika_wczytany": 262144,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-256k-pathpiece\\special_tokens_map.json",
+          "sha256": "dc55d529964049e1caa5247dc3b318fb833a9eddc8d8d61914715314211354c8",
+          "rozmiar_bajtow": 73
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-256k-pathpiece\\tokenizer.json",
+          "sha256": "2899981a6312d1a3f922e42b6927547262b49fd0cc71176aa675b13b70e46573",
+          "rozmiar_bajtow": 9517984
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\slayer-tokenizer-v10-256k-pathpiece\\tokenizer_config.json",
+          "sha256": "948f0db5988f7b1cdefd8f9c5270e3bd1e052e606341a16daebc87bb3bf60a0c",
+          "rozmiar_bajtow": 298
+        }
+      ],
+      "glowny_plik_sha256": "2899981a6312d1a3f922e42b6927547262b49fd0cc71176aa675b13b70e46573",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": 5.559559978607619,
+      "baseline_z_n_zbiorow": 11,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizatorex-2.2-16k",
+      "nazwa_tabeli": null,
+      "repo": "SlayerLab/tokenizatorex-2.2-16k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": "tokenizatorex-2.2",
+      "rewizja": "61756ddc659ec658a68f847e7c6fb348ee1ad2d9",
+      "revision": "61756ddc659ec658a68f847e7c6fb348ee1ad2d9",
+      "measured_revision": "61756ddc659ec658a68f847e7c6fb348ee1ad2d9",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 15999,
+      "vocab_size": 15999,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-16k\\tokenizer.json",
+          "sha256": "0398d9917fd1eebc2c9b931d6021573178c4090f15642fec93c5b7b2c840ba05",
+          "rozmiar_bajtow": 1208023
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-16k\\tokenizer_config.json",
+          "sha256": "8a351e5381dfe8c1ca60ddda87c04e91f63a26b2157b98abd8c0344c3e6c4b69",
+          "rozmiar_bajtow": 124
+        }
+      ],
+      "glowny_plik_sha256": "0398d9917fd1eebc2c9b931d6021573178c4090f15642fec93c5b7b2c840ba05",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": true,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 17,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizatorex-2.2-24k",
+      "nazwa_tabeli": null,
+      "repo": "SlayerLab/tokenizatorex-2.2-24k",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": "tokenizatorex-2.2",
+      "rewizja": "b8df5858c8f8a2e74e5f6b3e8da8ded6da58f16d",
+      "revision": "b8df5858c8f8a2e74e5f6b3e8da8ded6da58f16d",
+      "measured_revision": "b8df5858c8f8a2e74e5f6b3e8da8ded6da58f16d",
+      "klasa": "poza",
+      "class": "poza",
+      "rozmiar_slownika": 23999,
+      "vocab_size": 23999,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-24k\\tokenizer.json",
+          "sha256": "2bd5df7afefdc53a8a286b4a2c05535eb35d32958368ad76d0ce3edd358ba3e4",
+          "rozmiar_bajtow": 1817561
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-24k\\tokenizer_config.json",
+          "sha256": "8a351e5381dfe8c1ca60ddda87c04e91f63a26b2157b98abd8c0344c3e6c4b69",
+          "rozmiar_bajtow": 124
+        }
+      ],
+      "glowny_plik_sha256": "2bd5df7afefdc53a8a286b4a2c05535eb35d32958368ad76d0ce3edd358ba3e4",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": true,
+      "czy_nasz": true,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 17,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizatorex-2.2-32k-lossless",
+      "nazwa_tabeli": null,
+      "repo": "SlayerLab/tokenizatorex-2.2-32k-lossless",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": "tokenizatorex-2.2",
+      "rewizja": "662ed466aa05b47584479c6515f78d1d79072058",
+      "revision": "662ed466aa05b47584479c6515f78d1d79072058",
+      "measured_revision": "662ed466aa05b47584479c6515f78d1d79072058",
+      "klasa": "32K",
+      "class": "32K",
+      "rozmiar_slownika": 31999,
+      "vocab_size": 31999,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-32k-lossless\\special_tokens_map.json",
+          "sha256": "ad384b4d6cd35fbe87e78f5a5b793e2dfaf745baaee5536b0bed9f4a4d0e08a2",
+          "rozmiar_bajtow": 35
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-32k-lossless\\tokenizer.json",
+          "sha256": "5a3013673026226868d7f030fa38fec6f7c2461c748c8c67a23a2edb01419175",
+          "rozmiar_bajtow": 1229958
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-32k-lossless\\tokenizer_config.json",
+          "sha256": "8a351e5381dfe8c1ca60ddda87c04e91f63a26b2157b98abd8c0344c3e6c4b69",
+          "rozmiar_bajtow": 124
+        }
+      ],
+      "glowny_plik_sha256": "5a3013673026226868d7f030fa38fec6f7c2461c748c8c67a23a2edb01419175",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": true,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizatorex-2.2-64k-lossless",
+      "nazwa_tabeli": null,
+      "repo": "SlayerLab/tokenizatorex-2.2-64k-lossless",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": "tokenizatorex-2.2",
+      "rewizja": "10f17022f69a1fd413dc78373b266a6914a89dd1",
+      "revision": "10f17022f69a1fd413dc78373b266a6914a89dd1",
+      "measured_revision": "10f17022f69a1fd413dc78373b266a6914a89dd1",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65535,
+      "vocab_size": 65535,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-64k-lossless\\special_tokens_map.json",
+          "sha256": "ad384b4d6cd35fbe87e78f5a5b793e2dfaf745baaee5536b0bed9f4a4d0e08a2",
+          "rozmiar_bajtow": 35
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-64k-lossless\\tokenizer.json",
+          "sha256": "a0347bc2ea09fb8817823267dc853bd77cf0af72c1cd00b32049b861a93edc6e",
+          "rozmiar_bajtow": 2695778
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-64k-lossless\\tokenizer_config.json",
+          "sha256": "8a351e5381dfe8c1ca60ddda87c04e91f63a26b2157b98abd8c0344c3e6c4b69",
+          "rozmiar_bajtow": 124
+        }
+      ],
+      "glowny_plik_sha256": "a0347bc2ea09fb8817823267dc853bd77cf0af72c1cd00b32049b861a93edc6e",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": true,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "tokenizatorex-2.2-128k-lossless",
+      "nazwa_tabeli": null,
+      "repo": "SlayerLab/tokenizatorex-2.2-128k-lossless",
+      "repo_type": "model",
+      "zrodlo_dodatkowe": "tokenizatorex-2.2",
+      "rewizja": "e1e1ffc3a8b53de6ea1bd568b76a98f5cf7aa97d",
+      "revision": "e1e1ffc3a8b53de6ea1bd568b76a98f5cf7aa97d",
+      "measured_revision": "e1e1ffc3a8b53de6ea1bd568b76a98f5cf7aa97d",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 131071,
+      "vocab_size": 131071,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "special_tokens_map.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-128k-lossless\\special_tokens_map.json",
+          "sha256": "ad384b4d6cd35fbe87e78f5a5b793e2dfaf745baaee5536b0bed9f4a4d0e08a2",
+          "rozmiar_bajtow": 35
+        },
+        {
+          "plik_w_repo": "tokenizer.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-128k-lossless\\tokenizer.json",
+          "sha256": "3f044eb2ee36c139f9895fc8a88d762c3117a1a0373a027aa6a553de35033e03",
+          "rozmiar_bajtow": 5754352
+        },
+        {
+          "plik_w_repo": "tokenizer_config.json",
+          "hf_cache": "hf_cache\\tokenizatorex-2.2-128k-lossless\\tokenizer_config.json",
+          "sha256": "8a351e5381dfe8c1ca60ddda87c04e91f63a26b2157b98abd8c0344c3e6c4b69",
+          "rozmiar_bajtow": 124
+        }
+      ],
+      "glowny_plik_sha256": "3f044eb2ee36c139f9895fc8a88d762c3117a1a0373a027aa6a553de35033e03",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": true,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "grega-v5.2-64k",
+      "nazwa_tabeli": null,
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "rewizja": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "measured_revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65280,
+      "vocab_size": 65280,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "GregA/published/v5.2/GregA-v5.2-64k.json",
+          "hf_cache": "hf_cache\\grega-v5.2-64k\\GregA\\published\\v5.2\\GregA-v5.2-64k.json",
+          "sha256": "6f54d40fe79a5acaf7a8c6b2a02a07eccbac678657d7a5618c17bc470c0849b5",
+          "rozmiar_bajtow": 4796106
+        }
+      ],
+      "glowny_plik_sha256": "6f54d40fe79a5acaf7a8c6b2a02a07eccbac678657d7a5618c17bc470c0849b5",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "grega-v5.2-128k",
+      "nazwa_tabeli": null,
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "rewizja": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "measured_revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "klasa": "128K",
+      "class": "128K",
+      "rozmiar_slownika": 130816,
+      "vocab_size": 130816,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "GregA/published/v5.2/GregA-v5.2-128k.json",
+          "hf_cache": "hf_cache\\grega-v5.2-128k\\GregA\\published\\v5.2\\GregA-v5.2-128k.json",
+          "sha256": "b264754e0583aac971bc30e6f1a72616b1c24777d072d9a424a5923fe2c63925",
+          "rozmiar_bajtow": 9827462
+        }
+      ],
+      "glowny_plik_sha256": "b264754e0583aac971bc30e6f1a72616b1c24777d072d9a424a5923fe2c63925",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tokv2-F0-cl",
+      "nazwa_tabeli": null,
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "rewizja": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "measured_revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65280,
+      "vocab_size": 65280,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tokv2/final/F0-cl.json",
+          "hf_cache": "hf_cache\\ania-tokv2-F0-cl\\Ania\\tokv2\\final\\F0-cl.json",
+          "sha256": "45f2abdee7b9464a43290546b6b049a91888905b2baaeec1138f6ddff2b1b41a",
+          "rozmiar_bajtow": 4740758
+        }
+      ],
+      "glowny_plik_sha256": "45f2abdee7b9464a43290546b6b049a91888905b2baaeec1138f6ddff2b1b41a",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tokv2-F1-cl",
+      "nazwa_tabeli": null,
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "rewizja": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "measured_revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65280,
+      "vocab_size": 65280,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tokv2/final/F1-cl.json",
+          "hf_cache": "hf_cache\\ania-tokv2-F1-cl\\Ania\\tokv2\\final\\F1-cl.json",
+          "sha256": "c5d8b322d909ed25dd73d4018632f0c9c15a936da8f3bfd2a6c0b9b7e6af9484",
+          "rozmiar_bajtow": 4293334
+        }
+      ],
+      "glowny_plik_sha256": "c5d8b322d909ed25dd73d4018632f0c9c15a936da8f3bfd2a6c0b9b7e6af9484",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tokv2-F2-kur40dr",
+      "nazwa_tabeli": null,
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "rewizja": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "measured_revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65280,
+      "vocab_size": 65280,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tokv2/final/F2-kur40dr.json",
+          "hf_cache": "hf_cache\\ania-tokv2-F2-kur40dr\\Ania\\tokv2\\final\\F2-kur40dr.json",
+          "sha256": "3e9cd7ac56381e6a1dbb3a680f5dba3e3ede71c7f362a773f0e980586d2e7bb9",
+          "rozmiar_bajtow": 4290033
+        }
+      ],
+      "glowny_plik_sha256": "3e9cd7ac56381e6a1dbb3a680f5dba3e3ede71c7f362a773f0e980586d2e7bb9",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    },
+    {
+      "nazwa": "ania-tokv2-F3-clT",
+      "nazwa_tabeli": null,
+      "repo": "github.com/slayerlabs/tokenizer",
+      "repo_type": "github",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "rewizja": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "measured_revision": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "klasa": "64K",
+      "class": "64K",
+      "rozmiar_slownika": 65280,
+      "vocab_size": 65280,
+      "rozmiar_slownika_z_tablicy": null,
+      "rozmiar_slownika_wczytany": null,
+      "pliki": [
+        {
+          "plik_w_repo": "Ania/tokv2/final/F3-clT.json",
+          "hf_cache": "hf_cache\\ania-tokv2-F3-clT\\Ania\\tokv2\\final\\F3-clT.json",
+          "sha256": "ded103f804b057dce82045f76429922cb198481b329f089633b24ba0fd9007bd",
+          "rozmiar_bajtow": 4302402
+        }
+      ],
+      "glowny_plik_sha256": "ded103f804b057dce82045f76429922cb198481b329f089633b24ba0fd9007bd",
+      "sposob_wczytania": "tokenizers",
+      "czy_ma_normalizacje": false,
+      "czy_nasz": false,
+      "baseline": null,
+      "baseline_z_n_zbiorow": null,
+      "status": "gotowy",
+      "powod_braku": null,
+      "test_offline_20": {
+        "wczytano": true,
+        "sposob": "tokenizers",
+        "koduje": 20,
+        "dekoduje": 20,
+        "roundtrip_dokladny": 20,
+        "n_tekstow": 20,
+        "blad": null
+      }
+    }
+  ],
+  "duplikaty_pominiete": [
+    {
+      "id_kandydata": "tokenizatorex-2.2-32k",
+      "repo": "SlayerLab/tokenizatorex-2.2-32k",
+      "rewizja_kandydata": "91a3e21c0b650e09afa7da3294e4e0a1222a7547",
+      "zrodlo_dodatkowe": "tokenizatorex-2.2",
+      "glowny_plik_sha256": "8b5282f413e0fbef69303dddd1c9d07098da82adb100ee2d033deb34b8e7a5fa",
+      "duplikat_wpisu": "tokenizatorex-2.2-32k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "grega-multi-v6.0c-64k-github",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "7780523e105e2718870560a339dc9bc4e2c579bf35e55db9f08bdbbe2ab6a032",
+      "duplikat_wpisu": "grega-multi-v6.0c-64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "grega-multi-v6.0c-128k-github",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "77c2b3a981cea32339f8af1da94578c74549bbaf25f33d424a31067407b78c4c",
+      "duplikat_wpisu": "grega-multi-v6.0c-128k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "slayer-v8-64k-github-head",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "42fd68001620360a229ab58b06ec2036b67ade70b7becacb64643122e3d67ec0",
+      "duplikat_wpisu": "slayer-v8-64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-tokenizer",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "a6d538f9e083e85f91407c6ad9f8285694a9b702caa9d6b9ed0227320c5b84c7",
+      "duplikat_wpisu": "pOnczek-v3-64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-128k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "bbc09d81876d0c1fe58184a01eb2020dd3e89fd7446a32c97d413eeca5fb478f",
+      "duplikat_wpisu": "pOnczek-early-128k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-96k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "8255b233545694615a5c70936c2f656a0c0406d29198c00e27c0a4a6c0fbc4a5",
+      "duplikat_wpisu": "pOnczek-96k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-v1-64k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "edc190297a5f43e4dbc41dbbe6e34a7befccd863b730eb2b40c7b45d4b7a5778",
+      "duplikat_wpisu": "pOnczek-v1-64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-v2-64k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "02c1be6c917d15321465d5bf91a76ef13d2cd29075a3320eaa3fda9388899a1a",
+      "duplikat_wpisu": "pOnczek-v2-64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-v3-32k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "633c67be5096c8ea0b268852fd54d62262310eadab3339504d2c8613bc22cc03",
+      "duplikat_wpisu": "pOnczek-v3-32k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-v3-64k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "a6d538f9e083e85f91407c6ad9f8285694a9b702caa9d6b9ed0227320c5b84c7",
+      "duplikat_wpisu": "pOnczek-v3-64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ponczek-v3-128k",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "52213d0cdacbd03244ebdcb806cdb92c63544e573a5372870f1c104b38cee75f",
+      "duplikat_wpisu": "pOnczek-v3-128k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ania-tok64k-github-head",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "a50a17c01607c8e2a45a23164b61efdbef271f0c045381762a5a06415899b77c",
+      "duplikat_wpisu": "ania-tok64k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ania-tok128k-github-head",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "a1fb6e5e4e39e33571ebe1bffa8433b065bc36d7b4123acf4cb5b8807bfecb8f",
+      "duplikat_wpisu": "ania-tok128k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ania-tok160k-github-head",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "7328c6e6ce68026a79dd20c28a1efc4f0fbb1382223827748a254ed68de336a1",
+      "duplikat_wpisu": "ania-tok160k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    },
+    {
+      "id_kandydata": "ania-tok200k-github-head",
+      "repo": "github.com/slayerlabs/tokenizer",
+      "rewizja_kandydata": "418e07d22ee08efa62360c3a42071da842d7aeb4",
+      "zrodlo_dodatkowe": "github-slayerlabs-tokenizer",
+      "glowny_plik_sha256": "73a47ee1e44b99a999fc14aa58b1608ad7e238fdd1af367b1017b15f7feecc77",
+      "duplikat_wpisu": "ania-tok200k",
+      "powod": "identyczny SHA-256 glownego pliku tokenizera jak wpis wczesniejszy"
+    }
+  ]
+}

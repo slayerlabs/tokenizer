@@ -1,0 +1,29 @@
+miara,wariant,klasa,nazwa,wartosc,ci95_dolny,ci95_gorny,z
+rho,glowna,32K,,0.946052,0.801188,0.949009,16
+rho,glowna,64K,,0.771429,0.757143,0.782143,15
+rho,glowna,128K,,0.764935,0.738961,0.793506,21
+rho,glowna,256K,,0.928571,0.928571,0.964286,7
+rho,bez EN-BENCH,32K,,0.940139,0.937134,0.949009,16
+rho,bez EN-BENCH,64K,,0.771429,0.771429,0.789286,15
+rho,bez EN-BENCH,128K,,0.78961,0.779221,0.81039,21
+rho,bez EN-BENCH,256K,,0.964286,0.928571,0.964286,7
+rho,rowna waga sesji,32K,,0.490765,0.490765,0.499634,16
+rho,rowna waga sesji,64K,,0.742857,0.735714,0.753571,15
+rho,rowna waga sesji,128K,,0.712987,0.7,0.727273,21
+rho,rowna waga sesji,256K,,1,1,1,7
+rho,"bez EN-BENCH, rowna waga",32K,,0.966747,0.940093,0.987442,16
+rho,"bez EN-BENCH, rowna waga",64K,,0.789286,0.785714,0.796429,15
+rho,"bez EN-BENCH, rowna waga",128K,,0.828571,0.809091,0.837662,21
+rho,"bez EN-BENCH, rowna waga",256K,,0.964286,0.964286,0.964286,7
+miejsce,glowna,32K,tokenizatorex-2.2-32k,7,,,17
+miejsce,glowna,64K,tokenizatorex-2.2-64k-lossless,21,,,21
+miejsce,glowna,128K,tokenizatorex-2.2-128k-lossless,20,,,23
+miejsce,bez EN-BENCH,32K,tokenizatorex-2.2-32k,9,,,17
+miejsce,bez EN-BENCH,64K,tokenizatorex-2.2-64k-lossless,21,,,21
+miejsce,bez EN-BENCH,128K,tokenizatorex-2.2-128k-lossless,21,,,23
+miejsce,rowna waga sesji,32K,tokenizatorex-2.2-32k,11,,,17
+miejsce,rowna waga sesji,64K,tokenizatorex-2.2-64k-lossless,20,,,21
+miejsce,rowna waga sesji,128K,tokenizatorex-2.2-128k-lossless,19,,,23
+miejsce,"bez EN-BENCH, rowna waga",32K,tokenizatorex-2.2-32k,6,,,17
+miejsce,"bez EN-BENCH, rowna waga",64K,tokenizatorex-2.2-64k-lossless,20,,,21
+miejsce,"bez EN-BENCH, rowna waga",128K,tokenizatorex-2.2-128k-lossless,17,,,23

@@ -1,0 +1,72 @@
+porownanie,A,B,grupa,A_bajty_na_token,B_bajty_na_token,roznica_A_minus_B,roznica_procent,ci95_dolny,ci95_gorny,w_granicach_rozrzutu
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,calosc,2.971582,2.924312,0.047270,1.616460,0.040205,0.055197,nie
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,polska proza,3.313389,3.269171,0.044218,1.352575,0.041996,0.047647,nie
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,kod,3.075443,3.013518,0.061925,2.054906,0.057579,0.065999,nie
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,json,2.848351,2.810027,0.038324,1.363840,0.029626,0.053003,nie
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,sciezki,2.301330,2.280598,0.020733,0.909091,0.012126,0.054226,nie
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,terminal,2.983435,2.930603,0.052832,1.802753,0.046665,0.059289,nie
+v10 32K: PathPiece - BPE,slayer-tokenizer-v10-32k-pathpiece,TokAB250M-C-bpe-v10-32k,md,3.262088,3.200695,0.061393,1.918105,0.053231,0.071584,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,calosc,3.066758,3.017700,0.049057,1.625646,0.041873,0.056797,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,polska proza,3.501749,3.436451,0.065298,1.900155,0.062714,0.069625,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,kod,3.330728,3.265456,0.065272,1.998860,0.056958,0.075899,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,json,2.907200,2.861146,0.046054,1.609637,0.034076,0.066480,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,sciezki,2.384059,2.350583,0.033476,1.424141,0.022647,0.083272,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,terminal,3.108521,3.059220,0.049302,1.611575,0.045137,0.053702,nie
+v11.1 64K: PathPiece - BPE,slayer-tokenizer-v11.1-64k-pathpiece,slayer-tokenizer-v11.1-64k-bpe,md,3.272401,3.217855,0.054546,1.695101,0.044835,0.069352,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,calosc,3.210997,3.158900,0.052098,1.649235,0.043167,0.061166,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,polska proza,3.708710,3.638504,0.070206,1.929527,0.066686,0.076258,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,kod,3.462476,3.387966,0.074510,2.199244,0.065536,0.085739,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,json,3.045296,2.997164,0.048132,1.605919,0.033570,0.072923,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,sciezki,2.477384,2.421323,0.056061,2.315312,0.039116,0.092515,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,terminal,3.255130,3.202400,0.052731,1.646603,0.047903,0.057824,nie
+v11.1 96K: PathPiece - BPE,slayer-tokenizer-v11.1-96k-pathpiece,slayer-tokenizer-v11.1-96k-bpe,md,3.400844,3.342306,0.058537,1.751404,0.045137,0.078012,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,calosc,3.286742,3.234760,0.051982,1.606975,0.042658,0.061798,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,polska proza,3.823676,3.758371,0.065305,1.737586,0.062235,0.070204,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,kod,3.541358,3.464138,0.077221,2.229148,0.066691,0.089968,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,json,3.111888,3.062551,0.049336,1.610960,0.033281,0.076574,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,sciezki,2.496452,2.458605,0.037847,1.539387,0.027436,0.081484,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,terminal,3.331697,3.279791,0.051905,1.582580,0.046540,0.057407,nie
+v11.1 128K: PathPiece - BPE,slayer-tokenizer-v11.1-128k-pathpiece,slayer-tokenizer-v11.1-128k-bpe,md,3.507616,3.452011,0.055604,1.610776,0.043887,0.072079,nie
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,calosc,2.770354,2.924312,-0.153958,-5.264774,-0.174285,-0.132066,nie
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,polska proza,3.127134,3.269171,-0.142037,-4.344752,-0.148864,-0.130833,nie
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,kod,3.001137,3.013518,-0.012381,-0.410833,-0.051794,0.028012,tak
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,json,2.634535,2.810027,-0.175493,-6.245229,-0.207573,-0.131291,nie
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,sciezki,2.160042,2.280598,-0.120556,-5.286160,-0.148317,-0.023001,nie
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,terminal,2.801311,2.930603,-0.129292,-4.411777,-0.144634,-0.112964,nie
+ablacja 250M: SuperBPE v11.1 - BPE v10,TokAB250M-B-superbpe-v11.1-32k,TokAB250M-C-bpe-v10-32k,md,2.966460,3.200695,-0.234236,-7.318270,-0.309572,-0.164300,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,calosc,2.770354,2.573185,0.197168,7.662424,0.148304,0.247689,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,polska proza,3.127134,3.050924,0.076210,2.497922,0.059064,0.087669,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,kod,3.001137,2.613540,0.387597,14.830348,0.346532,0.425310,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,json,2.634535,2.447904,0.186630,7.624082,0.108499,0.318093,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,sciezki,2.160042,2.014753,0.145289,7.211238,0.097522,0.186890,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,terminal,2.801311,2.595319,0.205992,7.937071,0.173272,0.238553,nie
+ablacja 250M: SuperBPE v11.1 - Slayer1B,TokAB250M-B-superbpe-v11.1-32k,Slayer1B-1.10-Instruct-08.12,md,2.966460,2.797933,0.168527,6.023278,0.144310,0.198307,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,calosc,2.924312,2.573185,0.351127,13.645609,0.316810,0.388534,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,polska proza,3.269171,3.050924,0.218247,7.153474,0.198956,0.230691,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,kod,3.013518,2.613540,0.399978,15.304055,0.355075,0.439818,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,json,2.810027,2.447904,0.362123,14.793180,0.296402,0.468072,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,sciezki,2.280598,2.014753,0.265845,13.194902,0.163409,0.296528,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,terminal,2.930603,2.595319,0.335284,12.918796,0.308598,0.361934,nie
+ablacja 250M: BPE v10 - Slayer1B,TokAB250M-C-bpe-v10-32k,Slayer1B-1.10-Instruct-08.12,md,3.200695,2.797933,0.402763,14.395014,0.342563,0.472859,nie
+slayer v10 PathPiece: krok slownika,slayer-tokenizer-v10-128k-pathpiece,slayer-tokenizer-v10-32k-pathpiece,calosc,3.510085,2.971582,0.538503,18.121754,0.506571,0.576709,nie
+slayer v10 PathPiece: krok slownika,slayer-tokenizer-v10-128k-pathpiece,slayer-tokenizer-v10-32k-pathpiece,polska proza,4.002745,3.313389,0.689356,20.805156,0.665938,0.730016,nie
+slayer v10 PathPiece: krok slownika,slayer-tokenizer-v10-256k-pathpiece,slayer-tokenizer-v10-128k-pathpiece,calosc,3.715845,3.510085,0.205759,5.861949,0.185808,0.228268,nie
+slayer v10 PathPiece: krok slownika,slayer-tokenizer-v10-256k-pathpiece,slayer-tokenizer-v10-128k-pathpiece,polska proza,4.275877,4.002745,0.273132,6.823614,0.261204,0.293833,nie
+slayer v11.1 BPE: krok slownika,slayer-tokenizer-v11.1-96k-bpe,slayer-tokenizer-v11.1-64k-bpe,calosc,3.158900,3.017700,0.141199,4.679030,0.129975,0.155262,nie
+slayer v11.1 BPE: krok slownika,slayer-tokenizer-v11.1-96k-bpe,slayer-tokenizer-v11.1-64k-bpe,polska proza,3.638504,3.436451,0.202053,5.879694,0.193475,0.212866,nie
+slayer v11.1 BPE: krok slownika,slayer-tokenizer-v11.1-128k-bpe,slayer-tokenizer-v11.1-96k-bpe,calosc,3.234760,3.158900,0.075861,2.401487,0.069172,0.084613,nie
+slayer v11.1 BPE: krok slownika,slayer-tokenizer-v11.1-128k-bpe,slayer-tokenizer-v11.1-96k-bpe,polska proza,3.758371,3.638504,0.119868,3.294425,0.114501,0.128826,nie
+slayer SuperBPE: krok slownika,slayer-tokenizer-superbpe-64k,slayer-tokenizer-superbpe-32k,calosc,2.820179,2.560951,0.259229,10.122355,0.240900,0.281518,nie
+slayer SuperBPE: krok slownika,slayer-tokenizer-superbpe-64k,slayer-tokenizer-superbpe-32k,polska proza,3.442152,3.108177,0.333976,10.745074,0.322779,0.343868,nie
+slayer SuperBPE: krok slownika,slayer-tokenizer-superbpe-128k,slayer-tokenizer-superbpe-64k,calosc,3.236961,2.820179,0.416782,14.778557,0.376512,0.465062,nie
+slayer SuperBPE: krok slownika,slayer-tokenizer-superbpe-128k,slayer-tokenizer-superbpe-64k,polska proza,3.853697,3.442152,0.411545,11.956033,0.398465,0.437029,nie
+slayer SuperBPE: krok slownika,slayer-tokenizer-superbpe-256k,slayer-tokenizer-superbpe-128k,calosc,3.433562,3.236961,0.196600,6.073613,0.179184,0.219187,nie
+slayer SuperBPE: krok slownika,slayer-tokenizer-superbpe-256k,slayer-tokenizer-superbpe-128k,polska proza,4.110209,3.853697,0.256512,6.656250,0.243967,0.277662,nie
+pOnczek v3: krok slownika,pOnczek-v3-64k,pOnczek-v3-32k,calosc,3.342017,3.061747,0.280270,9.153932,0.264652,0.297192,nie
+pOnczek v3: krok slownika,pOnczek-v3-64k,pOnczek-v3-32k,polska proza,3.656286,3.344307,0.311979,9.328670,0.297603,0.336430,nie
+pOnczek v3: krok slownika,pOnczek-v3-128k,pOnczek-v3-64k,calosc,3.576924,3.342017,0.234907,7.028905,0.212461,0.259442,nie
+pOnczek v3: krok slownika,pOnczek-v3-128k,pOnczek-v3-64k,polska proza,3.973110,3.656286,0.316824,8.665179,0.303120,0.341531,nie
+TOKENIZATOREX 2.2: krok slownika,tokenizatorex-2.2-64k-lossless,tokenizatorex-2.2-32k-lossless,calosc,2.369380,2.239363,0.130016,5.805950,0.117117,0.145484,nie
+TOKENIZATOREX 2.2: krok slownika,tokenizatorex-2.2-64k-lossless,tokenizatorex-2.2-32k-lossless,polska proza,3.416440,3.196220,0.220220,6.890024,0.209995,0.238114,nie
+TOKENIZATOREX 2.2: krok slownika,tokenizatorex-2.2-128k-lossless,tokenizatorex-2.2-64k-lossless,calosc,2.541021,2.369380,0.171641,7.244131,0.154715,0.191470,nie
+TOKENIZATOREX 2.2: krok slownika,tokenizatorex-2.2-128k-lossless,tokenizatorex-2.2-64k-lossless,polska proza,3.687338,3.416440,0.270898,7.929237,0.260038,0.290278,nie

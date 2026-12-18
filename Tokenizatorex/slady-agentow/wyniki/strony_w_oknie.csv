@@ -1,0 +1,42 @@
+nazwa,klasa,nasz,powody,bajty_na_token_polska_proza,strony_8K,strony_32K,strony_128K,strony_512K,strony_1M
+pOnczek-v3-32k,32K,nie,najlepsze 3 w klasie 32K,3.344307,15,58,232,928,1856
+slayer-tokenizer-v10-32k-pathpiece,32K,nie,najlepsze 3 w klasie 32K,3.313389,14,57,230,919,1839
+tokenizatorex-2.2-32k,32K,tak,TOKENIZATOREX; najlepsze 3 w klasie 32K,3.196220,14,55,222,887,1774
+tokenizatorex-2.2-32k-lossless,32K,tak,TOKENIZATOREX,3.196220,14,55,222,887,1774
+Slayer1B-1.10-Instruct-08.12,32K,nie,Slayer1B,3.050924,13,53,212,847,1693
+bielik-1.5b-v3.0,32K,nie,Bielik 1.5B v3.0 (APT4),2.665369,12,46,185,740,1479
+bielik-11b-v3.2,32K,nie,najsłabsze 3 w klasie 32K,2.155306,9,37,150,598,1196
+bielik-7b-v0.1,32K,nie,Bielik 7B v0.1; najsłabsze 3 w klasie 32K,2.155306,9,37,150,598,1196
+bielik-one-11b-v3.0-r1,32K,nie,najsłabsze 3 w klasie 32K,2.155306,9,37,150,598,1196
+indor-tokenizer-64k-v2.4c,64K,nie,najlepsze 3 w klasie 64K,3.862685,17,67,268,1072,2144
+ania-tokv2-F3-clT,64K,nie,najlepsze 3 w klasie 64K,3.718681,16,64,258,1032,2064
+pOnczek-v3-64k,64K,nie,najlepsze 3 w klasie 64K,3.656286,16,63,254,1015,2029
+grega-v5.2-64k,64K,nie,GregA,3.651576,16,63,253,1013,2027
+grega-multi-v6.0c-64k,64K,nie,GregA,3.513334,15,61,244,975,1950
+tokenizatorex-2.2-64k-lossless,64K,tak,TOKENIZATOREX,3.416440,15,59,237,948,1896
+ania-tok64k,64K,nie,najsłabsze 3 w klasie 64K,3.263498,14,57,226,906,1811
+aciciapla-pl-en-code-64k,64K,nie,najsłabsze 3 w klasie 64K,3.217118,14,56,223,893,1786
+aciciapla-pl-en-code-64k-ns,64K,nie,najsłabsze 3 w klasie 64K,3.067971,13,53,213,851,1703
+indor-tokenizer-128k-v2.4c,128K,nie,najlepsze 3 w klasie 128K,4.269980,19,74,296,1185,2370
+slayer-tokenizer-v10-128k-pathpiece,128K,nie,najlepsze 3 w klasie 128K,4.002745,17,69,278,1111,2222
+pOnczek-v4-128k,128K,nie,najlepsze 3 w klasie 128K,3.994958,17,69,277,1109,2217
+grega-v5.2-128k,128K,nie,GregA,3.927976,17,68,273,1090,2180
+grega-multi-v6.0c-128k,128K,nie,GregA,3.830627,17,66,266,1063,2126
+tokenizatorex-2.2-128k-lossless,128K,tak,TOKENIZATOREX,3.687338,16,64,256,1023,2047
+CILLM-Splot-PL-128K,128K,nie,najsłabsze 3 w klasie 128K,3.315327,14,58,230,920,1840
+aciciapla-pl-en-code-128k-ns,128K,nie,najsłabsze 3 w klasie 128K,3.211830,14,56,223,891,1783
+LFM3-1.7B,128K,nie,najsłabsze 3 w klasie 128K,2.739216,12,48,190,760,1520
+CILLM-Splot-Multi-256K,256K,nie,najlepsze 3 w klasie 256K,4.431813,19,77,307,1230,2460
+HIP-BEAT-256k,256K,nie,najlepsze 3 w klasie 256K,4.277149,19,74,297,1187,2374
+slayer-tokenizer-v10-256k-pathpiece,256K,nie,najlepsze 3 w klasie 256K,4.275877,19,74,297,1187,2373
+slayer-tokenizer-superbpe-256k,256K,nie,najsłabsze 3 w klasie 256K,4.110209,18,71,285,1141,2281
+Qwen3.5-2B,256K,nie,najsłabsze 3 w klasie 256K,2.661192,12,46,185,738,1477
+gemma-4-E2B-it,256K,nie,najsłabsze 3 w klasie 256K,2.629996,11,46,182,730,1460
+pOnczek-96k,poza,nie,najlepsze 3 w klasie poza,3.787015,16,66,263,1051,2102
+slayer-tokenizer-v11.1-96k-pathpiece,poza,nie,najlepsze 3 w klasie poza,3.708710,16,64,257,1029,2058
+slayer-tokenizer-v11.1-96k-bpe,poza,nie,najlepsze 3 w klasie poza,3.638504,16,63,252,1010,2019
+tokenizatorex-2.2-24k,poza,tak,TOKENIZATOREX,3.066662,13,53,213,851,1702
+tokenizatorex-2.2-16k,poza,tak,TOKENIZATOREX,2.905602,13,50,202,806,1613
+Slayer139-1.01,poza,nie,najsłabsze 3 w klasie poza,1.991963,9,35,138,553,1106
+Slayer149-balanced,poza,nie,najsłabsze 3 w klasie poza,1.976623,9,34,137,549,1097
+pollock-mini-lm-125m,poza,nie,najsłabsze 3 w klasie poza,1.875386,8,33,130,520,1041

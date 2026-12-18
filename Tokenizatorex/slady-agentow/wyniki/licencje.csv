@@ -1,0 +1,82 @@
+nazwa,repo,rewizja,licencja,zrodlo_informacji
+pOnczek-v3-32k,github.com/slayerlabs/tokenizer,6761e896a966722b9694e36a4d7ca987d7f789f0,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-v10-32k-pathpiece,SlayerLab/slayer-tokenizer-v10-32k-pathpiece,d0ef0ab796a2cbcd4a73a26becd14fadf9344ad3,apache-2.0,tablica
+Slayer1B-1.10-Instruct-08.12,SlayerLab/Slayer1B-1.10-Instruct-08.12,6b449e9a182138eb0f6c62a73adada715ee4d644,apache-2.0,tablica
+slayer-tokenizer-superbpe-32k,PiotrSty/slayer-tokenizer-superbpe-32k,889eccd493d09ea7fe2bfde07d427053f7da5c39,apache-2.0,tablica
+dynaword-32k-220mb,github.com/slayerlabs/tokenizer,f7d9b630f648c789f2d9af3dee36470fd3c37136,nieznana,brak pliku LICENSE w repo
+GoLLeM-45M-PL,SlayerLab/GoLLeM-45M-PL,43b8d1fedfff6b601eba1dacf6d1ca74251d6753,mit,tablica
+tokenizatorex-2.2-32k,SlayerLab/tokenizatorex-2.2-32k,91a3e21c0b650e09afa7da3294e4e0a1222a7547,apache-2.0,tablica
+tokenizatorex-2.2-32k-lossless,SlayerLab/tokenizatorex-2.2-32k-lossless,662ed466aa05b47584479c6515f78d1d79072058,apache-2.0,karta repo
+GoLLeM-110M-PL-v2,SlayerLab/GoLLeM-110M-PL-v2,024a67c07d28c6b1c47e0b85e508bf5c21570ea4,cc-by-sa-4.0,tablica
+dynaword-32k,github.com/slayerlabs/tokenizer,f7d9b630f648c789f2d9af3dee36470fd3c37136,nieznana,brak pliku LICENSE w repo
+bielik-11b-v3.2,speakleash/Bielik-11B-v3.2-Instruct-NVFP4,b5c2be4df7c43774a1da24a5676e2e8ec723087f,apache-2.0,tablica
+bielik-one-11b-v3.0-r1,speakleash/Bielik-One-11B-v3.0-r1,5cf3b51229c9925acce20a349b3388e7804edb9b,apache-2.0,tablica
+bielik-11b-v2.6,speakleash/Bielik-11B-v2.6-Instruct-FP8-Dynamic,32351665ad995c291b7ad1a8416356ffe91ac407,apache-2.0,tablica
+bielik-11b-v2.3,speakleash/Bielik-11B-v2.3-Instruct,fc80e83e8ea8e6c92e8b07448841f42ec0e0e690,apache-2.0,tablica
+bielik-7b-v0.1,speakleash/Bielik-7B-v0.1,d9f2646dce4c974b7a5b0f86876e01fae8122f77,apache-2.0,tablica
+bielik-1.5b-v3.0,speakleash/Bielik-1.5B-v3.0-Instruct-FP8-Dynamic,a9c5b293b8b5d4ca8dab3db41fc09c9fc820d34c,apache-2.0,tablica
+TokenizerTest-32m-B,SlayerLab/TokenizerTest-32m-B,98eae2811f4921661adb8f4561abefed3577ff0e,cc-by-sa-4.0,tablica
+indor-tokenizer-64k-v2.4c,kurcontko/indor-tokenizer-64k-v2.4c,f4493ef8b403a3ab16c26110ee1f7bb4effbdb00,apache-2.0,tablica
+pOnczek-v3-64k,github.com/slayerlabs/tokenizer,6761e896a966722b9694e36a4d7ca987d7f789f0,nieznana,brak pliku LICENSE w repo
+pOnczek-v1-64k,github.com/slayerlabs/tokenizer,23f877cef226217f9886a091cec4a6e08c33db5c,nieznana,brak pliku LICENSE w repo
+pOnczek-v2-64k,github.com/slayerlabs/tokenizer,23f877cef226217f9886a091cec4a6e08c33db5c,nieznana,brak pliku LICENSE w repo
+grega-multi-v6.0c-64k,gangel/grega-multi-v6.0c-64k,8af87e5eab69002dcf3dfbc80911b48d7669ff82,apache-2.0,tablica
+grega-v5.2-64k,github.com/slayerlabs/tokenizer,418e07d22ee08efa62360c3a42071da842d7aeb4,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-v9.2-64k,SlayerLab/slayer-tokenizer-v9.2-64k,577d29b0818c507c0cb90484f2dbb0c0cedb98bd,apache-2.0,tablica
+slayer-tokenizer-v9.1-64k,SlayerLab/slayer-tokenizer-v9.1-64k,80ad42c77e6eb6e70dbbc487bd4f5f60f40d0a77,apache-2.0,tablica
+ania-tokv2-F2-kur40dr,github.com/slayerlabs/tokenizer,418e07d22ee08efa62360c3a42071da842d7aeb4,nieznana,brak pliku LICENSE w repo
+ania-tokv2-F3-clT,github.com/slayerlabs/tokenizer,418e07d22ee08efa62360c3a42071da842d7aeb4,nieznana,brak pliku LICENSE w repo
+ania-tokv2-F0-cl,github.com/slayerlabs/tokenizer,418e07d22ee08efa62360c3a42071da842d7aeb4,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-v11.1-64k-pathpiece,SlayerLab/slayer-tokenizer-v11.1-64k-pathpiece,044aea780fff0259c578b062a98dcedf9226d6f0,apache-2.0,tablica
+ania-tokv2-F1-cl,github.com/slayerlabs/tokenizer,418e07d22ee08efa62360c3a42071da842d7aeb4,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-v11.1-64k-bpe,SlayerLab/slayer-tokenizer-v11.1-64k-bpe,31dd183da9b2d9962c407c57ae37e0f15387517b,apache-2.0,tablica
+slayer-v8-64k,github.com/slayerlabs/tokenizer,bb0e10b5334fb5ea06bf6bfc5c16254dbc5afab7,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-superbpe-64k,PiotrSty/slayer-tokenizer-superbpe-64k,7e084ef4f8ad0cb82cbc354d681ecefcd9d2caca,apache-2.0,tablica
+ania-tok64k,github.com/slayerlabs/tokenizer,c196bb99c047ef9b26c4dc03d8a2179325e5a4f5,nieznana,brak pliku LICENSE w repo
+aciciapla-pl-en-code-64k,DarioSL/aciciapla-pl-en-code-64k,be347256fe7a8025ee88d260deb05d1a42508233,mit,tablica
+dynaword-64k-220mb,github.com/slayerlabs/tokenizer,f7d9b630f648c789f2d9af3dee36470fd3c37136,nieznana,brak pliku LICENSE w repo
+aciciapla-pl-en-code-64k-ns,DarioSL/aciciapla-pl-en-code-64k-ns,b71364dd207930edd0de535af8d24fb69a38df42,mit,tablica
+tokenizatorex-2.2-64k-lossless,SlayerLab/tokenizatorex-2.2-64k-lossless,10f17022f69a1fd413dc78373b266a6914a89dd1,apache-2.0,karta repo
+indor-tokenizer-128k-v2.4c,kurcontko/indor-tokenizer-128k-v2.4c,ef5ca5eeee90b188a4ff689b8973a086289c7421,apache-2.0,tablica
+pOnczek-v3-128k,SlayerLab/pOnczek-v3-128k,2028f9acb0359139e1871d420a0094f68fcea73d,apache-2.0,tablica
+pOnczek-v4-128k,SlayerLab/pOnczek-v4-128k,9286983853f906edeb1e0c51f446069aebf9eaa9,apache-2.0,tablica
+pOnczek-early-128k,github.com/slayerlabs/tokenizer,1b065ffc53c2e995676943b02236b5ef8035c84f,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-v10-128k-pathpiece,SlayerLab/slayer-tokenizer-v10-128k-pathpiece,f9cabd23bad6a234dd8fdf437a4b965a0ec50116,apache-2.0,tablica
+grega-v5.2-128k,github.com/slayerlabs/tokenizer,418e07d22ee08efa62360c3a42071da842d7aeb4,nieznana,brak pliku LICENSE w repo
+grega-multi-v6.0c-128k,gangel/grega-multi-v6.0c-128k,13a970adddd8c5125bdf8691c4c22f5f4f700857,apache-2.0,tablica
+slayer-tokenizer-v9.1-128k,SlayerLab/slayer-tokenizer-v9.1-128k,4bc40642d62d02d486d62ec102cffafa0f95c17f,apache-2.0,tablica
+HIP-tokenizer-128k,PiotrSty/HIP-tokenizer-128k,dec8f16bdc4d77033719776cfc626d4bbdc84cbb,apache-2.0,tablica
+slayer-tokenizer-v11.1-128k-pathpiece,SlayerLab/slayer-tokenizer-v11.1-128k-pathpiece,44aa2cbb3b5835c8e8f80cc363fae7603f0603b3,apache-2.0,tablica
+slayer-tokenizer-superbpe-128k,PiotrSty/slayer-tokenizer-superbpe-128k,b1dca41adf8e5ed9a249ef48ac33f83383c1cf18,apache-2.0,tablica
+slayer-tokenizer-v11.1-128k-bpe,SlayerLab/slayer-tokenizer-v11.1-128k-bpe,97d6f76918575522ed694b1d0b622c95a890cca5,apache-2.0,tablica
+HIP-BEAT,PiotrSty/HIP-BEAT,bce377f4ecdfed3e7bd0f1eddef234a01fe90bf6,apache-2.0,tablica
+ania-tok128k,github.com/slayerlabs/tokenizer,c196bb99c047ef9b26c4dc03d8a2179325e5a4f5,nieznana,brak pliku LICENSE w repo
+LFM3-1.7B,LiquidAI/LFM3-1.7B,40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd,other:lfm1.0,tablica
+aciciapla-pl-en-code-128k,DarioSL/aciciapla-pl-en-code-128k,80499385232a81ddf17843800ee2576607528c43,mit,tablica
+dynaword-128k-g220mb-l50mb,github.com/slayerlabs/tokenizer,f7d9b630f648c789f2d9af3dee36470fd3c37136,nieznana,brak pliku LICENSE w repo
+dynaword-128k-g500mb-l50mb,github.com/slayerlabs/tokenizer,f7d9b630f648c789f2d9af3dee36470fd3c37136,nieznana,brak pliku LICENSE w repo
+CILLM-Splot-Multi-128K,ciborro/CILLM-Splot-Multi-128K,6d6137f53cdce0d2daf6a1ccb77eaf4314c65e1b,apache-2.0,tablica
+tokenizatorex-2.2-128k-lossless,SlayerLab/tokenizatorex-2.2-128k-lossless,e1e1ffc3a8b53de6ea1bd568b76a98f5cf7aa97d,apache-2.0,karta repo
+dynaword-128k-gfull-l50mb,github.com/slayerlabs/tokenizer,f7d9b630f648c789f2d9af3dee36470fd3c37136,nieznana,brak pliku LICENSE w repo
+aciciapla-pl-en-code-128k-ns,DarioSL/aciciapla-pl-en-code-128k-ns,0139675d85a2c0e50292e1fa315207de69b9ddc8,mit,tablica
+CILLM-Splot-PL-128K,ciborro/CILLM-Splot-PL-128K,2b86a50c2fccb4b9990b0393a1ead22acb58cca5,apache-2.0,tablica
+slayer-tokenizer-v10-256k-pathpiece,SlayerLab/slayer-tokenizer-v10-256k-pathpiece,5889fb373bff98db8e46b1ca5b97f3a7e2525ead,apache-2.0,tablica
+CILLM-Splot-Multi-256K,ciborro/CILLM-Splot-Multi-256K,81acd16be66b0c029c566a34d78123ca4e622444,apache-2.0,tablica
+HIP-BEAT-256k,PiotrSty/HIP-BEAT-256k,4a9e511ca9960bd73f08b22b7b5649d84f804368,apache-2.0,tablica
+HIP-tokenizer,PiotrSty/HIP-tokenizer,b14c5c9f49a16d217288f7f7130333e83bafa921,apache-2.0,tablica
+slayer-tokenizer-superbpe-256k,PiotrSty/slayer-tokenizer-superbpe-256k,c17f3418b8718a6205cd0e9ed1ce4b4f36526e13,apache-2.0,tablica
+Qwen3.5-2B,Qwen/Qwen3.5-2B,999a2ddafcec60286030230c4f65362d5ed736d9,apache-2.0,tablica
+gemma-4-E2B-it,google/gemma-4-E2B-it,4adf15748de9e1a0097b6274cee9c15836c41c37,apache-2.0,tablica
+pOnczek-96k,github.com/slayerlabs/tokenizer,1b065ffc53c2e995676943b02236b5ef8035c84f,nieznana,brak pliku LICENSE w repo
+slayer-tokenizer-v11.1-96k-pathpiece,SlayerLab/slayer-tokenizer-v11.1-96k-pathpiece,13a77421412347d2bbffe296aa235d53fc400fc4,apache-2.0,tablica
+slayer-tokenizer-v11.1-96k-bpe,SlayerLab/slayer-tokenizer-v11.1-96k-bpe,211a85823e960e754748c2b5f2d77f7a9248c01c,apache-2.0,tablica
+ania-tok200k,github.com/slayerlabs/tokenizer,c196bb99c047ef9b26c4dc03d8a2179325e5a4f5,nieznana,brak pliku LICENSE w repo
+ania-tok160k,github.com/slayerlabs/tokenizer,c196bb99c047ef9b26c4dc03d8a2179325e5a4f5,nieznana,brak pliku LICENSE w repo
+tokenizers:GollemTokenizer-49152,SlayerLab/tokenizers,2cef0e19d63172cc0ae2b02f81073300cb798fb6,mit,tablica
+pollock-2.0-polishdynaword-150m,SlayerLab/pollock-2.0-polishdynaword-150m,f07d1c9bdb0ccc16921287f54d1ac8f4accfe75b,other (mixed-upstream-dataset-terms),karta repo
+Slayer139-1.01,SlayerLab/Slayer139-1.01,2e72c696d7c5cad73dc58606b0751b911dc94495,apache-2.0,tablica
+polish-gpt2-medium,sdadas/polish-gpt2-medium,0ecf713847f3b61830d1ca664f26bcd32efdcba3,lgpl-3.0,tablica
+tokenizatorex-2.2-24k,SlayerLab/tokenizatorex-2.2-24k,b8df5858c8f8a2e74e5f6b3e8da8ded6da58f16d,apache-2.0,karta repo
+pollock-mini-lm-125m,SlayerLab/pollock-mini-lm-125m,99df2d0d6d1b02002e439b8ac4cdacb98828b831,other (mixed-upstream-dataset-terms),karta repo
+Slayer149-balanced,SlayerLab/Slayer149-balanced,20f315ab0b81ed1f4c99714a0e16af2ad26bb84c,apache-2.0,tablica
+tokenizatorex-2.2-16k,SlayerLab/tokenizatorex-2.2-16k,61756ddc659ec658a68f847e7c6fb348ee1ad2d9,apache-2.0,karta repo
